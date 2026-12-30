@@ -37,7 +37,7 @@ server.listen(0,"127.0.0.1",async()=>{
  assert(ids.length>=7);
  const slugs=await p.evaluate(()=>GZ.projects.map(x=>x.slug));
  assert.equal(slugs[0],"nawa");
- assert.equal(await p.getAttribute("[data-launch=study]","href"),"https://was77was.github.io/New-WAS-Study/");
+ assert.equal(await p.getAttribute("[data-launch=study]","href"),"https://was77was.github.io/New-WAS-Study/pulse.html?mode=auto");
  assert.equal(await p.locator("[data-launch=shield],[data-launch=cinema],[data-launch=editor]").count(),0);
  assert.equal(JSON.parse(fs.readFileSync("manifest.webmanifest")).short_name,"WAS");
  for(const slug of slugs){

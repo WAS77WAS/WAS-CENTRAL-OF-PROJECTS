@@ -17,3 +17,7 @@ The launcher, seven directory entries, guest preferences, recent activity, local
 | 5 | اختبارات البيانات والمتصفح والوصول وPWA | أجهزة حقيقية وتدقيق الخدمة بعد الربط |
 
 نتائج الجامعة مستقلة في [الأرشيف](https://github.com/WAS77WAS/GameZone/blob/archive/college-v1/PROGRESS.md).
+
+## Pulse · Nawa
+
+Added a live published version and verified launch on the project origin. Tested separate loopback origins in Edge with populated 1.0.0 and 1.1.1 caches, offline restart and a second study window.

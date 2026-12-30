@@ -1,6 +1,6 @@
 // Keep storage IDs stable. Only approved public information belongs here.
 GZ.projects = [
-  {"id":"study","slug":"nawa","name":"Nawa","role":["Smart Learning Platform","منصة التعلّم الذكي"],"icon":"bookmark","color":"#ff5167","privacy":"public","repository":"https://github.com/WAS77WAS/New-WAS-Study","version":null,"feed":null,url:"https://was77was.github.io/New-WAS-Study/",status:["Study site available","موقع الدراسة متاح"],
+  {"id":"study",pulse:true,"slug":"nawa","name":"Nawa","role":["Smart Learning Platform","منصة التعلّم الذكي"],"icon":"bookmark","color":"#ff5167","privacy":"public","repository":"https://github.com/WAS77WAS/New-WAS-Study","version":null,"feed":null,url:"https://was77was.github.io/New-WAS-Study/",status:["Study site available","موقع الدراسة متاح"],
    about:["Organize revision, quizzes and study progress.","نظّم المراجعة والاختبارات وتابع تقدّمك الدراسي."],
    features:["Revision · Tests · Trophies","مراجعة · اختبارات · جوائز"],
    needs:["Web browser","متصفح ويب"],guide:["Open the site directly and choose a study activity. Bookmark it for independent access.","افتح الموقع مباشرة واختر نشاط المذاكرة. احفظ رابطه للوصول إليه بشكل مستقل."],
@@ -32,7 +32,7 @@ GZ.projects = [
    needs:["Browser with JavaScript","متصفح يدعم جافاسكربت"],
    guide:["Open a category, filter the list and select Compare on two or three similar items.","افتح تصنيفاً وصفّ النتائج واختر «قارن» لمنتجين أو ثلاثة من نفس الفئة."],
    faq:["Are prices live? Prices, stock and orders are simulated.","هل الأسعار مباشرة؟ الأسعار والمخزون والطلبات تجريبية."]},
-  {"id":"pulse","slug":"pulse","name":"Pulse","role":["Universal Update System","نظام التحديثات الموحّد"],"icon":"chart","color":"#ffbe63","privacy":"public","repository":"https://github.com/WAS77WAS/GameZone","version":null,"feed":"api/v1/manifest.json",url:"?view=updates",status:["Public feed","سجل عام"],
+  {"id":"pulse","slug":"pulse","name":"Pulse","role":["Universal Update System","نظام التحديثات الموحّد"],"icon":"chart","color":"#ffbe63","privacy":"public","repository":"https://github.com/WAS77WAS/GameZone","version":null,"feed":"api/v1/manifest.json",url:"?view=updates",status:["Atlas · Public feed","Atlas · سجل عام"],
    about:["Check available versions, release notes and packages.","تحقّق من الإصدارات المتاحة وتفاصيل التغييرات والحزم."],
    features:["Stable and beta channels · SHA256 · Release history","قنوات مستقرة وتجريبية · بصمات الملفات · سجل الإصدارات"],
    needs:["Browser and internet for new data","متصفح واتصال لجلب البيانات الجديدة"],

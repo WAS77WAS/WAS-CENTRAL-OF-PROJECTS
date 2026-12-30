@@ -25,10 +25,18 @@
   const full=p=>p.name+" — "+L(p.role);
   const version=p=>releases.find(r=>r.project===p.id)?.version||p.version;
   const mark=p=>`<span class="mark" style="--brand:${p.color}">${icon(p.icon)}</span>`;
+  const published=new Map();
+  const target=(p,url)=>p.pulse&&navigator.onLine?new URL("pulse.html?mode=auto",url).href:url;
+  const pill=p=>p.pulse?'<small data-published="'+p.id+'">'+tr("Published","المنشور")+' · '+esc(published.get(p.id)||"—")+' · '+tr("Installed version shown in app","المثبّت يظهر داخل التطبيق")+'</small>':"";
+  async function checkWeb(p){
+    try{published.set(p.id,(await Pulse.published(p.url)).version)}
+    catch{published.set(p.id,tr("Unverified","غير مؤكّد"))}
+    document.querySelectorAll('[data-published="'+p.id+'"]').forEach(el=>el.outerHTML=pill(p));
+  }
   const launch=p=>{
     const download=releases.some(r=>r.project===p.id);
     const url=p.url||(download?"?view=downloads&project="+p.slug:null);
-    return !url||p.future?"":`<a class="action" data-launch="${p.id}" href="${esc(url)}">${p.url?tr("Open","فتح"):tr("Downloads","التحميلات")} ↗</a>`;
+    return !url||p.future?"":`<a class="action" data-launch="${p.id}" href="${esc(target(p,url))}">${p.url?tr("Open","فتح"):tr("Downloads","التحميلات")} ↗</a>`+(p.pulse&&navigator.onLine?link(new URL("pulse.html?mode=update",p.url).href,tr("Update & open","تحديث وفتح"),"more"):"");
   };
   function card(p){
     const v=version(p);
@@ -37,7 +45,7 @@
         <h3 dir="ltr">${esc(p.name)}</h3><span class="role">${esc(L(p.role))}</span>
       </a>
       <small>${L(p.status)}${v?" · <bdi>"+esc(v)+"</bdi>":""}</small>
-      <div class="buttons">${launch(p)}${link(projectLink(p),tr("Details","التفاصيل"),"more")}</div></article>`;
+      ${pill(p)}<div class="buttons">${launch(p)}${link(projectLink(p),tr("Details","التفاصيل"),"more")}</div></article>`;
   }
   const grid=list=>`<div class="projectGrid">${list.map(card).join("")}</div>`;
   const brand=`<img src="images/was.svg" width="36" height="36" alt=""><span dir="ltr">WAS</span>`;
@@ -59,7 +67,7 @@
     const recent=values("wasRecent").map(id=>projects.find(p=>p.id===id)).filter(Boolean);
     const row=list=>`<div class="quick">${list.map(p=>{
       const url=p.future?null:p.url||(version(p)?"?view=downloads&project="+p.slug:null);
-      return url?`<a data-launch="${p.id}" href="${esc(url)}">${esc(full(p))} ↗</a>`:link(projectLink(p),esc(full(p)));
+      return url?`<a data-launch="${p.id}" href="${esc(target(p,url))}">${esc(full(p))} ↗</a>`:link(projectLink(p),esc(full(p)));
     }).join("")}</div>`;
     return `<div class="launch"><div class="emblem" aria-hidden="true"></div>
       <div class="overline" dir="ltr">Developed by WAS77WAS</div><h1 dir="ltr">WAS</h1>
@@ -93,7 +101,7 @@
     const unknown=tr("Not published","غير معلن");
     return `<article class="panel">${favorite(p)}${mark(p)}
       <h1><bdi>${esc(p.name)}</bdi> — ${esc(L(p.role))}</h1>${note(L(p.about))}
-      <p>${L(p.status)} · ${tr("Version","الإصدار")} ${latest?.version||p.version||unknown}</p>
+      <p>${L(p.status)} ${p.pulse?pill(p):tr("Version","الإصدار")+" "+(latest?.version||p.version||unknown)}</p>
       ${launch(p)}
       ${p.repository?link(p.repository,tr("Public repository","المستودع العام"),"more"):""}
       ${heading(tr("Features","المميزات"),L(p.features))}
@@ -227,6 +235,7 @@
     return x.localeCompare(y,"en",{numeric:true})||Number(i??1e9)-Number(j??1e9);
   }
   async function refresh(manual){
+    for(const p of projects.filter(p=>p.pulse))checkWeb(p);
     let online=false;
     try{
       if(location.protocol==="file:"||!navigator.onLine)throw Error("Using bundled releases");
@@ -250,5 +259,7 @@
       (!r?note(tr("No published build for this channel.","لا توجد نسخة منشورة لهذه القناة.")):
        (v?note(!validVersion(v)?tr("Invalid version","رقم إصدار غير صالح"):compare(r.version,v)>0?tr("Update available","يتوفر تحديث"):tr("No newer build","لا يوجد إصدار أحدث")):"")+packages(r));
   }
+  addEventListener("pageshow",e=>{if(e.persisted)refresh(false)});
+  addEventListener("online",()=>refresh(false));
   refresh(false);
 })();

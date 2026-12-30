@@ -19,3 +19,7 @@ The supplied archives are the baseline. The website matches the corresponding so
 - Corrected accessible names, field outlines, narrow RTL comparison layout, live validation, keyboard search and coupon handling.
 - Preserved form drafts across theme and language changes in memory. Restricted saved orders, inherited filter keys and related-item quantities.
 - Added browser tests, data exports, screenshot evidence, current reports and four packaging targets. No catalogue entry, image, website feature or source file was deleted.
+
+## Pulse · Nawa
+
+Added a live published version and verified launch on the project origin. Tested separate loopback origins in Edge with populated 1.0.0 and 1.1.1 caches, offline restart and a second study window.
