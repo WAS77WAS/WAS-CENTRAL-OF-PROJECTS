@@ -145,7 +145,7 @@
       const term=document.querySelector("#global").value.trim();
       if(term)location.href="?q="+encodeURIComponent(term);
     }
-    if(b.id==="sync"){b.disabled=true;sync().finally(()=>{b.disabled=false;GZ.render()});return}
+    if(b.id==="sync"){navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{});b.disabled=true;sync().finally(()=>{b.disabled=false;GZ.render()});return}
     if(b.id==="check"){b.disabled=true;refresh(true).finally(()=>{b.disabled=false})}
   });
   document.addEventListener("change",e=>{
@@ -247,19 +247,25 @@
        (v?note(!validVersion(v)?tr("Invalid version","رقم إصدار غير صالح"):compare(r.version,v)>0?tr("Update available","يتوفر تحديث"):tr("No newer build","لا يوجد إصدار أحدث")):"")+packages(r));
   }
   addEventListener("pageshow",e=>{if(e.persisted)refresh(false)});
-  addEventListener("online",()=>refresh(false));
+  addEventListener("online",sync);
   function showHealth(){
     document.querySelectorAll("[data-health]").forEach(el=>{
       const h=management.health.get(el.dataset.health);
-      el.textContent=(h?.ok?tr("Last check","آخر تحقق"):tr("Unverified · saved data","غير متحقق · بيانات محفوظة"))+" · "+(h?.date?new Date(h.date).toLocaleString(state.lang):"—")+(h?.ci?" · CI "+h.ci:"");
+      el.textContent=(h?.ok?tr("Last check","آخر تحقق"):tr("Unverified · saved data","غير متحقق · بيانات محفوظة"))+" · "+(h?.date?new Date(h.date).toLocaleString(state.lang):"—")+(h?.ci?" · "+tr("Latest build","آخر فحص")+" "+tr(h.ci,({success:"نجح",failure:"فشل",cancelled:"ألغي"})[h.ci]||"قيد المراجعة"):"");
     });
   }
   let active;
   function sync(){
     if(active)return active;
-    active=GZ.live({projects,management,refresh,validate,get:()=>releases,set:v=>{releases=v},tr}).finally(()=>{active=null;showHealth()});
+    const stamp=()=>JSON.stringify([releases,Array.from(management.records)]);
+    const before=stamp();
+    active=GZ.live({projects,management,refresh,validate,get:()=>releases,set:v=>{releases=v},tr}).finally(()=>{
+      active=null;
+      if(GZ.render&&before!==stamp()&&!q&&!["achievements","account","updates"].includes(route)&&!document.querySelector("details[open],main input:focus,main select:focus,#inside:not(:placeholder-shown),#which option:checked:not([value=''])"))GZ.render();
+      showHealth();
+    });
     return active;
   }
-  sync();
+  document.addEventListener("DOMContentLoaded",sync,{once:true});
   setInterval(()=>{if(!document.hidden){sync();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}},900000);
 })();

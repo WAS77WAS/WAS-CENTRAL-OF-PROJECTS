@@ -1,3 +1,7 @@
+# WAS Center 2.0.0-rc.1 · 2026-12-31
+
+[Release scope and remaining verification](CENTER-2.md). Reorganized launcher and downloads, added project management, public sync, lifecycle gates, system appearance and offline regression checks. Release candidate pending production verification.
+
 # WAS · 30 December 2026
 
 The launcher, seven directory entries, guest preferences, recent activity, local achievement vault, Pulse public feed and alias generator are implemented. Cloudflare hostname assignment, cross-project authentication, native handlers and Nawa achievement sync are pending. The college branch is unchanged.

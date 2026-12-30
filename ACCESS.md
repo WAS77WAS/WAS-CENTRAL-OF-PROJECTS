@@ -1,16 +1,16 @@
 # WAS · Unified access
 
-WAS is served from https://was77was.github.io/GameZone/ with a relative manifest scope and the original application ID. Names and launch icons are display metadata. The existing local storage prefix and immutable project IDs are retained.
+WAS is served from https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/ with a relative manifest scope and the original application ID. Names and launch icons are display metadata. The existing local storage prefix and immutable project IDs are retained.
 
 | Public page | Function | Launch behavior |
 |---|---|---|
-| [Nawa](https://was77was.github.io/GameZone/nawa/) | Smart Learning Platform | Opens the existing New WAS Study URL without moving progress |
-| [Echo](https://was77was.github.io/GameZone/echo/) | AI Video Editor | Information only |
-| [Lingua](https://was77was.github.io/GameZone/lingua/) | AI Game Translator | Opens public beta downloads |
-| [Eclipse](https://was77was.github.io/GameZone/eclipse/) | Entertainment Hub | Proposed |
-| [Aegis](https://was77was.github.io/GameZone/aegis/) | Security & Protection | Planned |
-| [GameZone](https://was77was.github.io/GameZone/gamezone/) | Gaming & Hardware Hub | Opens ?gaming on the original origin |
-| [Pulse](https://was77was.github.io/GameZone/pulse/) | Universal Update System | Version comparison with the public v1 feed |
+| [Nawa](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/nawa/) | Smart Learning Platform | Opens the existing New WAS Study URL without moving progress |
+| [Echo](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/echo/) | AI Video Editor | Information only |
+| [Lingua](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/lingua/) | AI Game Translator | Opens public beta downloads |
+| [Eclipse](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/eclipse/) | Entertainment Hub | Proposed |
+| [Aegis](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/aegis/) | Security & Protection | Planned |
+| [GameZone](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/gamezone/) | Gaming & Hardware Hub | Opens ?gaming on the original origin |
+| [Pulse](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/pulse/) | Universal Update System | Version comparison with the public v1 feed |
 
 No native protocol handler has been verified. WAS never probes local programs or executes files. Pulse reports feed connectivity. Other statuses are curated, not uptime monitoring. No new native client has been connected.
 

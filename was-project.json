@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "center",
+  "privacy": "public",
+  "name": [
+    "WAS Center",
+    "مركز WAS"
+  ],
+  "description": [
+    "Project launcher and public evidence",
+    "مشغّل المشاريع والأدلة العامة"
+  ],
+  "stage": "rc",
+  "version": "2.0.0-rc.1",
+  "scopeApproved": false,
+  "gates": {},
+  "requirements": [],
+  "events": [
+    {
+      "id": "shell",
+      "date": "2026-12-30",
+      "type": "done",
+      "text": [
+        "Reorganized launcher and separated future projects",
+        "إعادة تنظيم المشغّل وفصل أفكار المشاريع المستقبلية"
+      ]
+    }
+  ]
+}

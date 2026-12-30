@@ -1,3 +1,7 @@
+# WAS Center 2.0.0-rc.1 · 2026-12-31
+
+[Release scope and remaining verification](CENTER-2.md). Reorganized launcher and downloads, added project management, public sync, lifecycle gates, system appearance and offline regression checks. Release candidate pending production verification.
+
 # WAS · Center of Projects
 
 - Rebranded the launcher and install icon while retaining the original app ID, project IDs, gaming routes and history.

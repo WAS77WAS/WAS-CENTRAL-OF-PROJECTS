@@ -14,6 +14,11 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
  const restore=(p,m)=>{
    if(!WAS.valid(m)||m.id!==p.id)return;
    records.set(p.id,m);
+   const entry=read("progress."+p.id)||[];
+   const metrics=WAS.progress(m);
+   if(metrics[0]!==null&&Array.isArray(entry)&&entry[0]?.metrics?.join()!==metrics.join()){
+     save("progress."+p.id,[{date:Date.now(),metrics,count:m.requirements.length},...entry].slice(0,50));
+   }
    p.future=WAS.stage(m)==="idea";
    if(typeof m.version==="string"&&/^\d+\.\d+\.\d+(-[a-z]+\.\d+)?$/.test(m.version))p.version=m.version;
  };
@@ -22,7 +27,7 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
    health.set(p.id,{date:read(p.id)?.date,ok:false});
  }
  const repo=p=>"https://api.github.com/repos/"+p.repository.split("github.com/")[1];
- const feeds=projects.filter(p=>p.repository&&!p.future&&p.id!=="gaming");
+ const feeds=projects.filter(p=>p.repository&&!["gaming","pulse"].includes(p.id));
  const cache=read("release");
  function merge(rows){
    validate({schema:1,releases:rows,events:[]});
@@ -45,7 +50,7 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
     json(prefix+"/contents/"),json(prefix+"/actions/runs?per_page=1"),
     p.feed?json(prefix+"/releases?per_page=50"):Promise.resolve([])
    ]);
-   const h={ok:Array.isArray(source.value),date:previous.date,manifest:previous.manifest};
+   const h={ok:Array.isArray(source.value)&&(!p.feed||Array.isArray(list.value)),date:previous.date,manifest:previous.manifest};
    if(h.ok){
      if(source.value.some(f=>f.name==="was-project.json")){
        const raw=await json(prefix+"/contents/was-project.json");

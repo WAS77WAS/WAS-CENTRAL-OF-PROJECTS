@@ -70,6 +70,38 @@ server.listen(0,"127.0.0.1",async()=>{
  assert.equal(await p.innerText("#records h3"),marker);
  assert.equal(await p.locator("#records b").count(),0);
  console.log("WAS aliases, activity, encrypted private log and wrong passphrase passed");
+ await visit("?view=settings");
+ await p.selectOption("#appearance","system");
+ for(const colorScheme of ["light","dark"]){
+  await p.emulateMedia({colorScheme});
+  await p.waitForFunction(t=>document.documentElement.dataset.theme===t,colorScheme);
+  await visit("?view=settings");
+  assert.equal(await p.inputValue("#appearance"),"system");
+  for(const page of fs.readdirSync(".").filter(f=>f.endsWith(".html"))){
+    await visit(page==="product.html"?page+"?id=game-elden-ring":page);
+    assert.equal(await p.getAttribute("html","data-theme"),colorScheme);
+  }
+  for(const slug of slugs)await visit("?project="+slug);
+ }
+ await visit("?view=settings");await p.selectOption("#appearance","dark");
+ await visit("?project=echo");await p.click('[data-fold="1"]');
+ assert.equal(await p.locator("#sections details:not([open])").count(),0);
+ await p.click('[data-fold="0"]');
+ assert.equal(await p.locator("#sections details[open]").count(),0);
+ await p.selectOption("#topic","task");
+ assert.equal(await p.locator("#sections>details:visible").count(),4);
+ await p.fill("#inside","zzz");
+ assert.equal(await p.locator("#sections>details:visible").count(),0);
+ await visit("?view=projects");
+ await p.selectOption("#which","translator");await p.selectOption("#kind2","release");
+ assert((await p.locator(".event:visible").count())>=16);
+ await p.fill("#day","2001-01-01");assert.equal(await p.locator(".event:visible").count(),0);
+ await visit("");
+ assert.equal(await p.innerText(".project:first-child h3"),"Echo");
+ await p.click("[data-launch=translator]");
+ await p.waitForSelector(".entry a.action");
+ assert.match(await p.getAttribute(".entry a.action","href"),/Setup.exe$/);
+ console.log("Appearance, details, timeline, order and installer choice passed");
  for(const width of [1366,768,375]){
    await p.setViewportSize({width,height:850});
    for(const lang of ["en","ar"]){
@@ -77,7 +109,7 @@ server.listen(0,"127.0.0.1",async()=>{
      if(await p.locator("html").getAttribute("lang")!==lang)await p.click("[data-act=lang]");
      assert.equal(await p.locator("html").getAttribute("dir"),lang==="ar"?"rtl":"ltr");
      if(process.env.CAPTURE&&width!==768)await p.screenshot({path:process.env.CAPTURE+"/"+width+"-"+lang+".png"});
-     for(const route of [...ids.map(x=>"?project="+x),...["achievements","support","notices","account","updates","downloads"].map(x=>"?view="+x),"?gaming","games.html","compare.html","?q=Elden","?q=translator"]){
+     for(const route of [...ids.map(x=>"?project="+x),...["projects","settings","achievements","support","notices","account","updates","downloads"].map(x=>"?view="+x),"?gaming","games.html","compare.html","?q=Elden","?q=translator"]){
        await visit(route);
      }
    }

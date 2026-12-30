@@ -1,6 +1,6 @@
 # Public update contract v1
 
-GET https://was77was.github.io/GameZone/api/v1/manifest.json over HTTPS. No tokens, cookies, installed version or machine ID required. The root contains schema 1, releases and events. See [live-format example](api/v1/manifest.json).
+GET https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/api/v1/manifest.json over HTTPS. No tokens, cookies, installed version or machine ID required. The root contains schema 1, releases and events. See [live-format example](api/v1/manifest.json).
 
 - Identify rows by project, channel, platform and version. Store newest first within each project and channel. Versions are numeric major.minor.patch with an optional -beta.N suffix. Stable is the default. Do not infer stability from the absence of newer builds.
 - Each release has date (UTC), notes [English, Arabic], signature (unsigned or unknown), files with name, size in bytes, lowercase SHA256 and a version-pinned HTTPS GitHub Releases URL. An empty channel has no eligible download. No implicit downgrades.

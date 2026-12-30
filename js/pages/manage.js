@@ -42,13 +42,15 @@ GZ.management=({tr,L,esc,link,note,heading,detail,projects,full,launch,mark,favo
    const next=esc(L(metaRow.slice(2,4))),pct=m?WAS.progress(m):[null,null];
    const values=[["Current","الحالي",v?.version||p.version],["Previous","السابق",rel[1]?.version],["Stable","المستقر",rel.find(r=>r.channel==="stable")?.version],["Beta","التجريبي",rel.find(r=>r.channel==="beta")?.version],["Release date","تاريخ الإصدار",v?.date.slice(0,10)],["Implementation","التنفيذ",pct[0]===null?null:pct[0]+"%"],["Tests","الاختبارات",pct[1]===null?null:pct[1]+"%"],["Stability","الاستقرار",unknown()],["Availability","التوفر",L(p.status)]];
    const ev=types=>eventRows().filter(r=>r[0]===id&&types.includes(r[1])).map(eventHTML).join("")||empty;
+   const changes=GZ.read("sync2.progress."+id);
+   const history=Array.isArray(changes)?changes.filter(x=>Array.isArray(x?.metrics)).map(x=>note(esc(new Date(x.date).toLocaleDateString())+" · "+esc(x.metrics.join("% / "))+"% · "+esc(x.count)+tr(" requirements"," متطلبات"))).join(""):"";
    const tasks=(m?.requirements||[]).map(x=>note(esc(L(x.text))+" · "+tr(x.state,["مخطط","جارٍ","منفذ","مختبر","متحقق"][WAS.states.indexOf(x.state)]))).join("");
    return intro+note(phase(m?WAS.stage(m):metaRow[0])+" · "+metaRow[1])+launch(p)+pill(p)+
     `<p data-health="${id}"></p><div class="filters2"><input id="inside" type="search" placeholder="${tr("Search details","بحث في التفاصيل")}">${select("topic",[["",tr("All sections","كل الأقسام")],["done",tr("Achievements","الإنجازات")],["task",tr("Tasks","المهام")]])}<button data-fold="1">${tr("Expand all","فتح الكل")}</button><button data-fold="0">${tr("Collapse all","طي الكل")}</button></div><div id="sections">`+
     detail(tr("Next step","الخطوة التالية"),note(next))+
-    detail(tr("Progress & versions","التقدم والإصدارات"),values.map(([a,b,c])=>note(tr(a,b)+" · "+esc(c||unknown()))).join("")+note(tr("Percentages require a complete approved weighted scope. Availability does not prove stability.","تتطلب النسب متطلبات معتمدة وموزونة بالكامل. التوفر لا يثبت الاستقرار.")))+
+    detail(tr("Progress & versions","التقدم والإصدارات"),history+values.map(([a,b,c])=>note(tr(a,b)+" · "+esc(c||unknown()))).join("")+note(tr("Percentages require a complete approved weighted scope. Availability does not prove stability.","تتطلب النسب متطلبات معتمدة وموزونة بالكامل. التوفر لا يثبت الاستقرار.")))+
     detail(tr("Completed & tests","الإنجازات والاختبارات"),ev(["done","test","release"]))+
-    detail(tr("In progress","قيد التنفيذ"),tasks||empty)+detail(tr("Remaining","المتبقي"),note(next)+note(esc(L(metaRow.slice(4).length?metaRow.slice(4):p.features))))+
+    detail(tr("In progress","قيد التنفيذ"),tasks||empty)+detail(tr("Remaining","المتبقي"),note(next)+note(esc(L(metaRow.slice(4).length?metaRow.slice(4):[ "Review open quality checks.","مراجعة شروط الجودة المفتوحة."]))))+
     detail(tr("Known issues","مشكلات معروفة"),note(next)+ev(["issue"]))+detail(tr("Fixed issues","إصلاحات سابقة"),ev(["fix"]))+
     detail(tr("Ideas","أفكار"),ev(["idea"]))+detail(tr("Roadmap","خارطة الطريق"),WAS.stages.map(phase).join(" · ")+ev(["phase"]))+
     detail(tr("Guide & requirements","الاستخدام والمتطلبات"),note(L(p.needs||p.status))+note(L(p.guide))+note(L(p.faq)))+
