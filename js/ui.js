@@ -131,7 +131,7 @@ window.GZ = window.GZ || {};
   GZ.renderHeader = function () {
     const cartCount = Object.values(state.cart).reduce((a, b) => a + b, 0);
     const header = GZ.$("header.site-header");
-    header.innerHTML = `<div class="demo-strip"><a href="index.html">GameZone Hub</a> · ${state.lang==="ar"?"الأسعار والمخزون والطلبات تجريبية":"Demo pricing, inventory and orders"}</div>
+    header.innerHTML = `<div class="demo-strip"><a href="index.html">WAS · Center of Projects</a> · ${state.lang==="ar"?"الأسعار والمخزون والطلبات تجريبية":"Demo pricing, inventory and orders"}</div>
       <div class="wrap header-row">
         <button type="button" class="icon-btn menu-btn" data-act="menu" aria-expanded="false" aria-controls="drawer">${GZ.icon("menu")}<span class="sr-only">${t("menu")}</span></button>
         <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"><span>Game<b>Zone</b></span></a>

@@ -7,10 +7,10 @@
   const link=(url,label,cls="")=>`<a class="${cls}" href="${esc(url)}">${label}</a>`;
   const q=(params.get("q")||"").trim().slice(0,80);
   const route=params.get("view")||"home";
-  const current=projects.find(p=>p.id===params.get("project"));
+  const current=projects.find(p=>[p.id,p.slug].includes(params.get("project")));
   const sections={
-    home:["My projects","مشاريعي"], downloads:["Downloads","التحميلات"], updates:["Updates","التحديثات"],
-    support:["Support","الدعم"], notices:["Notifications","الإشعارات"], account:["Account","الحساب"]
+    home:["Launcher","المشغّل"], downloads:["Downloads","التحميلات"], updates:["Pulse · Updates","Pulse · التحديثات"],
+    support:["Support","الدعم"], notices:["Notifications","الإشعارات"], account:["WAS Account","حساب WAS"], achievements:["Achievements","الإنجازات"]
   };
   const nav=id=>link("?view="+id,L(sections[id]),route===id&&!current&&!q?"selected":"");
   const heading=(title,content)=>`<section class="group"><h2>${title}</h2>${content}</section>`;
@@ -21,15 +21,29 @@
     const on=values("projects").includes(p.id);
     return `<button type="button" class="pin" data-pin="${p.id}" aria-pressed="${on}" aria-label="${tr("Favorite","المفضلة")} · ${esc(p.name)}">${icon("star")}</button>`;
   };
-  const projectLink=p=>"?project="+p.id;
-  const card=p=>`<article class="project">${favorite(p)}
-    <a href="${projectLink(p)}"><span class="mark">${icon(p.icon)}</span>
-    <small>${L(p.status)}</small><h3 dir="auto">${esc(p.name)}</h3>${note(L(p.about))}</a></article>`;
+  const projectLink=p=>"?project="+p.slug;
+  const full=p=>p.name+" — "+L(p.role);
+  const version=p=>releases.find(r=>r.project===p.id)?.version||p.version;
+  const mark=p=>`<span class="mark" style="--brand:${p.color}">${icon(p.icon)}</span>`;
+  const launch=p=>{
+    const download=releases.some(r=>r.project===p.id);
+    const url=p.url||(download?"?view=downloads&project="+p.slug:null);
+    return !url||p.future?"":`<a class="action" data-launch="${p.id}" href="${esc(url)}">${p.url?tr("Open","فتح"):tr("Downloads","التحميلات")} ↗</a>`;
+  };
+  function card(p){
+    const v=version(p);
+    return `<article class="project">${favorite(p)}
+      <a class="identity" href="${projectLink(p)}">${mark(p)}
+        <h3 dir="ltr">${esc(p.name)}</h3><span class="role">${esc(L(p.role))}</span>
+      </a>
+      <small>${L(p.status)}${v?" · <bdi>"+esc(v)+"</bdi>":""}</small>
+      <div class="buttons">${launch(p)}${link(projectLink(p),tr("Details","التفاصيل"),"more")}</div></article>`;
+  }
   const grid=list=>`<div class="projectGrid">${list.map(card).join("")}</div>`;
-  const brand=`<img src="images/logo.svg" width="36" height="36" alt=""><span dir="ltr">Game<b>Zone</b></span>`;
+  const brand=`<img src="images/was.svg" width="36" height="36" alt=""><span dir="ltr">WAS</span>`;
   GZ.renderHeader=()=>{
     document.querySelector("#top").innerHTML=`<div class="wrap bar">
-      ${link("index.html",brand,"logo")}<nav>${Object.keys(sections).slice(0,4).map(nav).join("")}</nav>
+      ${link("index.html",brand,"logo")}<nav>${Object.keys(sections).slice(0,4).map(nav).join("")}${nav("achievements")}</nav>
       <div class="preferences">${nav("notices")}${nav("account")}
       <button data-act="lang" aria-label="${GZ.t("langSwitchLabel")}">${tr("عربي","EN")}</button>
       <button data-act="theme" aria-label="${GZ.t(state.theme==="dark"?"themeLight":"themeDark")}">${icon(state.theme==="dark"?"sun":"moon")}</button></div>
@@ -38,26 +52,30 @@
   const shortcuts=()=>`<div class="quick">${link("index.html?gaming",icon("grid")+tr(" Gaming"," الألعاب والأجهزة"))}
     ${link("games.html",tr("Game library","مكتبة الألعاب"))}${link("compare.html",tr("Compare","المقارنة"))}
     ${link("accessories.html",tr("PC hardware","قطع الكمبيوتر"))}${link("cart.html#saved",tr("Wishlist","قائمة الأمنيات"))}</div>`;
-  GZ.renderFooter=()=>document.querySelector("footer").innerHTML=`<div class="wrap">${shortcuts()}<p dir="ltr">GameZone — Powered by WAS77WAS</p></div>`;
+  GZ.renderFooter=()=>document.querySelector("footer").innerHTML=`<div class="wrap">${shortcuts()}<p dir="ltr">WAS — Center of Projects · Developed by WAS77WAS</p></div>`;
   const original=GZ.pages.index.render;
   function home(){
     const pinned=projects.filter(p=>values("projects").includes(p.id));
+    const recent=values("wasRecent").map(id=>projects.find(p=>p.id===id)).filter(Boolean);
+    const row=list=>`<div class="quick">${list.map(p=>link(projectLink(p),esc(full(p)))).join("")}</div>`;
     return `<div class="launch"><div class="emblem" aria-hidden="true"></div>
-      <div class="overline" dir="ltr">POWERED BY WAS77WAS</div><h1 dir="ltr">Game<span>Zone</span></h1>
-      <p>${tr("Your apps, games and updates in one place.","تطبيقاتك وألعابك وتحديثاتك في مكان واحد.")}</p>
+      <div class="overline" dir="ltr">Developed by WAS77WAS</div><h1 dir="ltr">WAS</h1>
+      <p>${tr("Center of Projects","مركز المشاريع")}</p>
       <div class="finder">${icon("search")}<input id="global" type="search" maxlength="80" aria-label="${tr("Search","بحث")}" placeholder="${tr("Search apps, games and hardware","ابحث عن تطبيق أو لعبة أو جهاز")}">
-      <button id="go">${tr("Search","بحث")}</button></div></div>`+shortcuts()+
-      (pinned.length?heading(tr("Favorites","المفضلة"),grid(pinned)):"")+
-      heading(L(sections.home),grid(projects.filter(p=>!p.future)))+
+      <button id="go">${tr("Search","بحث")}</button></div></div>`+
+      (pinned.length?heading(tr("Favorites","المفضلة"),row(pinned)):"")+
+      (recent.length?heading(tr("Recently opened","فُتحت مؤخراً"),row(recent)+`<button class="clearRecent" id="clearRecent">${tr("Clear history","مسح السجل")}</button>`):"")+
+      heading(tr("Projects","المشاريع"),grid(projects))+
+
       heading(tr("Latest updates","آخر التحديثات"),news(false))+
-      heading(tr("Coming projects","مشاريع مستقبلية"),grid(projects.filter(p=>p.future)))+
-      detail(tr("Install GameZone","تثبيت GameZone"),note(tr("Use Install app in your browser menu or Add to Home Screen where available. After the first online load you can reopen the catalog offline. Downloads and external sites still require internet.","اختر تثبيت التطبيق من قائمة المتصفح أو الإضافة إلى الشاشة الرئيسية عند توفرها. بعد التحميل الأول يمكنك فتح الكتالوج دون اتصال. تتطلب التحميلات والمواقع الخارجية الإنترنت.")))+
+
+      detail(tr("Install WAS","تثبيت WAS"),note(tr("Use Install app in your browser menu or Add to Home Screen where available. After the first online load you can reopen the catalog offline. Downloads and external sites still require internet.","اختر تثبيت التطبيق من قائمة المتصفح أو الإضافة إلى الشاشة الرئيسية عند توفرها. بعد التحميل الأول يمكنك فتح الكتالوج دون اتصال. تتطلب التحميلات والمواقع الخارجية الإنترنت.")))+
       detail(tr("How do favorites work?","كيف تعمل المفضلة؟"),note(tr("Use the star to pin projects on this browser. Your game wishlist stays separate.","استخدم النجمة لتثبيت المشاريع على هذا المتصفح. تبقى قائمة أمنيات المتجر مستقلة.")));
   }
   function search(main){
     original(main);
     const match=s=>s.toLowerCase().includes(q.toLowerCase());
-    const apps=projects.filter(p=>match([p.name,...p.about,...p.features].join(" ")));
+    const apps=projects.filter(p=>match([p.name,p.id,...p.role,...p.about,...p.features].join(" ")));
     const services=Object.keys(sections).filter(k=>match(sections[k].join(" ")));
     if(apps.length||services.length){
       main.querySelector(".empty")?.remove();
@@ -70,11 +88,11 @@
   function project(p){
     const latest=releases.find(r=>r.project===p.id);
     const unknown=tr("Not published","غير معلن");
-    return `<article class="panel">${favorite(p)}<span class="mark">${icon(p.icon)}</span>
-      <h1 dir="auto">${esc(p.name)}</h1>${note(L(p.about))}
-      <p>${L(p.status)} · ${tr("Version","الإصدار")} ${latest?.version||unknown}</p>
-      ${p.url?link(p.url,tr("Open","فتح"),"action"):""}
-      ${latest?link("?view=downloads&project="+p.id,tr("Download","تحميل"),"action"):""}
+    return `<article class="panel">${favorite(p)}${mark(p)}
+      <h1><bdi>${esc(p.name)}</bdi> — ${esc(L(p.role))}</h1>${note(L(p.about))}
+      <p>${L(p.status)} · ${tr("Version","الإصدار")} ${latest?.version||p.version||unknown}</p>
+      ${launch(p)}
+      ${p.repository?link(p.repository,tr("Public repository","المستودع العام"),"more"):""}
       ${heading(tr("Features","المميزات"),L(p.features))}
       ${heading(tr("Requirements","المتطلبات"),p.needs?L(p.needs):unknown)}
       ${detail(tr("Quick start","طريقة الاستخدام"),note(L(p.guide)))}
@@ -90,7 +108,7 @@
   }
   function support(){
     return note(tr("Choose a project for its guide and support links.","اختر مشروعاً لدليل الاستخدام وروابط الدعم."))+
-      projects.map(p=>detail(p.name,note(L(p.guide))+note(L(p.faq))+supportLinks(p))).join("")+
+      projects.map(p=>detail(esc(full(p)),note(L(p.guide))+note(L(p.faq))+supportLinks(p))).join("")+
       heading(tr("Known issues","مشكلات معروفة"),note(tr("Missing favorites? Use the same browser and site address and allow local storage. If a service is offline, open installed apps directly.","اختفت المفضلة؟ استخدم المتصفح وعنوان الموقع نفسيهما واسمح بالتخزين المحلي. عند تعطل خدمة افتح التطبيقات المثبتة مباشرة.")))+
       link("https://github.com/WAS77WAS/GameZone/issues",tr("Track public reports","متابعة البلاغات العامة"),"action");
   }
@@ -104,10 +122,10 @@
       grid(projects.filter(p=>values("projects").includes(p.id)))+
       link("?view=notices",L(sections.notices),"action")+'<div id="session"></div>';
   }
-  const views={home,downloads,updates,support,notices,account};
+  const views={home,downloads,updates,support,notices,account,achievements:()=>GZ.achievements(tr,detail,note)};
   function render(main){
     const key=Object.hasOwn(views,route)?route:"home";
-    document.title=(current?.name||L(sections[key]))+" | GameZone — Powered by WAS77WAS";
+    document.title=(current?full(current):L(sections[key]))+" | WAS — Center of Projects · Developed by WAS77WAS";
     if(q)return search(main);
     if(params.has("project")&&!current){
       main.innerHTML="<h1>"+tr("Project unavailable","المشروع غير متاح")+"</h1>"+nav("home");
@@ -124,6 +142,9 @@
     GZ.pages.index.render(document.querySelector("main"));
   }
   document.addEventListener("click",e=>{
+    const opened=e.target.closest("[data-launch]");
+    if(opened)GZ.save("wasRecent",[opened.dataset.launch,...values("wasRecent").filter(id=>id!==opened.dataset.launch)].slice(0,4));
+    if(e.target.id==="clearRecent"){GZ.save("wasRecent",[]);GZ.render();return}
     const b=e.target.closest("button");
     if(!b)return;
     if(b.dataset.pin){toggle("projects",b.dataset.pin);document.querySelector('[data-pin="'+b.dataset.pin+'"]')?.focus({preventScroll:true})}
@@ -144,7 +165,7 @@
   });
   let {releases,events}=GZ.feed;
   const validVersion=s=>typeof s==="string"&&/^\d{1,8}\.\d{1,8}\.\d{1,8}(-beta\.\d{1,8})?$/.test(s);
-  const name=id=>projects.find(p=>p.id===id)?.name;
+  const name=id=>{const p=projects.find(p=>p.id===id);return p&&full(p)};
   function validate(feed){
     if(feed.schema!==1||!Array.isArray(feed.events)||!Array.isArray(feed.releases))throw Error();
     for(const r of feed.releases){
@@ -184,12 +205,13 @@
       projects.filter(p=>!current||p===current).map(p=>{
         const rows=releases.filter(r=>r.project===p.id);
         return rows.length?packages(rows[0])+detail(tr("All versions","كل الإصدارات"),historyList(p)):
-          `<div class="entry">${link(projectLink(p),p.name)} · ${p.url?link(p.url,tr("Web app","موقع الويب")):tr("No download","لا يوجد تحميل")}</div>`;
+          `<div class="entry">${link(projectLink(p),esc(full(p)))} · ${p.url?link(p.url,tr("Web app","موقع الويب")):tr("No download","لا يوجد تحميل")}</div>`;
       }).join("");
   }
   function updates(){
-    return news(false)+note(tr("The hub checks on opening. Enter your version for comparison. Beta is opt-in. No automatic installation.","يفحص المركز عند الفتح. أدخل إصدارك للمقارنة. القناة التجريبية اختيارية ولا يتم التثبيت تلقائياً."))+
-      `<label>${tr("App","التطبيق")} <select id="app">${projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}</select></label>
+    return `<p id="pulseState" role="status">${tr("Checking the public feed…","جارٍ فحص السجل العام…")}</p>`+
+      detail(tr("Project status","حالة المشاريع"),projects.map(p=>note(esc(full(p))+" · "+L(p.status))).join(""))+news(false)+note(tr("The hub checks on opening. Enter your version for comparison. Beta is opt-in. No automatic installation.","يفحص المركز عند الفتح. أدخل إصدارك للمقارنة. القناة التجريبية اختيارية ولا يتم التثبيت تلقائياً."))+
+      `<label>${tr("App","التطبيق")} <select id="app">${projects.map(p=>`<option value="${p.id}" ${version(p)&&p===projects.find(x=>version(x))?"selected":""}>${esc(full(p))}</option>`).join("")}</select></label>
       <label>${tr("Channel","القناة")} <select id="channel"><option value="stable">${tr("Stable","مستقرة")}</option><option value="beta">${tr("Beta","تجريبية")}</option></select></label>
       <p class="sub" role="status" id="channelTip"></p><label>${tr("Installed version","الإصدار المثبت")} <input id="installed" dir="ltr" maxlength="44" placeholder="0.2.0-beta.15"></label>
       <button class="action" id="check">${tr("Check now","تحقق الآن")}</button><div id="result" role="status"></div>`;
@@ -210,6 +232,8 @@
       ({releases,events}=data);
       if(changed&&route!=="updates"&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account")render(document.querySelector("main"));
     }catch{ /* retain the reviewed snapshot */ }
+    const health=document.querySelector("#pulseState");
+    if(health)health.textContent=online?tr("Pulse · Public feed online","Pulse · سجل الإصدارات متصل"):tr("Pulse · Saved releases only","Pulse · الإصدارات المحفوظة فقط");
     const out=document.querySelector("#result");
     if(!manual||!out)return;
     const v=document.querySelector("#installed").value.trim();
@@ -218,5 +242,5 @@
       (!r?note(tr("No published build for this channel.","لا توجد نسخة منشورة لهذه القناة.")):
        (v?note(!validVersion(v)?tr("Invalid version","رقم إصدار غير صالح"):compare(r.version,v)>0?tr("Update available","يتوفر تحديث"):tr("No newer build","لا يوجد إصدار أحدث")):"")+packages(r));
   }
-  if(location.protocol!=="file:")refresh(false);
+  refresh(false);
 })();

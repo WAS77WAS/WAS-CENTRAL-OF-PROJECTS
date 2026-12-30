@@ -41,3 +41,33 @@
 @media(max-width:720px){.hub .bar,.hub .preferences,.hub nav{gap:10px;font-size:.83rem}.hub .preferences{flex-wrap:wrap}.hub .logo{font-size:1.1rem}.hub .logo img{width:26px}.emblem{height:48%;top:0;opacity:.5;inset-inline-end:-5%}.finder{max-width:100%}.finder button{padding:10px}.launch p{font-size:1rem}.hub .quick a{padding:8px 11px;font-size:.86rem}.hub .site-header{position:relative}.hub .launch h1{font-size:clamp(2.3rem,10vw,3.5rem)}}
 @media(max-width:560px){.projectGrid{grid-template-columns:1fr}.hub .preferences{margin:0;width:100%}.preferences button:first-of-type{margin-inline-start:auto}.hub .bar{gap:6px}.hub nav{justify-content:space-between}.hub .project>a{padding:16px}.hub .mark{margin-bottom:10px}.finder{padding:5px}.finder svg{display:none}}
 .hub .bar a,.hub .quick a,.hub .project a,.hub .action{color:var(--text);text-decoration:none}.hub .action{color:white}.hub .bar a.selected{color:var(--accent)}.hub .project h3{color:var(--text)}.hub .projectGrid{margin-block:14px}
+/* WAS launcher */
+.hub .bar,.hub .preferences,.hub nav{gap:14px}
+.hub .bar{font-size:.88rem}
+.hub .launch{padding:32px 42px}
+.hub .launch h1{font-size:clamp(3.2rem,5.2vw,5rem);letter-spacing:-.045em;margin:5px 0 0}
+.hub .overline{text-transform:uppercase}
+.hub .launch p{font-size:1.4rem;font-weight:600;letter-spacing:.01em}
+.hub .emblem{background-image:url(../images/was.svg);background-size:55%;inset-inline-end:8%;transform:rotate(-9deg)}
+.hub .emblem:before{transform:rotate(-12deg) scaleX(1.8)}
+.hub .emblem:after{transform:rotate(-12deg) scaleX(2.4)}
+.hub .finder{margin-top:18px}
+.hub .project{display:flex;flex-direction:column;padding:20px;min-width:0}
+.hub .project .identity{height:auto;padding:0;display:block}
+.hub .project .mark,.hub .panel>.mark{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 34%,transparent);background:color-mix(in srgb,var(--brand) 12%,var(--surface));margin-bottom:12px}
+[data-theme=light] .hub .mark svg{filter:brightness(.55)}
+.hub .project h3{font-size:1.35rem;margin:0}
+.hub .project .role{color:var(--muted);font-size:.93rem}
+.hub .project small{margin:12px 0 14px;font-weight:550;color:var(--accent)}
+.hub .buttons{margin-top:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hub .buttons a,.hub .panel .more,.clearRecent{padding:8px 14px;border-radius:10px;font-size:.9rem;font-weight:600}
+.hub .more,.clearRecent{background:var(--surface-3);color:var(--text);text-decoration:none;border:0}
+.hub .buttons a:hover,.hub .clearRecent:hover{filter:brightness(1.2)}
+.hub .project .action{color:white}
+.hub .panel h1{font-size:clamp(1.4rem,3vw,2.3rem);line-height:1.35;margin:12px 0}
+#vault{border-top:1px solid var(--border);padding-top:20px;margin-top:24px}
+#vault output{display:block;margin-block:10px;color:var(--accent)}
+@media(max-width:1150px){.hub .bar{flex-wrap:wrap;padding-block:10px;gap:10px}.hub nav{order:3;width:100%;flex-wrap:wrap}.hub .bar nav{flex-wrap:wrap;justify-content:flex-start;column-gap:18px}}
+@media(max-width:720px){.hub .bar{font-size:.83rem}.hub .launch{padding:22px}.hub .emblem{height:66%;top:-4%;inset-inline-end:-4%;opacity:.85}.hub .launch p{font-size:1.1rem}.hub .bar nav{gap:6px 14px}.hub .preferences{gap:9px}.hub .bar .logo{font-size:1.12rem}.hub .project{padding:16px}.hub .overline{font-size:.65rem}}
+@media(max-width:560px){.hub .project .identity{display:grid;grid-template-columns:54px 1fr;column-gap:10px;padding-inline-end:40px}.hub .project .mark{grid-row:span 2;margin:0}.hub .project .role{font-size:.86rem}.hub .bar .preferences{margin-inline-start:auto;width:auto}.hub .bar{gap:6px}.hub .bar .logo img{width:22px}.hub .bar button{min-width:30px}.hub .project h3{font-size:1.14rem}.hub .launch h1{font-size:2.65rem}.hub .buttons{gap:10px}.hub .project .pin{top:12px;inset-inline-end:10px}}
+@media(max-width:390px){.hub .bar .preferences{width:100%}.hub .emblem{height:54%;inset-inline-end:-5%;top:5%}}

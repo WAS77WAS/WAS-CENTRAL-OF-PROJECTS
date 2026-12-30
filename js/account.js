@@ -6,7 +6,7 @@ GZ.showAccount=async function(){
   const {esc,state}=GZ;
   const tr=(en,ar)=>state.lang==="ar"?ar:en;
   if(!GZ.accountsEnabled){
-    el.textContent=tr("Cloud sign-in is not connected on this host.","تسجيل الدخول السحابي غير مربوط على هذا الموقع.");
+    el.textContent=tr("WAS Account is not connected on this host. You can use the launcher without signing in.","حساب WAS غير مربوط على هذا الموقع. يمكنك استخدام المشغّل دون تسجيل الدخول.");
     return;
   }
   const request=async(path,data)=>{
