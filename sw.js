@@ -1,4 +1,4 @@
-const version="gz-hub-7cca8435f7b2e5c2";
+const version="gz-hub-31eafa735e9f79c2";
 const shell=["accessories.html","aegis/","cart.html","checkout.html","compare.html","consoles.html","contact.html","css/base.css","css/components.css","css/hub.css","css/layout.css","css/pages.css","deals.html","echo/","eclipse/","games.html","gamezone/","images/icon-192.png","images/icon-512.png","images/logo.svg","images/was.svg","index.html","js/account.js","js/app.js","js/compare-engine.js","js/core.js","js/data/benchmarks.js","js/data/products-accessories.js","js/data/products-consoles.js","js/data/products-displays.js","js/data/products-games.js","js/data/products-pc.js","js/data/specs.js","js/data/taxonomy.js","js/i18n.js","js/pages/achievements.js","js/pages/catalog.js","js/pages/compare.js","js/pages/home.js","js/pages/hub.js","js/pages/product.js","js/pages/shop.js","js/pulse.js","js/recommend.js","js/registry.js","js/releases.js","js/ui.js","lingua/","manifest.webmanifest","nawa/","product.html","pulse/"];
 // Use the complete shell on the next navigation. Never reload existing tabs.
 self.addEventListener("install",event=>event.waitUntil(

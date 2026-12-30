@@ -1,9 +1,9 @@
 // Keep storage IDs stable. Only approved public information belongs here.
 GZ.projects = [
-  {"id":"study",pulse:true,"slug":"nawa","name":"Nawa","role":["Smart Learning Platform","منصة التعلّم الذكي"],"icon":"bookmark","color":"#ff5167","privacy":"public","repository":"https://github.com/WAS77WAS/New-WAS-Study","version":null,"feed":null,url:"https://was77was.github.io/New-WAS-Study/",status:["Study site available","موقع الدراسة متاح"],
+  {"id":"study",pulse:true,"slug":"nawa","name":"Nawa","role":["Smart Learning Platform","منصة التعلّم الذكي"],"icon":"bookmark","color":"#A78BFA","privacy":"public","repository":"https://github.com/WAS77WAS/New-WAS-Study","version":"1.2.0","feed":null,url:"https://was77was.github.io/New-WAS-Study/",status:["Study site available","موقع الدراسة متاح"],
    about:["Organize revision, quizzes and study progress.","نظّم المراجعة والاختبارات وتابع تقدّمك الدراسي."],
-   features:["Revision · Tests · Trophies","مراجعة · اختبارات · جوائز"],
-   needs:["Web browser","متصفح ويب"],guide:["Open the site directly and choose a study activity. Bookmark it for independent access.","افتح الموقع مباشرة واختر نشاط المذاكرة. احفظ رابطه للوصول إليه بشكل مستقل."],
+   features:["Local PDF import · Exam builder · Trophies","استيراد PDF محلي · منشئ اختبارات · إنجازات"],
+   needs:["Web browser","متصفح ويب"],guide:["Open Nawa, choose Add PDF or resume your lesson. Export backups in Settings.","افتح نواة ثم أضف PDF أو تابع درسك. صدّر نسخة احتياطية من الإعدادات."],
    faq:["Does the hub read grades? No study records are imported.","هل يقرأ المركز الدرجات؟ لا يستورد أي سجلات دراسية."]},
   {"id":"editor","slug":"echo","name":"Echo","role":["AI Video Editor","محرّر فيديو بالذكاء الاصطناعي"],"icon":"bolt","color":"#ff987b","privacy":"public","repository":null,"version":null,"feed":null,status:["No public build listed","لا توجد نسخة عامة مدرجة"],
    about:["Smart editing for gameplay recordings and automated YouTube uploads.","مونتاج ذكي لتسجيلات الألعاب ورفع تلقائي إلى YouTube."],
