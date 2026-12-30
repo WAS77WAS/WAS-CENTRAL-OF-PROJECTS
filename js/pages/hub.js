@@ -229,6 +229,7 @@
   async function refresh(manual){
     let online=false;
     try{
+      if(location.protocol==="file:"||!navigator.onLine)throw Error("Using bundled releases");
       const response=await fetch("api/v1/manifest.json",{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(8000)});
       if(!response.ok||response.headers.has("X-GZ-Offline"))throw Error();
       const data=await response.json();
