@@ -1,3 +1,9 @@
+# 2026-12-30 · Central Hub preview
+
+- Preserved the college snapshot on archive/college-v1. Moved storefront home to ?gaming without changing product IDs.
+- Added the bilingual directory, public update manifest, resumable client, guest preferences, support and offline app shell.
+- Added optional OAuth, ticketing and admin review service. No production account deployment.
+
 # GameZone release review • 15 December 2026
 
 The supplied archives are the baseline. The website matches the corresponding source tree. No historical milestone or submission is inferred.

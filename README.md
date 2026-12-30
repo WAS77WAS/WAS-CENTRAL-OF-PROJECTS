@@ -1,34 +1,15 @@
-# GameZone • Section 2, Group 3 | CS3810 Web Development – Lab 8 course project
+# GameZone — Powered by WAS77WAS
 
-Arabic quick start in START_HERE.md.
+[المركز](https://was77was.github.io/GameZone/) · [الألعاب والأجهزة](https://was77was.github.io/GameZone/?gaming) · [التحميلات](https://was77was.github.io/GameZone/?view=downloads) · [الدعم](https://was77was.github.io/GameZone/?view=support)
 
-GameZone is a static storefront for games, consoles, PC hardware and accessories. It is built with HTML5, CSS3 (Flexbox, Grid and media queries), Vanilla JavaScript, inline SVG icons and LocalStorage. It has no framework, build step, server code, account or API key.
+GameZone — WAS77WAS Central Hub V1.0 is the target. The public hub is available as a guest-first static app. Account infrastructure is optional and requires separate deployment. See [current scope](PROGRESS.md) and [limitations](KNOWN-ISSUES.md).
 
-## Running it
+## التشغيل
 
-* **Simplest option:** extract the archive and open `index.html` (the `file://` scheme). Cross-page storage varies by browser. Assets work offline because the data is in local `.js` files, not fetched JSON.
-* **Recommended option** (one storage area shared by every page, so links can be shared):
-  `python3 -m http.server 8000 --bind 127.0.0.1`, then open http://127.0.0.1:8000/index.html.
+افتح index.html للمعاينة المحلية. لتجربة التحديثات والتخزين دون اتصال استخدم خادم ملفات محلياً، مثلاً `python -m http.server 8000 --bind 127.0.0.1` ثم افتح http://127.0.0.1:8000/. لا تضع ملفات خاصة في مجلد التقديم.
 
-## Pages (10)
+حُفظت [نسخة الجامعة](https://github.com/WAS77WAS/GameZone/tree/archive/college-v1) بتاريخها. يستخدم المتجر الأصلي 275 منتجاً، منها 75 لعبة. الأسعار والمخزون والسلة والطلبات لأغراض تجريبية. لا توجد مدفوعات. بيانات المواصفات موثقة بدرجات متفاوتة في صفحات المنتجات.
 
-| Page | Purpose |
-|---|---|
-| `index.html` | Home: spotlight carousel, featured items, categories, data-coverage stats |
-| `games.html` | Game list with filters (search, platform, genre, brand, max price, in stock, on sale, spec ranges), sorting, grid/list view |
-| `consoles.html` | Consoles and handhelds |
-| `accessories.html` | PC hardware and accessories (`?cat=gpu`, `cpu`, `monitor`, …) |
-| `deals.html` | Demo offers with a countdown |
-| `product.html?id=…` | Product page: gallery, buy box, measured performance, specifications grouped with recorded sources, related items |
-| `compare.html?ids=a,b,c` | Comparison of 2–3 items: key differences, performance (one test suite at a time), specification table, price and value, weighted recommendation, sources |
-| `cart.html` | Cart and wishlist, ZONE10 coupon, money in integer halalas |
-| `checkout.html` | Demo order form (no payment, no stored personal data) |
-| `contact.html` | Contact form with local validation |
+## Development
 
-Every page has English and Arabic (RTL) versions, a light/dark theme, grouped live search, a mega menu, and a footer with local date and time.
-
-## Demo data and limits
-
-Use the product link in the footer or open product.html?id=game-elden-ring. Compare uses the current selection or a sample pair when empty. ZONE10 applies a 10% discount before 15% demo tax and delivery. Prices, inventory and orders are simulated. The contact form sends nothing. Do not type personal information. Blocking local storage prevents reliable persistence between pages.
-
-This build keeps the supplied 275 products. Credit records do not establish a licence. In the source edition the docs folder includes a source index, Arabic editing guide, raw test evidence and reports. No installation is needed for the site.
+Start with [AGENTS](AGENTS.md), [architecture](ARCHITECTURE.md), [registry](PROJECT-REGISTRY.md), [update contract](UPDATE-STANDARD.md) and [tests](TESTING.md). Review [security](SECURITY.md), [privacy](PRIVACY.md), [costs](HOSTING-COSTS.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).

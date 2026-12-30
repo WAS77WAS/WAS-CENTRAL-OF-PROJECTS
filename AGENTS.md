@@ -1,0 +1,8 @@
+# GameZone contributor guide
+
+- Preserve archive/college-v1, the ten HTML documents, product IDs and gz.* storage keys. Never rewrite published history.
+- Work on a feature branch. Review git diff, run TESTING.md and require green CI before publishing.
+- Ship Arabic and English together. Test RTL and LTR with keyboard, 375 px, tablet and desktop.
+- Use only approved public metadata. Keep tokens, logs, recordings, study material, backend IDs and builds out of this repository.
+- Update js/registry.js for a project. Regenerate sw.js after any client edit. Legacy tools/make_pages.py would overwrite index.html and must not generate the hub.
+- Preserve CHANGELOG.md and PROGRESS.md. Treat old evidence in docs as college history.
