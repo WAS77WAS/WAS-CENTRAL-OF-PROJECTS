@@ -29,7 +29,7 @@
   const target=(p,url)=>p.pulse&&navigator.onLine?new URL("pulse.html?mode=auto",url).href:url;
   const pill=p=>p.pulse?'<small data-published="'+p.id+'">'+tr("Published","المنشور")+' · '+esc(published.get(p.id)||"—")+' · '+tr("Installed version shown in app","المثبّت يظهر داخل التطبيق")+'</small>':"";
   async function checkWeb(p){
-    try{published.set(p.id,(await Pulse.published(p.url)).version)}
+    try{if(!navigator.onLine||location.protocol==="file:")throw Error("offline");published.set(p.id,(await Pulse.published(p.url)).version)}
     catch{published.set(p.id,tr("Unverified","غير مؤكّد"))}
     document.querySelectorAll('[data-published="'+p.id+'"]').forEach(el=>el.outerHTML=pill(p));
   }
