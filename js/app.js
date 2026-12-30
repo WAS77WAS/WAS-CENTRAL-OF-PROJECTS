@@ -368,3 +368,9 @@ window.GZ = window.GZ || {};
 if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).catch(() => console.warn("GameZone offline cache unavailable"));
 }
+if (location.protocol === "https:" || location.protocol === "http:") {
+  const manifest = document.createElement("link");
+  manifest.rel = "manifest";
+  manifest.href = "manifest.webmanifest";
+  document.head.append(manifest);
+}
