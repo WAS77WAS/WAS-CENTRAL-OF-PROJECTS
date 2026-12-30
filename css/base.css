@@ -247,3 +247,7 @@ main:focus {
     scroll-behavior: auto !important;
   }
 }
+:root{--bg:#0a0a0b;--surface:#151517;--surface-2:#1e1e21;--border:#303034;--accent:#ff5262;--accent-2:#ff808c;--accent-strong:#ce1129;--grad:linear-gradient(135deg,#fa3548,#c20b25);--glow:0 0 18px #db102544}
+[data-theme=light]{--accent:#b40824;--accent-2:#9d1728;--accent-strong:#ab0d23;--grad:linear-gradient(135deg,#d32036,#ad1024)}
+.demo-strip{text-align:center;font-size:.82rem;padding:4px;background:var(--surface-2)}
+.demo-strip a{color:var(--accent);font-weight:bold}

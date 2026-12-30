@@ -276,7 +276,7 @@ window.GZ = window.GZ || {};
       $("#codeError").textContent = "";
       el.removeAttribute("aria-invalid");
     }
-    if (el.id === "global") {
+    if (el.id === "global" && $("#hits")) {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => GZ.renderHits(el.value), 80);
     } else if (el.id === "find") {

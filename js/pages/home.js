@@ -83,7 +83,7 @@ GZ.pages = GZ.pages || {};
   function searchResults(q) {
     const groups = GZ.searchGroups(q, 0);
     const total = groups.reduce((a, g) => a + g.total, 0);
-    return `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html" }, { label: t("searchLabel"), href: "#" }])}
+    return `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html?gaming" }, { label: t("searchLabel"), href: "#" }])}
       <div class="page-head" id="search"><h1>${t("searchLabel")}: “${esc(q)}”</h1><p class="lead" role="status">${t("results", { n: total })}</p></div>
       ${groups.length ? groups.map((g, i) => `<section class="block" aria-labelledby="sg${i}"><div class="block-head"><h2 id="sg${i}">${esc(GZ.catLabel(g.cat))} <span class="count">${g.total}</span></h2><a href="${GZ.catUrl(g.cat)}&amp;q=${encodeURIComponent(q)}">${t("seeAll")}</a></div>${GZ.grid(g.items)}</section>`).join("")
         : GZ.empty(t("searchNone"), t("noResultsHelp"))}`;

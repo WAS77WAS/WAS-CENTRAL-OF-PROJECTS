@@ -131,7 +131,7 @@ GZ.pages = GZ.pages || {};
       const p = GZ.byId(GZ.params.get("id"));
       if (!p) {
         document.title = t("notFound") + " | GameZone";
-        main.innerHTML = `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html" }, { label: t("notFound"), href: "#" }])}
+        main.innerHTML = `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html?gaming" }, { label: t("notFound"), href: "#" }])}
           <h1>${t("notFound")}</h1>${GZ.empty(t("notFound"), t("notFoundText"), `<a class="btn btn-primary" href="index.html">${t("page.index")}</a>`)}`;
         return;
       }
@@ -141,7 +141,7 @@ GZ.pages = GZ.pages || {};
       document.title = p.name + " | GameZone";
 
       const dept = GZ.deptOf(p.cat);
-      const trail = [{ label: t("page.index"), href: "index.html" }];
+      const trail = [{ label: t("page.index"), href: "index.html?gaming" }];
       if (dept) trail.push({ label: L(dept.label), href: dept.page + (dept.cats.length > 1 || dept.page === "accessories.html" ? "?cat=" + p.cat : "") });
       if (dept && dept.page === "accessories.html") trail.push({ label: GZ.catLabel(p.cat), href: GZ.catUrl(p.cat) });
       if (GZ.subLabel(p)) trail.push({ label: GZ.subLabel(p), href: GZ.catUrl(p.cat, p.sub) });

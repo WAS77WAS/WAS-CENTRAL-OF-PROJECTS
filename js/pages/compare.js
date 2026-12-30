@@ -348,7 +348,7 @@ GZ.pages = GZ.pages || {};
       }
       const list = state.compare.map(GZ.byId).filter(Boolean);
       const group = E.commonGroup(list);
-      const trail = GZ.breadcrumbs([{ label: t("page.index"), href: "index.html" }, { label: t("page.compare"), href: "#" }]);
+      const trail = GZ.breadcrumbs([{ label: t("page.index"), href: "index.html?gaming" }, { label: t("page.compare"), href: "#" }]);
       const tools = list.length ? `<div class="cmp-toolbar">
           <button type="button" class="btn btn-ghost btn-sm" data-act="share">${GZ.icon("share")}${t("shareCompare")}</button>
           ${list.length >= 2 ? `<button type="button" class="btn btn-ghost btn-sm" data-act="saveCmp">${GZ.icon("bookmark")}${t("saveCompare")}</button>` : ""}

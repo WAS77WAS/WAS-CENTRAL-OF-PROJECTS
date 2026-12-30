@@ -73,7 +73,7 @@ GZ.pages = GZ.pages || {};
   GZ.pages.cart = {
     render(main) {
       const wishTab = location.hash === "#saved";
-      main.innerHTML = `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html" }, { label: wishTab ? t("wishlist") : t("cart"), href: "#" }])}
+      main.innerHTML = `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html?gaming" }, { label: wishTab ? t("wishlist") : t("cart"), href: "#" }])}
         <div class="page-head"><h1>${t("page.cart")}</h1></div>
         <nav class="tabs" aria-label="${t("page.cart")}"><a href="cart.html" class="tab${wishTab ? "" : " active"}"${wishTab ? "" : ' aria-current="page"'}>${GZ.icon("cart")}${t("cart")} <span class="count">${GZ.cartCount()}</span></a>
           <a href="cart.html#saved" class="tab${wishTab ? " active" : ""}"${wishTab ? ' aria-current="page"' : ""}>${GZ.icon("heart")}${t("wishlist")} <span class="count">${state.wish.length}</span></a></nav>
@@ -140,7 +140,7 @@ GZ.pages = GZ.pages || {};
 
   GZ.pages.checkout = {
     render(main) {
-      main.innerHTML = `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html" }, { label: t("cart"), href: "cart.html" }, { label: t("page.checkout"), href: "#" }])}
+      main.innerHTML = `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html?gaming" }, { label: t("cart"), href: "cart.html" }, { label: t("page.checkout"), href: "#" }])}
         <div class="page-head"><h1>${t("page.checkout")}</h1></div>
         <p role="status" class="success" id="orderDone" tabindex="-1">${GZ._orderMsg || ""}</p>
         ${GZ.cartItems().length ? `<div class="cart-layout">${checkoutForm()}<div id="bill">${GZ.billHtml()}</div></div>` : GZ.empty(t("cartEmpty"), t("cartEmptyCheckout"), `<a class="btn btn-primary" href="games.html">${t("continueShopping")}</a>`)}
@@ -161,7 +161,7 @@ GZ.pages = GZ.pages || {};
 
   GZ.pages.contact = {
     render(main) {
-      main.innerHTML = `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html" }, { label: t("page.contact"), href: "#" }])}
+      main.innerHTML = `${GZ.breadcrumbs([{ label: t("page.index"), href: "index.html?gaming" }, { label: t("page.contact"), href: "#" }])}
         <div class="page-head"><h1>${t("page.contact")}</h1></div>
         <div class="contact-layout">
           <div>

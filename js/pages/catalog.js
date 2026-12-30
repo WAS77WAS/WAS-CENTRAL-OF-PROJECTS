@@ -186,7 +186,7 @@ GZ.pages = GZ.pages || {};
   }
 
   function crumbs() {
-    const trail = [{ label: t("page.index"), href: "index.html" }, { label: t("page." + GZ.page), href: GZ.page + ".html" }];
+    const trail = [{ label: t("page.index"), href: "index.html?gaming" }, { label: t("page." + GZ.page), href: GZ.page + ".html" }];
     if (F.cat && scopeCats().length > 1) trail.push({ label: GZ.catLabel(F.cat), href: GZ.page + ".html?cat=" + F.cat });
     if (F.sub) trail.push({ label: L(GZ.categories[F.cat].subs[F.sub]), href: "#" });
     return GZ.breadcrumbs(trail);

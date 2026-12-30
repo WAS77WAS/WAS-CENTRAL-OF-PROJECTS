@@ -101,7 +101,7 @@ window.GZ = window.GZ || {};
   const ALL_PAGES = ["index", "games", "consoles", "accessories", "deals", "product", "compare", "cart", "checkout", "contact"];
   GZ.ALL_PAGES = ALL_PAGES;
   const pageLink = (key, cls = "") =>
-    `<a class="${cls}${GZ.page === key ? " active" : ""}" href="${key}.html${key === "product" ? "?id=" + (state.recent[0] || "game-elden-ring") : key === "compare" && !state.compare.length ? "?ids=game-elden-ring,game-cyberpunk-2077" : ""}"${GZ.page === key ? ' aria-current="page"' : ""}>${t("page." + key)}</a>`;
+    `<a class="${cls}${GZ.page === key ? " active" : ""}" href="${key}.html${key === "index" ? "?gaming" : key === "product" ? "?id=" + (state.recent[0] || "game-elden-ring") : key === "compare" && !state.compare.length ? "?ids=game-elden-ring,game-cyberpunk-2077" : ""}"${GZ.page === key ? ' aria-current="page"' : ""}>${t("page." + key)}</a>`;
 
   GZ.countIn = (cat, sub) => GZ.products.filter((p) => p.cat === cat && (!sub || p.sub === sub)).length;
   GZ.catUrl = (cat, sub) => {
@@ -131,7 +131,7 @@ window.GZ = window.GZ || {};
   GZ.renderHeader = function () {
     const cartCount = Object.values(state.cart).reduce((a, b) => a + b, 0);
     const header = GZ.$("header.site-header");
-    header.innerHTML = `
+    header.innerHTML = `<div class="demo-strip"><a href="index.html">GameZone Hub</a> · ${state.lang==="ar"?"الأسعار والمخزون والطلبات تجريبية":"Demo pricing, inventory and orders"}</div>
       <div class="wrap header-row">
         <button type="button" class="icon-btn menu-btn" data-act="menu" aria-expanded="false" aria-controls="drawer">${GZ.icon("menu")}<span class="sr-only">${t("menu")}</span></button>
         <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="34" height="34"><span>Game<b>Zone</b></span></a>
