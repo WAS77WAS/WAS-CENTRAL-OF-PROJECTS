@@ -139,7 +139,7 @@ window.GZ = window.GZ || {};
         return rerender('[data-act="lang"]');
       case "theme":
         state.theme = state.theme === "light" ? "dark" : "light";
-        GZ.save("theme", state.theme);
+        wasAppearance.set(state.theme);
         return rerender('[data-act="theme"]');
       case "view":
         state.view = id === "list" ? "list" : "grid";
@@ -357,7 +357,7 @@ window.GZ = window.GZ || {};
 
   window.addEventListener("hashchange", () => { if (GZ.page === "cart") rerender("main h1"); });
   window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
-  window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith("gz.")) { GZ.loadState(); rerender(); } });
+  window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith("gz.") && !e.key.startsWith("gz.sync2.")) { GZ.loadState(); rerender(); } });
 
   /* ------------------------------------------------------------ Start */
   GZ.loadState();

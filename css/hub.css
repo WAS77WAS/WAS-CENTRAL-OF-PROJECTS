@@ -71,3 +71,36 @@
 @media(max-width:720px){.hub .bar{font-size:.83rem}.hub .launch{padding:22px}.hub .emblem{height:66%;top:-4%;inset-inline-end:-4%;opacity:.85}.hub .launch p{font-size:1.1rem}.hub .bar nav{gap:6px 14px}.hub .preferences{gap:9px}.hub .bar .logo{font-size:1.12rem}.hub .project{padding:16px}.hub .overline{font-size:.65rem}}
 @media(max-width:560px){.hub .project .identity{display:grid;grid-template-columns:54px 1fr;column-gap:10px;padding-inline-end:40px}.hub .project .mark{grid-row:span 2;margin:0}.hub .project .role{font-size:.86rem}.hub .bar .preferences{margin-inline-start:auto;width:auto}.hub .bar{gap:6px}.hub .bar .logo img{width:22px}.hub .bar button{min-width:30px}.hub .project h3{font-size:1.14rem}.hub .launch h1{font-size:2.65rem}.hub .buttons{gap:10px}.hub .project .pin{top:12px;inset-inline-end:10px}}
 @media(max-width:390px){.hub .bar .preferences{width:100%}.hub .emblem{height:54%;inset-inline-end:-5%;top:5%}}
+/* Center 2.0 */
+.hub main,.hub .wrap{max-width:1160px}
+.hub .bar{gap:32px}
+.hub .bar nav{gap:22px}
+.hub .bar a.selected{border-bottom:2px solid var(--accent);padding-block:8px}
+.hero2,.line,.filters2{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero2{justify-content:space-between;padding:35px 0 30px}
+.eyebrow{color:var(--accent);font:700 .78rem var(--mono);letter-spacing:.17em}
+.hero2 h1{margin:8px 0 0;font-size:clamp(2rem,4vw,3rem)}
+.hero2 .finder{margin:0;width:470px;max-width:100%;border-color:var(--border-strong);background:var(--surface);color:var(--text)}
+.hero2 .finder input{color:var(--text)}
+.hero2 .finder input::placeholder{color:var(--muted)}
+.hub .projectGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hub .project{padding:26px;border-radius:20px;background:linear-gradient(135deg,var(--surface-2),var(--surface) 75%);transition:border-color .18s}
+.hub .project .mark{height:54px;width:54px;margin-bottom:20px}
+.hub .project h3{font-size:1.45rem;margin-bottom:4px}
+.hub .project .buttons{padding-top:24px}
+.hub .project .buttons a{width:100%;text-align:center;padding:11px}
+.hub .project .more{background:var(--surface-3);color:var(--muted)}
+.hub footer{margin-top:36px}
+.line{border-top:1px solid var(--border);padding:16px 4px;text-decoration:none;color:var(--text);flex-wrap:nowrap}
+.line span:nth-child(2){flex:1}
+.line .mark{flex-shrink:0;margin:0}
+.line:hover b{color:var(--accent)}
+.line .sub{margin:3px 0}
+.filters2{margin:20px 0}
+.hub .filters2 input,.filters2 button,.filters2 select{font:inherit;border:1px solid var(--border-strong);color:var(--text);padding:9px 12px;border-radius:10px;background:var(--surface-2);max-width:100%;min-width:0}
+.event{border-inline-start:2px solid var(--accent);padding-inline:14px;margin:16px 0}
+.hub [hidden]{display:none!important}
+.hub .panel .action{margin:8px 5px;overflow-wrap:anywhere}
+.hub .panel .more{display:inline-block}
+@media(max-width:900px){.hub .projectGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub .bar{gap:12px}.hero2{padding:16px 0}.hero2 .finder{width:100%}}
+@media(max-width:600px){.hub .projectGrid{grid-template-columns:1fr;gap:12px}.hub .bar nav{gap:12px;justify-content:space-between}.hub .project{padding:16px}.hub .project .buttons{padding-top:12px}.hub .project .mark{margin:0}.hub .bar .preferences{width:auto}.hub .project h3{font-size:1.18rem}.hero2 h1{font-size:1.8rem}.hub .bar{font-size:.8rem}}

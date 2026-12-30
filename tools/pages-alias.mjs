@@ -1,7 +1,7 @@
 // Build only public routing rules. Keep the original storage origin for every app.
 import fs from "node:fs";
 import vm from "node:vm";
-const root="https://was77was.github.io/GameZone/";
+const root="https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/";
 const ctx={GZ:{}};
 vm.runInNewContext(fs.readFileSync("js/registry.js","utf8"),ctx);
 const paths=new Map([["/",root],["/index.html",root]]);

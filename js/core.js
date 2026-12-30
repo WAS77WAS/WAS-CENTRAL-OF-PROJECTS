@@ -73,7 +73,7 @@ window.GZ = window.GZ || {};
     // Language & theme (v1 stored booleans "ar" / "light": migrate them once).
     const lang = GZ.read("lang");
     state.lang = lang === "ar" || lang === "en" ? lang : GZ.read("ar") === true ? "ar" : "en";
-    const theme = GZ.read("theme");
+    const theme = window.wasAppearance?.mode==="system"?document.documentElement.dataset.theme:GZ.read("theme");
     state.theme = theme === "light" || theme === "dark" ? theme : GZ.read("light") === true ? "light" : "dark";
 
     state.wish = GZ.cleanIds(GZ.read("wish"));

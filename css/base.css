@@ -251,3 +251,4 @@ main:focus {
 [data-theme=light]{--accent:#b40824;--accent-2:#9d1728;--accent-strong:#ab0d23;--grad:linear-gradient(135deg,#d32036,#ad1024)}
 .demo-strip{text-align:center;font-size:.82rem;padding:4px;background:var(--surface-2)}
 .demo-strip a{color:var(--accent);font-weight:bold}
+:root[data-theme=light]{--bg:#f6f6f8;--bg-2:#ececef;--surface:#fff;--surface-2:#fafafa;--surface-3:#ececef;--border:#d6d6da;--border-strong:#777780;--text:#17171c;--muted:#51515c;--header-bg:#fffffffa;--tray-bg:#fffffffa;--faint:#62626b;color-scheme:light}

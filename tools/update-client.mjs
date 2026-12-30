@@ -5,7 +5,7 @@ import {mkdir,stat,rename,unlink} from "node:fs/promises";
 import {join} from "node:path";
 import {pipeline} from "node:stream/promises";
 export async function latest(project,channel="stable"){
-  const r=await fetch("https://was77was.github.io/GameZone/api/v1/manifest.json",{redirect:"error",signal:AbortSignal.timeout(8000)});
+  const r=await fetch("https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/api/v1/manifest.json",{redirect:"error",signal:AbortSignal.timeout(8000)});
   if(!r.ok)throw Error("Manifest unavailable");
   const data=await r.json();
   if(data.schema!==1)throw Error("Unsupported update schema");
