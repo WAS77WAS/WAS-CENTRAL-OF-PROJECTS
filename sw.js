@@ -1,4 +1,4 @@
-const version="gz-hub-24fc48759ebbe12c";
+const version="gz-hub-21f845e3ee3552b6";
 const shell=["accessories.html","cart.html","checkout.html","compare.html","consoles.html","contact.html","css/base.css","css/components.css","css/hub.css","css/layout.css","css/pages.css","deals.html","games.html","images/icon-192.png","images/icon-512.png","images/logo.svg","index.html","js/account.js","js/app.js","js/compare-engine.js","js/core.js","js/data/benchmarks.js","js/data/products-accessories.js","js/data/products-consoles.js","js/data/products-displays.js","js/data/products-games.js","js/data/products-pc.js","js/data/specs.js","js/data/taxonomy.js","js/i18n.js","js/pages/catalog.js","js/pages/compare.js","js/pages/home.js","js/pages/hub.js","js/pages/product.js","js/pages/shop.js","js/recommend.js","js/registry.js","js/releases.js","js/ui.js","manifest.webmanifest","product.html"];
 // Let existing windows finish before activating an update.
 self.addEventListener("install",event=>event.waitUntil(

@@ -14,6 +14,12 @@ const releases=source.filter(r=>!r.draft&&r.published_at).map(r=>{
   return {project:"translator",version,channel:r.prerelease?"beta":"stable",platform:"windows-x64",date:r.published_at,signature:r.body.includes('Unsigned')?'unsigned':'unknown',notes,files};
 }).sort((a,b)=>b.version.localeCompare(a.version,'en',{numeric:true}));
 if(!releases.length)throw Error("Empty release list");
-const json=JSON.stringify({schema:1,releases,events:[]},null,2);
+const path="api/v1/manifest.json";
+const previous=fs.existsSync(path)?JSON.parse(fs.readFileSync(path)):{events:[],releases:[]};
+const fresh=new Set(releases.map(r=>r.version));
+for(const r of previous.releases){
+  if(r.project!=="translator"||!fresh.has(r.version))releases.push(r);
+}
+const json=JSON.stringify({schema:1,releases,events:previous.events},null,2);
 fs.writeFileSync('api/v1/manifest.json',json+'\n');
 fs.writeFileSync('js/releases.js','GZ.feed='+JSON.stringify(JSON.parse(json))+';\n');

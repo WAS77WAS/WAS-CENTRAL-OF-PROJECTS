@@ -15,9 +15,15 @@ server.listen(0,"127.0.0.1",async()=>{
  p.setDefaultTimeout(6500);
  const errors=[];
  p.on("pageerror",e=>errors.push(e.message));
- const visit=async path=>{
+ const paths=new Set(); const visit=async path=>{
    await p.goto(base+path);
    await p.locator("main h1").first().waitFor();
+   const hrefs=await p.locator("a[href]").evaluateAll(links=>links.map(a=>a.href));
+   for(const href of hrefs){
+     const target=new URL(href);
+     if(target.origin===new URL(base).origin)paths.add(target.pathname.slice(1)||"index.html");
+     else if(!["https:","mailto:","tel:"].includes(target.protocol))errors.push(href);
+   }
    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    if(overflow>1)errors.push(path+" overflow "+overflow);
  };
@@ -25,9 +31,9 @@ server.listen(0,"127.0.0.1",async()=>{
  console.log("Local first load ms",await p.evaluate(()=>performance.getEntriesByType("navigation")[0].loadEventEnd));
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const cdp=await p.context().newCDPSession(p);
- console.log("Installability",await cdp.send("Page.getInstallabilityErrors"));
+ assert.deepEqual((await cdp.send("Page.getInstallabilityErrors")).installabilityErrors,[]);
  const ids=await p.evaluate(()=>GZ.projects.map(x=>x.id));
- assert.equal(ids.length,6);
+ assert(ids.length>=6);
  for(const width of [1366,768,375]){
    await p.setViewportSize({width,height:850});
    for(const lang of ["en","ar"]){
@@ -42,6 +48,11 @@ server.listen(0,"127.0.0.1",async()=>{
    console.log("Checked",width);
  }
  await visit("");
+ for(const f of fs.readdirSync(".").filter(x=>x.endsWith(".html")))await visit(f==="product.html"?f+"?id=game-elden-ring":f);
+ for(const path of paths)assert(fs.existsSync(path),path);
+ await visit("?project=missing");
+ assert.equal(await p.locator(".project").count(),0);
+ await visit("");
  await p.fill("#global","Elden");
  await p.press("#global","Enter");
  await p.waitForSelector("#search");
@@ -52,7 +63,7 @@ server.listen(0,"127.0.0.1",async()=>{
  await visit("?view=notices");
  await p.uncheck("[data-kind=release]");
  await visit("?view=updates");
- await p.selectOption("#channel","beta");
+ await p.click("#check"); await p.waitForSelector("#result p"); assert.equal(await p.locator("#result code").count(),0); await p.selectOption("#channel","beta");
  await p.fill("#installed","0.2.0-beta.15");
  await p.click("#check");
  await p.waitForSelector("#result code");

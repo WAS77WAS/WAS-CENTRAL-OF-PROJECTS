@@ -35,7 +35,7 @@
       <button data-act="theme" aria-label="${GZ.t(state.theme==="dark"?"themeLight":"themeDark")}">${icon(state.theme==="dark"?"sun":"moon")}</button></div>
       </div>`;
   };
-  const shortcuts=()=>`<div class="quick">${link("index.html?gaming",icon("grid")+" Gaming")}
+  const shortcuts=()=>`<div class="quick">${link("index.html?gaming",icon("grid")+tr(" Gaming"," الألعاب والأجهزة"))}
     ${link("games.html",tr("Game library","مكتبة الألعاب"))}${link("compare.html",tr("Compare","المقارنة"))}
     ${link("accessories.html",tr("PC hardware","قطع الكمبيوتر"))}${link("cart.html#saved",tr("Wishlist","قائمة الأمنيات"))}</div>`;
   GZ.renderFooter=()=>document.querySelector("footer").innerHTML=`<div class="wrap">${shortcuts()}<p dir="ltr">GameZone — Powered by WAS77WAS</p></div>`;
@@ -51,6 +51,7 @@
       heading(L(sections.home),grid(projects.filter(p=>!p.future)))+
       heading(tr("Latest updates","آخر التحديثات"),news(false))+
       heading(tr("Coming projects","مشاريع مستقبلية"),grid(projects.filter(p=>p.future)))+
+      detail(tr("Install GameZone","تثبيت GameZone"),note(tr("Use Install app in your browser menu or Add to Home Screen where available. After the first online load you can reopen the catalog offline. Downloads and external sites still require internet.","اختر تثبيت التطبيق من قائمة المتصفح أو الإضافة إلى الشاشة الرئيسية عند توفرها. بعد التحميل الأول يمكنك فتح الكتالوج دون اتصال. تتطلب التحميلات والمواقع الخارجية الإنترنت.")))+
       detail(tr("How do favorites work?","كيف تعمل المفضلة؟"),note(tr("Use the star to pin projects on this browser. Your game wishlist stays separate.","استخدم النجمة لتثبيت المشاريع على هذا المتصفح. تبقى قائمة أمنيات المتجر مستقلة.")));
   }
   function search(main){
@@ -60,6 +61,8 @@
     const services=Object.keys(sections).filter(k=>match(sections[k].join(" ")));
     if(apps.length||services.length){
       main.querySelector(".empty")?.remove();
+      const n=GZ.searchGroups(q,0).reduce((a,g)=>a+g.total,0)+apps.length+services.length;
+      main.querySelector("#search .lead").textContent=GZ.t("results",{n});
       main.querySelector("#search").insertAdjacentHTML("afterend",grid(apps)+'<div class="quick">'+services.map(nav).join("")+'</div>');
     }
     main.insertAdjacentHTML("afterbegin",note(tr("Store prices and inventory are simulated.","أسعار المتجر والمخزون تجريبية.")));
@@ -94,10 +97,10 @@
   const types={release:["Release","إصدار"],critical:["Important update","تحديث مهم"],fix:["Fix","إصلاح"],launch:["Launch","إطلاق"],outage:["Outage","توقف"],announcement:["Announcement","إعلان"]};
   const checked=k=>!values("muted").includes(k);
   function notices(){
-    return news(true)+heading(tr("Show in this browser","إظهار في هذا المتصفح"),Object.entries(types).map(([k,v])=>`<label><input type="checkbox" data-kind="${k}" ${checked(k)?"checked":""}> ${L(v)}</label>`).join(""));
+    return note(tr("These filters affect this inbox only. They do not change app updates.","تؤثر الفلاتر في هذا الصندوق فقط، ولا تغيّر تحديثات التطبيقات."))+news(true)+heading(tr("Show in this browser","إظهار في هذا المتصفح"),Object.entries(types).map(([k,v])=>`<label><input type="checkbox" data-kind="${k}" ${checked(k)?"checked":""}> ${L(v)}</label>`).join(""));
   }
   function account(){
-    return note(tr("Guest · Language, theme, favorites and notification settings are saved in this browser.","زائر · تُحفظ اللغة والمظهر والمفضلة وإعدادات الإشعارات في هذا المتصفح."))+
+    return note(tr("Language, theme, favorites and notification settings are saved in this browser.","تُحفظ اللغة والمظهر والمفضلة وإعدادات الإشعارات في هذا المتصفح."))+
       grid(projects.filter(p=>values("projects").includes(p.id)))+
       link("?view=notices",L(sections.notices),"action")+'<div id="session"></div>';
   }
@@ -106,6 +109,10 @@
     const key=Object.hasOwn(views,route)?route:"home";
     document.title=(current?.name||L(sections[key]))+" | GameZone — Powered by WAS77WAS";
     if(q)return search(main);
+    if(params.has("project")&&!current){
+      main.innerHTML="<h1>"+tr("Project unavailable","المشروع غير متاح")+"</h1>"+nav("home");
+      return;
+    }
     main.innerHTML=current&&key==="home"?project(current):key==="home"?home():
       `<h1>${L(sections[key])}</h1><div class="panel">${views[key]()}</div>`;
   }
@@ -119,15 +126,21 @@
   document.addEventListener("click",e=>{
     const b=e.target.closest("button");
     if(!b)return;
-    if(b.dataset.pin)toggle("projects",b.dataset.pin);
+    if(b.dataset.pin){toggle("projects",b.dataset.pin);document.querySelector('[data-pin="'+b.dataset.pin+'"]')?.focus({preventScroll:true})}
     if(b.id==="go"){
       const term=document.querySelector("#global").value.trim();
       if(term)location.href="?q="+encodeURIComponent(term);
     }
-    if(b.id==="check")refresh(true);
+    if(b.id==="check"){b.disabled=true;refresh(true).finally(()=>{b.disabled=false})}
   });
   document.addEventListener("change",e=>{
-    if(e.target.dataset.kind)toggle("muted",e.target.dataset.kind);
+    if(["channel","app"].includes(e.target.id)){
+      document.querySelector("#result").textContent="";
+      document.querySelector("#channelTip").textContent=document.querySelector("#channel").value==="beta"?
+        tr("Beta builds may be unstable. Back up your data before testing. This choice applies to this check only.","قد تكون النسخ التجريبية غير مستقرة. انسخ بياناتك احتياطياً قبل التجربة. يخص الاختيار هذا الفحص فقط."):
+        tr("Only stable builds will be shown. Changing channels does not modify the installed app.","تظهر الإصدارات المستقرة فقط. لا يؤدي تغيير القناة إلى تعديل التطبيق المثبت.");
+    }
+    if(e.target.dataset.kind){toggle("muted",e.target.dataset.kind);document.querySelector('[data-kind="'+e.target.dataset.kind+'"]')?.focus({preventScroll:true})}
   });
   let {releases,events}=GZ.feed;
   const validVersion=s=>typeof s==="string"&&/^\d{1,8}\.\d{1,8}\.\d{1,8}(-beta\.\d{1,8})?$/.test(s);
@@ -178,7 +191,7 @@
     return news(false)+note(tr("The hub checks on opening. Enter your version for comparison. Beta is opt-in. No automatic installation.","يفحص المركز عند الفتح. أدخل إصدارك للمقارنة. القناة التجريبية اختيارية ولا يتم التثبيت تلقائياً."))+
       `<label>${tr("App","التطبيق")} <select id="app">${projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}</select></label>
       <label>${tr("Channel","القناة")} <select id="channel"><option value="stable">${tr("Stable","مستقرة")}</option><option value="beta">${tr("Beta","تجريبية")}</option></select></label>
-      <label>${tr("Installed version","الإصدار المثبت")} <input id="installed" dir="ltr" maxlength="44" placeholder="0.2.0-beta.15"></label>
+      <p class="sub" role="status" id="channelTip"></p><label>${tr("Installed version","الإصدار المثبت")} <input id="installed" dir="ltr" maxlength="44" placeholder="0.2.0-beta.15"></label>
       <button class="action" id="check">${tr("Check now","تحقق الآن")}</button><div id="result" role="status"></div>`;
   }
   function compare(a,b){
@@ -195,7 +208,7 @@
       online=true;
       const changed=JSON.stringify(data)!==JSON.stringify({schema:1,releases,events});
       ({releases,events}=data);
-      if(changed&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account")render(document.querySelector("main"));
+      if(changed&&route!=="updates"&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account")render(document.querySelector("main"));
     }catch{ /* retain the reviewed snapshot */ }
     const out=document.querySelector("#result");
     if(!manual||!out)return;
