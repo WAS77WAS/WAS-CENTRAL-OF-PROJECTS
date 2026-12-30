@@ -365,3 +365,6 @@ window.GZ = window.GZ || {};
   GZ.render();
   setInterval(() => { GZ.tickClock(); GZ.tickDeals(); }, 1000);
 })();
+if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).catch(() => console.warn("GameZone offline cache unavailable"));
+}

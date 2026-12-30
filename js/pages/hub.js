@@ -109,12 +109,12 @@
     main.innerHTML=current&&key==="home"?project(current):key==="home"?home():
       `<h1>${L(sections[key])}</h1><div class="panel">${views[key]()}</div>`;
   }
-  GZ.pages.index={render};
+  GZ.pages.index={render(main){render(main); GZ.showAccount()}};
   function toggle(key,value){
     const set=new Set(values(key));
     if(set.has(value))set.delete(value);else set.add(value);
     GZ.save(key,[...set]);
-    render(document.querySelector("main"));
+    GZ.pages.index.render(document.querySelector("main"));
   }
   document.addEventListener("click",e=>{
     const b=e.target.closest("button");
@@ -207,4 +207,5 @@
   }
   if(location.protocol!=="file:")refresh(false);
 })();
+
 

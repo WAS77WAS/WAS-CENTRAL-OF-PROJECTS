@@ -1,0 +1,1 @@
+exclude: [docs, tools, tests, server, private, README.md, START_HERE.md, PROGRESS.md, RELEASE_VERSION, AGENTS.md]

@@ -1,0 +1,80 @@
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||"playwright-core");
+const http=require("node:http"),fs=require("node:fs"),assert=require("node:assert/strict");
+const server=http.createServer((req,res)=>{
+ const path=new URL(req.url,"http://localhost").pathname.slice(1)||"index.html";
+ if(!/^(?:[\w-]+\.(html|webmanifest|js)|(?:css|js|images|api)\/[\w/-]+\.(?:js|json|css|png|svg|webp))$/.test(path)||!fs.existsSync(path)){res.writeHead(404).end();return}
+ res.setHeader("content-type",({html:"text/html;charset=utf-8",css:"text/css",js:"text/javascript",svg:"image/svg+xml",json:"application/json",webmanifest:"application/manifest+json",png:"image/png",webp:"image/webp"})[path.split(".").pop()]);
+ res.end(fs.readFileSync(path));
+});
+server.listen(0,"127.0.0.1",async()=>{
+ let b;
+ try{
+ b=await chromium.launchPersistentContext("",{channel:process.env.CHANNEL||undefined});
+ const base="http://127.0.0.1:"+server.address().port+"/";
+ const p=await b.newPage();
+ p.setDefaultTimeout(6500);
+ const errors=[];
+ p.on("pageerror",e=>errors.push(e.message));
+ const visit=async path=>{
+   await p.goto(base+path);
+   await p.locator("main h1").first().waitFor();
+   const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+   if(overflow>1)errors.push(path+" overflow "+overflow);
+ };
+ await visit("");
+ console.log("Local first load ms",await p.evaluate(()=>performance.getEntriesByType("navigation")[0].loadEventEnd));
+ await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const cdp=await p.context().newCDPSession(p);
+ console.log("Installability",await cdp.send("Page.getInstallabilityErrors"));
+ const ids=await p.evaluate(()=>GZ.projects.map(x=>x.id));
+ assert.equal(ids.length,6);
+ for(const width of [1366,768,375]){
+   await p.setViewportSize({width,height:850});
+   for(const lang of ["en","ar"]){
+     await visit("");
+     if(await p.locator("html").getAttribute("lang")!==lang)await p.click("[data-act=lang]");
+     assert.equal(await p.locator("html").getAttribute("dir"),lang==="ar"?"rtl":"ltr");
+     if(process.env.CAPTURE&&width!==768)await p.screenshot({path:process.env.CAPTURE+"/"+width+"-"+lang+".png"});
+     for(const route of [...ids.map(x=>"?project="+x),...["support","notices","account","updates","downloads"].map(x=>"?view="+x),"?gaming","games.html","compare.html","?q=Elden","?q=translator"]){
+       await visit(route);
+     }
+   }
+   console.log("Checked",width);
+ }
+ await visit("");
+ await p.fill("#global","Elden");
+ await p.press("#global","Enter");
+ await p.waitForSelector("#search");
+ assert.match(await p.innerText("main h1"),/Elden/);
+ await visit("");
+ await p.click("[data-pin=study]");
+ await p.click("[data-act=theme]");
+ await visit("?view=notices");
+ await p.uncheck("[data-kind=release]");
+ await visit("?view=updates");
+ await p.selectOption("#channel","beta");
+ await p.fill("#installed","0.2.0-beta.15");
+ await p.click("#check");
+ await p.waitForSelector("#result code");
+ assert.equal(await p.locator("#result a").count(),3);
+ console.log(await p.innerText("#result p:first-child"));
+ await visit("games.html");
+ await p.click(".filters-open"); await p.fill("#f-query","Elden");
+ await p.waitForFunction(()=>document.querySelectorAll("main article").length===1);
+ await visit("product.html?id=game-elden-ring");
+ await p.click(".buybox [data-act=add]");
+ await p.context().setOffline(true);
+ await visit("");
+ assert.equal(await p.locator("[data-pin=study]").count(),2);
+ assert.equal(await p.locator("html").getAttribute("data-theme"),"light");
+ await visit("?view=notices");
+ assert.equal(await p.isChecked("[data-kind=release]"),false);
+ await visit("cart.html");
+ assert.equal(await p.evaluate(()=>GZ.cartCount()),1);
+ await visit("?view=downloads");
+ await visit("?gaming");
+ assert.deepEqual([...new Set(errors)],[]);
+ console.log("Hub navigation, update comparison, search, filter, offline cart and preferences passed");
+ }catch(e){console.error(e);process.exitCode=1}finally{await b?.close();server.close()}
+});
+

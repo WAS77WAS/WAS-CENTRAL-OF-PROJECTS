@@ -1,0 +1,27 @@
+// Let existing windows finish before activating an update.
+self.addEventListener("install",event=>event.waitUntil(
+  caches.open(version).then(c=>c.addAll(shell.map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"}))))
+));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+  for(const key of await caches.keys())if(key.startsWith("gz-hub-")&&key!==version)await caches.delete(key);
+  await self.clients.claim();
+})()));
+self.addEventListener("fetch",event=>{
+  const req=event.request,scope=self.registration.scope;
+  if(req.method!=="GET"||!req.url.startsWith(scope))return;
+  const path=req.url.slice(scope.length).split("?")[0]||"index.html";
+  if(shell.includes(path)){
+    event.respondWith(caches.open(version).then(async c=>(await c.match(scope+path))||fetch(req)));
+  }else if(/^images\/products\/[a-z0-9-]+\.webp$/.test(path)){
+    event.respondWith((async()=>{
+      const c=await caches.open(version), key=scope+path;
+      const saved=await c.match(key);
+      if(saved)return saved;
+      try{
+        const r=await fetch(key);
+        if(r.ok&&!r.redirected)await c.put(key,r.clone());
+        return r;
+      }catch{return c.match(scope+"images/logo.svg")}
+    })());
+  }
+});
