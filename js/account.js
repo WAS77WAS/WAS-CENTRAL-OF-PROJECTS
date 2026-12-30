@@ -4,9 +4,9 @@ GZ.showAccount=async function(){
   const el=GZ.$("#session");
   if(!el)return;
   const {esc,state}=GZ;
-  const t=(en,ar)=>state.lang==="ar"?ar:en;
+  const tr=(en,ar)=>state.lang==="ar"?ar:en;
   if(!GZ.accountsEnabled){
-    el.textContent=t("Cloud sign-in is not connected on this host.","تسجيل الدخول السحابي غير مربوط على هذا الموقع.");
+    el.textContent=tr("Cloud sign-in is not connected on this host.","تسجيل الدخول السحابي غير مربوط على هذا الموقع.");
     return;
   }
   const request=async(path,data)=>{
@@ -15,25 +15,25 @@ GZ.showAccount=async function(){
     return r.json();
   };
   const button=(id,label)=>`<button class="action" data-service="${id}">${label}</button>`;
-  const fail=()=>{el.querySelector("output").textContent=t("Request failed. Try again.","تعذر إتمام الطلب. حاول مجدداً.")};
+  const fail=()=>{el.querySelector("output").textContent=tr("Request failed. Try again.","تعذر إتمام الطلب. حاول مجدداً.")};
   el.innerHTML="<output></output>";
   try{
     const me=await request("me");
     const editor=(kinds,type,label)=>`<label>${label}<select id="${type}Kind">${kinds.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select>
-      <textarea maxlength="2000" id="${type}Body"></textarea></label>${button(type,t("Submit","إرسال"))}`;
+      <textarea maxlength="2000" id="${type}Body"></textarea></label>${button(type,tr("Submit","إرسال"))}`;
     const list=tickets=>tickets.map(row=>`<p>#${Number(row.id)} · ${esc(row.kind)} · ${esc(row.status)} ${esc(row.body||"")}</p>`).join("");
     el.innerHTML=`<output></output><h2>${esc(me.login)}</h2>
-      ${button("save",t("Sync my settings","مزامنة إعداداتي"))}
-      ${me.preferences?button("restore",t("Restore settings","استرجاع الإعدادات")):""}
-      ${button("logout",t("End all sessions","إنهاء جميع الجلسات"))}
-      ${editor([["bug",t("Bug","خطأ")],["idea",t("Idea","اقتراح")]],"ticket",t("Private support · omit personal data","دعم خاص · تجنب البيانات الشخصية"))}
+      ${button("save",tr("Sync my settings","مزامنة إعداداتي"))}
+      ${me.preferences?button("restore",tr("Restore settings","استرجاع الإعدادات")):""}
+      ${button("logout",tr("End all sessions","إنهاء جميع الجلسات"))}
+      ${editor([["bug",tr("Bug","خطأ")],["idea",tr("Idea","اقتراح")]],"ticket",tr("Private support · omit personal data","دعم خاص · تجنب البيانات الشخصية"))}
       ${list(me.tickets)}`;
     if(me.admin){
       const rows=await request("admin");
-      el.insertAdjacentHTML("beforeend",`<h2>${t("Administration","لوحة الإدارة")}</h2>${list(rows.tickets)}
-        <label>${t("Ticket number","رقم البلاغ")}<input id="ticketId" type="number"></label>
-        <select id="status"><option>open</option><option>review</option><option>closed</option></select>${button("status",t("Update","تحديث"))}
-        ${editor([["project","Project / مشروع"],["release","Release / إصدار"],["download","Download / تحميل"],["event","Announcement / إعلان"],["service","Service / خدمة"],["changelog","Changes / تغييرات"]],"draft",t("Save for review only","حفظ للمراجعة فقط"))}
+      el.insertAdjacentHTML("beforeend",`<h2>${tr("Administration","لوحة الإدارة")}</h2>${list(rows.tickets)}
+        <label>${tr("Ticket number","رقم البلاغ")}<input id="ticketId" type="number"></label>
+        <select id="status"><option>open</option><option>review</option><option>closed</option></select>${button("status",tr("Update","تحديث"))}
+        ${editor([["project","Project / مشروع"],["release","Release / إصدار"],["download","Download / تحميل"],["event","Announcement / إعلان"],["service","Service / خدمة"],["changelog","Changes / تغييرات"]],"draft",tr("Save for review only","حفظ للمراجعة فقط"))}
         ${list(rows.drafts.map(d=>({...d,status:"draft"})))}`);
     }
     el.onclick=async e=>{
@@ -55,7 +55,7 @@ GZ.showAccount=async function(){
       }catch{fail()}
     };
   }catch(e){
-    if(e.message==="401")el.innerHTML=`<a href="/services/login">${t("Sign in with GitHub","تسجيل الدخول عبر GitHub")}</a>`;
+    if(e.message==="401")el.innerHTML=`<a href="/services/login">${tr("Sign in with GitHub","تسجيل الدخول عبر GitHub")}</a>`;
     else fail();
   }
 };

@@ -77,4 +77,3 @@ server.listen(0,"127.0.0.1",async()=>{
  console.log("Hub navigation, update comparison, search, filter, offline cart and preferences passed");
  }catch(e){console.error(e);process.exitCode=1}finally{await b?.close();server.close()}
 });
-

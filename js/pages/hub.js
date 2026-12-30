@@ -207,5 +207,3 @@
   }
   if(location.protocol!=="file:")refresh(false);
 })();
-
-
