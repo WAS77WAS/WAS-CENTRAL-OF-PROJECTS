@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.16",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-28T17:55:11Z",
+      "signature": "unsigned",
+      "notes": [
+        "Resumable updates, transfer speed and estimated time. Includes a rollback test.",
+        "استئناف التحديثات وعرض السرعة والوقت المتبقي واختبار الاسترجاع."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Full-Offline.exe",
+          "size": 1989984105,
+          "sha256": "d5bab9d94b5796c146450347a87f444cb9f2f510be6e9ddc37175bec882b9ac9",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.16/WAS-Game-Translator-Full-Offline.exe"
+        },
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 810398313,
+          "sha256": "4afbe3549f3652c0b5f89e288942777924b5d8b677187210302d3aa17ee883ee",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.16/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 756242783,
+          "sha256": "bf8ca5a4598fcb76bdf9b8401957fd8844b5d49e3f6fe6c691617b1db650db6c",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.16/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.15",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-19T11:18:42Z",
+      "signature": "unsigned",
+      "notes": [
+        "Quality monitor and optional diagnostics export.",
+        "مراقبة الجودة وتصدير التشخيصات اختيارياً."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Full-Offline.exe",
+          "size": 1989913950,
+          "sha256": "2e686ea21898c5c52fae3f054158d7fb111693b9d52715755ccf40ac3323b17b",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.15/WAS-Game-Translator-Full-Offline.exe"
+        },
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 810395192,
+          "sha256": "3e68ffb057109976884e6648f416dcd3ab13b8c38b83142c3bb72803f5535f32",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.15/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 756242975,
+          "sha256": "6fca095077a72051ad63d96f6c149828f025baca3a07730c54a6d90714785ef7",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.15/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.14",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-19T10:58:05Z",
+      "signature": "unsigned",
+      "notes": [
+        "Quality monitor and optional diagnostics export.",
+        "مراقبة الجودة وتصدير التشخيصات اختيارياً."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Full-Offline.exe",
+          "size": 1989920045,
+          "sha256": "0cac739e26e8fb5a658187f7572526a911ff383c3e31a82f5bbbc79f2b754502",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.14/WAS-Game-Translator-Full-Offline.exe"
+        },
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 810391488,
+          "sha256": "80237f81a979782307f07a8c3e8c526cd3c19f14c165b512b622113f3ff11a8a",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.14/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 756237106,
+          "sha256": "141acffb643f632164da9a3f9d6dd81e7d8ff9a6dc9c5b478b2b1886bf3780a3",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.14/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.13",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-17T09:09:32Z",
+      "signature": "unsigned",
+      "notes": [
+        "Quality monitor and optional diagnostics export.",
+        "مراقبة الجودة وتصدير التشخيصات اختيارياً."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Full-Offline.exe",
+          "size": 1989907446,
+          "sha256": "801ed2e298c9f803d944fbe085f2212dadf04c76f142e881845ec1a84f465316",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.13/WAS-Game-Translator-Full-Offline.exe"
+        },
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 810361636,
+          "sha256": "27456c347c8b9ade5d10dc2ab78e53b7fbbb9262f8c1140b7c78b54fcc44495f",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.13/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 756232268,
+          "sha256": "8fc6c73201b0ba7c4b97d879979971ee84c4c600414712b7bace29003a38589c",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.13/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.12",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-17T04:29:38Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Full-Offline.exe",
+          "size": 1989910735,
+          "sha256": "362dc3197f74cca94afde949a1535098e85104e8222f8e2037515e6d534ec6ea",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.12/WAS-Game-Translator-Full-Offline.exe"
+        },
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 810344074,
+          "sha256": "a018e631255a68d357c3fc0dea8e814143b7f208df5d0dceb33046a8ccf5ff13",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.12/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 756213806,
+          "sha256": "04e14cf257483105b264e424f345b5cb9c30a4892a5b694fd8e547c3232f91f8",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.12/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.11",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T12:26:03Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51811708,
+          "sha256": "56b3d1fa8e3144441c96bc225fd29fcdcec87565f9a170050da1b389fa830676",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.11/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 45078936,
+          "sha256": "f81b043966340933af513bf34ed365728cafb403745646f34486d1497683ccda",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.11/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.10",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T10:18:19Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51660323,
+          "sha256": "1dffc9d4ea8a12b9af496e56cfecbe3cfff7ee0cc2c81b32a94f3e9110b831f7",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.10/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44939562,
+          "sha256": "401e1ff349422219af336e98c5bbbc125b8ead4b5a1cd2ea7cda8e0df18d1dff",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.10/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.9",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T10:13:51Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51658911,
+          "sha256": "0356891808ef9c73aab5c018607fb035b479b8fd1a7099dab8a72c2d3939ff47",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.9/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44938468,
+          "sha256": "25fb3ae5d61cc324309fa595daaa4c6a7f77fc485786fe7937346ca5a76c70fb",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.9/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.8",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T09:42:16Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51651214,
+          "sha256": "8fa96bdd34ce5010604af299925e1119c956ff565bcc9cdaf42fc8d36c665120",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.8/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44930673,
+          "sha256": "4d6f0c1d9fbffeb333460c95438d1e2080a7a2542bea5ea6dac617382635599b",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.8/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.7",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T09:39:38Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51647208,
+          "sha256": "e949aa98df8f3a86c08f374a7e1c09e1a081a7f882e14e8ee11ad8bd64868c0b",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.7/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44926056,
+          "sha256": "ea594a778cd7027ec1a3f8cc18edae0fb8dc2d8d6f61942050bee053db436942",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.7/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.6",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T07:11:19Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51627234,
+          "sha256": "3db35b812cd85f9db34bc77698aa4b81f17de30d0ff61815e7ebee219889450e",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.6/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44908479,
+          "sha256": "0f2a257fa115a0b6683e6ae13ff51c61075d1ca45bce62124928ffa7cb83cd1d",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.6/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.5",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T07:05:44Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51626291,
+          "sha256": "c15015440cdd4dd3e1e024432e932be84b1eecb0511378fbb61af37336fe8863",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.5/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44908129,
+          "sha256": "88608e8ee4da3066274029da5795f11ab9a7e029c303263d85c7b5812a8b436d",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.5/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.4",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T07:03:42Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51624855,
+          "sha256": "01fc4ab08db4433e759f6583da65798c73cb59292d370a267c1076978ef8e3ab",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.4/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44905792,
+          "sha256": "1a4fae677473e6855c3982110cd0d8e3c45ac722967d1099b2ffdaa079b73833",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.4/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.3",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T06:59:31Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51618312,
+          "sha256": "9d0cda41db908d5b0eba4da41aab692fdd6cf975164053d82a387d1a73e38d8c",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.3/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44899526,
+          "sha256": "788f2912a1a6b7defd948e3f0506cc1e5c1c2a204e9d21ee0229b01741c30781",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.3/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.2",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T06:57:43Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51614600,
+          "sha256": "20daf3a3da81fe883367473405a270edba76a9c50bf6660e523ab6a9d8c79363",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.2/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44895584,
+          "sha256": "2c922519d22a9363dbfaca69ac3acb5524a6386645bb9a2b06ce65f665bf9713",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.2/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    },
+    {
+      "project": "translator",
+      "version": "0.2.0-beta.1",
+      "channel": "beta",
+      "platform": "windows-x64",
+      "date": "2026-12-16T06:55:01Z",
+      "signature": "unsigned",
+      "notes": [
+        "Windows x64 build with setup and portable packages.",
+        "نسخة ويندوز 64 بت مع مثبّت وحزمة محمولة."
+      ],
+      "files": [
+        {
+          "name": "WAS-Game-Translator-Portable.zip",
+          "size": 51588535,
+          "sha256": "3b0d330e5c987b49761ee3179622d40066c39ddff7c0f6d99d71e929e6d5d51f",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.1/WAS-Game-Translator-Portable.zip"
+        },
+        {
+          "name": "WAS-Game-Translator-Setup.exe",
+          "size": 44868878,
+          "sha256": "9c81bde94a204528fdac4a1dab97cce7f1f083a22614ac9d2ba12637ca1f8bdf",
+          "url": "https://github.com/WAS77WAS/WAS-Game-Translator/releases/download/v0.2.0-beta.1/WAS-Game-Translator-Setup.exe"
+        }
+      ]
+    }
+  ],
+  "events": []
+}

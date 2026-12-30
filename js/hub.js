@@ -129,9 +129,82 @@
   document.addEventListener("change",e=>{
     if(e.target.dataset.kind)toggle("muted",e.target.dataset.kind);
   });
-  let releases=[];
-  function news(){return nav("updates")}
-  function downloads(){return nav("updates")}
-  function updates(){return ""}
-  function historyList(){return ""}
+  let {releases,events}=GZ.feed;
+  const validVersion=s=>typeof s==="string"&&/^\d{1,8}\.\d{1,8}\.\d{1,8}(-beta\.\d{1,8})?$/.test(s);
+  const name=id=>projects.find(p=>p.id===id)?.name;
+  function validate(feed){
+    if(feed.schema!==1||!Array.isArray(feed.events)||!Array.isArray(feed.releases))throw Error();
+    for(const r of feed.releases){
+      if(!name(r.project)||!validVersion(r.version)||!["beta","stable"].includes(r.channel)||
+        !Array.isArray(r.notes)||!r.notes.every(n=>typeof n==="string")||!Number.isFinite(Date.parse(r.date))||
+        !r.files.length||!r.files.every(f=>/^[a-f0-9]{64}$/.test(f.sha256)&&Number.isSafeInteger(f.size)&&f.size>0&&
+          /^https:\/\/github\.com\/WAS77WAS\/[\w.-]+\/releases\/download\/v[\w.-]+\/[\w.-]+$/.test(f.url)&&
+          f.url.endsWith("/v"+r.version+"/"+f.name)))throw Error();
+    }
+    for(const e of feed.events)if(!Object.hasOwn(types,e.type)||!Array.isArray(e.text)||!e.text.every(n=>typeof n==="string"))throw Error();
+  }
+  function news(filtered){
+    const list=[...events,...releases.filter((r,i)=>releases.findIndex(a=>a.project===r.project&&a.channel===r.channel)===i)
+      .map(r=>({type:"release",text:r.notes,r}))].filter(e=>!filtered||checked(e.type));
+    return list.map(({r,type,text})=>`<div class="entry"><small>${L(types[type])}</small>
+      ${r?link("?view=downloads&project="+r.project,esc(name(r.project))+" · "+r.version):""}
+      ${note(esc(L(text)))}</div>`).join("")||note(tr("No notifications","لا توجد إشعارات"));
+  }
+  function packages(r){
+    return `<h3 dir="ltr">${esc(name(r.project))} · ${r.version}</h3>
+      <p>${esc(r.date.slice(0,10))} · ${esc(r.platform)} · ${r.signature==="unsigned"?tr("Unsigned","غير موقّع"):tr("Signature unverified","التوقيع غير متحقق")}</p>
+      ${note(esc(L(r.notes)))}`+r.files.map(f=>{
+        const help=f.name.endsWith(".zip")?tr("Portable · Extract to a new folder.","محمول · فك الضغط في مجلد جديد."):
+          f.name.includes("Offline")?tr("Full Offline · Includes the model. Run after verification.","كامل · يشمل النموذج. شغّل بعد التحقق."):
+          tr("Setup · Run after verification. Model download requires consent.","المثبّت · شغّل بعد التحقق. تنزيل النموذج يحتاج الموافقة.");
+        return `<div class="entry">${link(f.url,esc(f.name),"action")} · ${(f.size/1048576).toFixed(1)} MiB
+          ${note(help)}<code>SHA256  ${f.sha256}</code></div>`;
+      }).join("");
+  }
+  function historyList(p){
+    const list=releases.filter(r=>r.project===p.id);
+    return list.map(r=>detail(r.version+" · "+esc(r.date.slice(0,10)),packages(r))).join("")||note(tr("No releases listed","لا توجد إصدارات مدرجة"));
+  }
+  function downloads(){
+    return note(tr("Check the publisher and SHA256 before running. Do not bypass system warnings. Older builds may contain bugs.","تحقق من الناشر وبصمة الملف قبل التشغيل. لا تتجاوز تحذيرات النظام. قد تتضمن النسخ القديمة أخطاء."))+
+      detail(tr("How to verify on Windows","طريقة التحقق على ويندوز"),note(tr("In PowerShell replace FILE with the full path. If the result differs, discard the file.","استبدل FILE بمسار الملف في PowerShell. إذا اختلفت النتيجة فتخلص من الملف."))+'<code>Get-FileHash -Algorithm SHA256 "FILE"</code>')+
+      projects.filter(p=>!current||p===current).map(p=>{
+        const rows=releases.filter(r=>r.project===p.id);
+        return rows.length?packages(rows[0])+detail(tr("All versions","كل الإصدارات"),historyList(p)):
+          `<div class="entry">${link(projectLink(p),p.name)} · ${p.url?link(p.url,tr("Web app","موقع الويب")):tr("No download","لا يوجد تحميل")}</div>`;
+      }).join("");
+  }
+  function updates(){
+    return news(false)+note(tr("The hub checks on opening. Enter your version for comparison. Beta is opt-in. No automatic installation.","يفحص المركز عند الفتح. أدخل إصدارك للمقارنة. القناة التجريبية اختيارية ولا يتم التثبيت تلقائياً."))+
+      `<label>${tr("App","التطبيق")} <select id="app">${projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}</select></label>
+      <label>${tr("Channel","القناة")} <select id="channel"><option value="stable">${tr("Stable","مستقرة")}</option><option value="beta">${tr("Beta","تجريبية")}</option></select></label>
+      <label>${tr("Installed version","الإصدار المثبت")} <input id="installed" dir="ltr" maxlength="44" placeholder="0.2.0-beta.15"></label>
+      <button class="action" id="check">${tr("Check now","تحقق الآن")}</button><div id="result" role="status"></div>`;
+  }
+  function compare(a,b){
+    const [x,i]=a.split("-beta."),[y,j]=b.split("-beta.");
+    return x.localeCompare(y,"en",{numeric:true})||Number(i??1e9)-Number(j??1e9);
+  }
+  async function refresh(manual){
+    let online=false;
+    try{
+      const response=await fetch("api/v1/manifest.json",{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(8000)});
+      if(!response.ok||response.headers.has("X-GZ-Offline"))throw Error();
+      const data=await response.json();
+      validate(data);
+      online=true;
+      const changed=JSON.stringify(data)!==JSON.stringify({schema:1,releases,events});
+      ({releases,events}=data);
+      if(changed&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account")render(document.querySelector("main"));
+    }catch{ /* retain the reviewed snapshot */ }
+    const out=document.querySelector("#result");
+    if(!manual||!out)return;
+    const v=document.querySelector("#installed").value.trim();
+    const r=releases.find(r=>r.project===document.querySelector("#app").value&&r.channel===document.querySelector("#channel").value);
+    out.innerHTML=note(online?tr("Checked online","تم الفحص عبر الشبكة"):tr("Offline snapshot only","بيانات محفوظة فقط"))+
+      (!r?note(tr("No published build for this channel.","لا توجد نسخة منشورة لهذه القناة.")):
+       (v?note(!validVersion(v)?tr("Invalid version","رقم إصدار غير صالح"):compare(r.version,v)>0?tr("Update available","يتوفر تحديث"):tr("No newer build","لا يوجد إصدار أحدث")):"")+packages(r));
+  }
+  if(location.protocol!=="file:")refresh(false);
 })();
+
