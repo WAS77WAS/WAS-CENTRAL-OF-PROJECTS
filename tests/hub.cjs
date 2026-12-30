@@ -3,7 +3,7 @@ const http=require("node:http"),fs=require("node:fs"),assert=require("node:asser
 const server=http.createServer((req,res)=>{
  let path=new URL(req.url,"http://localhost").pathname.slice(1)||"index.html";
  if(/^[a-z0-9-]+\/$/.test(path)&&fs.existsSync(path+"index.html")){res.setHeader("content-type","text/html;charset=utf-8");res.end(fs.readFileSync(path+"index.html"));return}
- if(!/^(?:[\w-]+\.(html|webmanifest|js)|(?:css|js|images|api)\/[\w/-]+\.(?:js|json|css|png|svg|webp))$/.test(path)||!fs.existsSync(path)){res.writeHead(404).end();return}
+ if(!/^(?:[\w-]+\.(html|webmanifest|js|json)|(?:css|js|images|api)\/[\w/-]+\.(?:js|json|css|png|svg|webp))$/.test(path)||!fs.existsSync(path)){res.writeHead(404).end();return}
  res.setHeader("content-type",({html:"text/html;charset=utf-8",css:"text/css",js:"text/javascript",svg:"image/svg+xml",json:"application/json",webmanifest:"application/manifest+json",png:"image/png",webp:"image/webp"})[path.split(".").pop()]);
  res.end(fs.readFileSync(path));
 });

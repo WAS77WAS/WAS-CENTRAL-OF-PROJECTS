@@ -36,7 +36,7 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
    set([...unique.values()].sort((a,b)=>b.version.localeCompare(a.version,"en",{numeric:true})));
  }
  try{if(cache)merge(cache)}catch{}
- await refresh(false);
+ const feedOnline=await refresh(false);
  try{if(cache)merge(cache)}catch{}
  if(online&&Date.now()-last<900000&&!document.querySelector("#sync:disabled")){
    for(const p of projects){const data=read(p.id);if(data)health.set(p.id,data)}
@@ -59,6 +59,16 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
        h.manifest=m;restore(p,m);
      }
      h.date=Date.now();
+   }
+   if(!h.ok&&online){
+     if(p.id==="center"){
+       const m=await json("./was-project.json");
+       if(WAS.valid(m)&&m.id===p.id){restore(p,m);h.manifest=m;h.source="website"}
+     }else if(p.pulse&&typeof Pulse!=="undefined"){
+       const m=await Pulse.published(p.url);
+       p.version=m.version;h.source="website";
+     }else if(p.feed&&feedOnline)h.source="feed";
+     if(h.source)h.date=Date.now();
    }
    const run=ci.value?.workflow_runs?.[0];
    if(run)h.ci=run.conclusion||run.status;

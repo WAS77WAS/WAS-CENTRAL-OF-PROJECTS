@@ -239,7 +239,7 @@
     connected=online;
     if(health)health.textContent=pulseStatus();
     const out=document.querySelector("#result");
-    if(!manual||!out)return;
+    if(!manual||!out)return online;
     const v=document.querySelector("#installed").value.trim();
     const r=releases.find(r=>r.project===document.querySelector("#app").value&&r.channel===document.querySelector("#channel").value);
     out.innerHTML=note(online?tr("Checked online","تم الفحص عبر الشبكة"):tr("Offline snapshot only","بيانات محفوظة فقط"))+
@@ -251,7 +251,7 @@
   function showHealth(){
     document.querySelectorAll("[data-health]").forEach(el=>{
       const h=management.health.get(el.dataset.health);
-      el.textContent=(h?.ok?tr("Last check","آخر تحقق"):tr("Unverified · saved data","غير متحقق · بيانات محفوظة"))+" · "+(h?.date?new Date(h.date).toLocaleString(state.lang):"—")+(h?.ci?" · "+tr("Latest build","آخر فحص")+" "+tr(h.ci,({success:"نجح",failure:"فشل",cancelled:"ألغي"})[h.ci]||"قيد المراجعة"):"");
+      el.textContent=(h?.ok?tr("GitHub checked","تم فحص GitHub"):h?.source?tr("Website data · GitHub unverified","بيانات الموقع · لم يتم التحقق من GitHub"):tr("Unverified · saved data","غير متحقق · بيانات محفوظة"))+" · "+(h?.date?new Date(h.date).toLocaleString(state.lang):"—")+(h?.ci?" · "+tr("Latest build","آخر فحص")+" "+tr(h.ci,({success:"نجح",failure:"فشل",cancelled:"ألغي"})[h.ci]||"قيد المراجعة"):"");
     });
   }
   let active;
