@@ -1,3 +1,9 @@
+# WAS · Center of Projects
+
+- Rebranded the launcher and install icon while retaining the original app ID, project IDs, gaming routes and history.
+- Added seven shareable project paths, one-click web and download access, recents and a private encrypted achievement history.
+- Added Pulse feed status, approved-source checks and a limited Cloudflare alias package.
+
 # 2026-12-30 · Central Hub preview
 
 - Preserved the college snapshot on archive/college-v1. Moved storefront home to ?gaming without changing product IDs.

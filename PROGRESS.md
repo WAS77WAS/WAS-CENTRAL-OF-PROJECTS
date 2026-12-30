@@ -1,3 +1,9 @@
+# WAS · 30 December 2026
+
+The launcher, seven directory entries, guest preferences, recent activity, local achievement vault, Pulse public feed and alias generator are implemented. Cloudflare hostname assignment, cross-project authentication, native handlers and Nawa achievement sync are pending. The college branch is unchanged.
+
+## Previous scope
+
 # GameZone — WAS77WAS Central Hub V1.0
 
 حالة 30 ديسمبر 2026. الواجهة العامة جاهزة للاستخدام كزائر. الاعتماد الكامل للمنظومة ما زال مفتوحاً.

@@ -1,3 +1,7 @@
+# WAS · خيارات الدخول المجانية
+
+حزمة التحويل الاختيارية تحتوي على 28 قاعدة مؤقتة وملفي HTML. لا يوجد حجز لاسم Cloudflare حتى الآن. [حدود Pages المجانية](https://developers.cloudflare.com/pages/platform/limits/) تشمل 500 عملية بناء في الشهر و20,000 ملف للموقع. [حد التحويلات](https://developers.cloudflare.com/pages/configuration/redirects/) هو 2,000 قاعدة ثابتة و100 ديناميكية. عند حجز اسم مستخدم مسبقاً قد [تضيف Cloudflare أحرفاً](https://developers.cloudflare.com/pages/get-started/direct-upload/). لا تتطلب هذه الحزمة قاعدة بيانات أو Workers. راجع [ACCESS.md](ACCESS.md).
+
 # الاستضافة والتكلفة
 
 لم تُشترَ خدمات أو نطاقات. يعاد استخدام رابط GitHub Pages الحالي والملفات العامة في GitHub Releases. لا يوجد اشتراك إضافي للمركز. لا يتضمن ذلك تكلفة اتصال المستخدم أو استهلاك باقات حساباته.

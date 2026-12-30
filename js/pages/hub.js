@@ -57,7 +57,10 @@
   function home(){
     const pinned=projects.filter(p=>values("projects").includes(p.id));
     const recent=values("wasRecent").map(id=>projects.find(p=>p.id===id)).filter(Boolean);
-    const row=list=>`<div class="quick">${list.map(p=>link(projectLink(p),esc(full(p)))).join("")}</div>`;
+    const row=list=>`<div class="quick">${list.map(p=>{
+      const url=p.future?null:p.url||(version(p)?"?view=downloads&project="+p.slug:null);
+      return url?`<a data-launch="${p.id}" href="${esc(url)}">${esc(full(p))} ↗</a>`:link(projectLink(p),esc(full(p)));
+    }).join("")}</div>`;
     return `<div class="launch"><div class="emblem" aria-hidden="true"></div>
       <div class="overline" dir="ltr">Developed by WAS77WAS</div><h1 dir="ltr">WAS</h1>
       <p>${tr("Center of Projects","مركز المشاريع")}</p>
@@ -132,7 +135,7 @@
       return;
     }
     main.innerHTML=current&&key==="home"?project(current):key==="home"?home():
-      `<h1>${L(sections[key])}</h1><div class="panel">${views[key]()}</div>`;
+      `<h1>${key==="updates"?full(projects.find(p=>p.id==="pulse")):L(sections[key])}</h1><div class="panel">${views[key]()}</div>`;
   }
   GZ.pages.index={render(main){render(main); GZ.showAccount()}};
   function toggle(key,value){
@@ -164,6 +167,9 @@
     if(e.target.dataset.kind){toggle("muted",e.target.dataset.kind);document.querySelector('[data-kind="'+e.target.dataset.kind+'"]')?.focus({preventScroll:true})}
   });
   let {releases,events}=GZ.feed;
+  let connected;
+  const pulseStatus=()=>connected===undefined?tr("Checking the public feed…","جارٍ فحص السجل العام…"):
+    connected?tr("Pulse · Public feed online","Pulse · سجل الإصدارات متصل"):tr("Pulse · Saved releases only","Pulse · الإصدارات المحفوظة فقط");
   const validVersion=s=>typeof s==="string"&&/^\d{1,8}\.\d{1,8}\.\d{1,8}(-beta\.\d{1,8})?$/.test(s);
   const name=id=>{const p=projects.find(p=>p.id===id);return p&&full(p)};
   function validate(feed){
@@ -171,7 +177,7 @@
     for(const r of feed.releases){
       if(!name(r.project)||!validVersion(r.version)||!["beta","stable"].includes(r.channel)||
         !Array.isArray(r.notes)||!r.notes.every(n=>typeof n==="string")||!Number.isFinite(Date.parse(r.date))||
-        !r.files.length||!r.files.every(f=>/^[a-f0-9]{64}$/.test(f.sha256)&&Number.isSafeInteger(f.size)&&f.size>0&&
+        !r.files.length||!r.files.every(f=>projects.find(p=>p.id===r.project)?.repository&&f.url.startsWith(projects.find(p=>p.id===r.project).repository+"/releases/download/")&&/^[a-f0-9]{64}$/.test(f.sha256)&&Number.isSafeInteger(f.size)&&f.size>0&&
           /^https:\/\/github\.com\/WAS77WAS\/[\w.-]+\/releases\/download\/v[\w.-]+\/[\w.-]+$/.test(f.url)&&
           f.url.endsWith("/v"+r.version+"/"+f.name)))throw Error();
     }
@@ -205,11 +211,11 @@
       projects.filter(p=>!current||p===current).map(p=>{
         const rows=releases.filter(r=>r.project===p.id);
         return rows.length?packages(rows[0])+detail(tr("All versions","كل الإصدارات"),historyList(p)):
-          `<div class="entry">${link(projectLink(p),esc(full(p)))} · ${p.url?link(p.url,tr("Web app","موقع الويب")):tr("No download","لا يوجد تحميل")}</div>`;
+          `<div class="entry">${link(projectLink(p),esc(full(p)))} · ${p.url?launch(p):tr("No download","لا يوجد تحميل")}</div>`;
       }).join("");
   }
   function updates(){
-    return `<p id="pulseState" role="status">${tr("Checking the public feed…","جارٍ فحص السجل العام…")}</p>`+
+    return `<p id="pulseState" role="status">${pulseStatus()}</p>`+
       detail(tr("Project status","حالة المشاريع"),projects.map(p=>note(esc(full(p))+" · "+L(p.status))).join(""))+news(false)+note(tr("The hub checks on opening. Enter your version for comparison. Beta is opt-in. No automatic installation.","يفحص المركز عند الفتح. أدخل إصدارك للمقارنة. القناة التجريبية اختيارية ولا يتم التثبيت تلقائياً."))+
       `<label>${tr("App","التطبيق")} <select id="app">${projects.map(p=>`<option value="${p.id}" ${version(p)&&p===projects.find(x=>version(x))?"selected":""}>${esc(full(p))}</option>`).join("")}</select></label>
       <label>${tr("Channel","القناة")} <select id="channel"><option value="stable">${tr("Stable","مستقرة")}</option><option value="beta">${tr("Beta","تجريبية")}</option></select></label>
@@ -230,10 +236,11 @@
       online=true;
       const changed=JSON.stringify(data)!==JSON.stringify({schema:1,releases,events});
       ({releases,events}=data);
-      if(changed&&route!=="updates"&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account")render(document.querySelector("main"));
+      if(changed&&route!=="updates"&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account"&&route!=="achievements")render(document.querySelector("main"));
     }catch{ /* retain the reviewed snapshot */ }
     const health=document.querySelector("#pulseState");
-    if(health)health.textContent=online?tr("Pulse · Public feed online","Pulse · سجل الإصدارات متصل"):tr("Pulse · Saved releases only","Pulse · الإصدارات المحفوظة فقط");
+    connected=online;
+    if(health)health.textContent=pulseStatus();
     const out=document.querySelector("#result");
     if(!manual||!out)return;
     const v=document.querySelector("#installed").value.trim();

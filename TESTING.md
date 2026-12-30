@@ -1,3 +1,7 @@
+# WAS launcher checks
+
+Run node tools/links.mjs before regenerating sw.js. Browser checks also cover legacy aliases, clean paths offline, routing to the original Nawa site, empty future launch targets, history clearing and local vault encryption, lock and unlock. A separate Edge upgrade run served a66f2bf then WAS on one loopback origin. The old tab stayed active. An immediate reopen retained the previous shell. Closing all app tabs and allowing two seconds for activation restored the Arabic preference, Nawa favorite and gaming cart under WAS. This is not an OS installation test or a Cloudflare deployment.
+
 # Verification
 
 From the repository root use Node 24 and a disposable test profile.

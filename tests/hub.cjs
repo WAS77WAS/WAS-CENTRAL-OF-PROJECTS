@@ -1,7 +1,8 @@
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||"playwright-core");
 const http=require("node:http"),fs=require("node:fs"),assert=require("node:assert/strict");
 const server=http.createServer((req,res)=>{
- const path=new URL(req.url,"http://localhost").pathname.slice(1)||"index.html";
+ let path=new URL(req.url,"http://localhost").pathname.slice(1)||"index.html";
+ if(/^[a-z0-9-]+\/$/.test(path)&&fs.existsSync(path+"index.html")){res.setHeader("content-type","text/html;charset=utf-8");res.end(fs.readFileSync(path+"index.html"));return}
  if(!/^(?:[\w-]+\.(html|webmanifest|js)|(?:css|js|images|api)\/[\w/-]+\.(?:js|json|css|png|svg|webp))$/.test(path)||!fs.existsSync(path)){res.writeHead(404).end();return}
  res.setHeader("content-type",({html:"text/html;charset=utf-8",css:"text/css",js:"text/javascript",svg:"image/svg+xml",json:"application/json",webmanifest:"application/manifest+json",png:"image/png",webp:"image/webp"})[path.split(".").pop()]);
  res.end(fs.readFileSync(path));
@@ -33,7 +34,42 @@ server.listen(0,"127.0.0.1",async()=>{
  const cdp=await p.context().newCDPSession(p);
  assert.deepEqual((await cdp.send("Page.getInstallabilityErrors")).installabilityErrors,[]);
  const ids=await p.evaluate(()=>GZ.projects.map(x=>x.id));
- assert(ids.length>=6);
+ assert(ids.length>=7);
+ const slugs=await p.evaluate(()=>GZ.projects.map(x=>x.slug));
+ assert.equal(slugs[0],"nawa");
+ assert.equal(await p.getAttribute("[data-launch=study]","href"),"https://was77was.github.io/New-WAS-Study/");
+ assert.equal(await p.locator("[data-launch=shield],[data-launch=cinema],[data-launch=editor]").count(),0);
+ assert.equal(JSON.parse(fs.readFileSync("manifest.webmanifest")).short_name,"WAS");
+ for(const slug of slugs){
+   const html=fs.readFileSync(slug+"/index.html","utf8");
+   assert(html.includes(slug==="pulse"?"?view=updates":"?project="+slug));
+   await visit("?project="+slug);
+ }
+ await visit("");
+ await p.click("[data-launch=pulse]");
+ await p.waitForSelector("#check");
+ await visit("");
+ assert.deepEqual(await p.evaluate(()=>GZ.read("wasRecent")),["pulse"]);
+ await p.click("#clearRecent");
+ assert.deepEqual(await p.evaluate(()=>GZ.read("wasRecent")),[]);
+ await visit("?view=achievements");
+ const phrase="test-browser-only", marker="synthetic check <b>";
+ await p.fill("#pass",phrase);await p.fill("#again",phrase);await p.click("#unlock");
+ await p.fill("#achievement",marker);
+ await p.click("#addRecord");
+ await p.waitForSelector("#records article");
+ assert.equal(await p.evaluate(x=>JSON.stringify(localStorage).includes(x),marker),false);
+ assert.equal(await p.evaluate(x=>JSON.stringify(localStorage).includes(x),phrase),false);
+ await p.click("#lock");
+ assert.equal(await p.locator("#records article").count(),0);
+ await p.fill("#pass","invalid-password");await p.click("#unlock");
+ await p.waitForSelector("#vault output:not(:empty)");
+ assert.equal(await p.isVisible("#privateLog"),false);
+ await p.fill("#pass",phrase);await p.click("#unlock");
+ await p.waitForSelector("#records article");
+ assert.equal(await p.innerText("#records h3"),marker);
+ assert.equal(await p.locator("#records b").count(),0);
+ console.log("WAS aliases, activity, encrypted private log and wrong passphrase passed");
  for(const width of [1366,768,375]){
    await p.setViewportSize({width,height:850});
    for(const lang of ["en","ar"]){
@@ -41,7 +77,7 @@ server.listen(0,"127.0.0.1",async()=>{
      if(await p.locator("html").getAttribute("lang")!==lang)await p.click("[data-act=lang]");
      assert.equal(await p.locator("html").getAttribute("dir"),lang==="ar"?"rtl":"ltr");
      if(process.env.CAPTURE&&width!==768)await p.screenshot({path:process.env.CAPTURE+"/"+width+"-"+lang+".png"});
-     for(const route of [...ids.map(x=>"?project="+x),...["support","notices","account","updates","downloads"].map(x=>"?view="+x),"?gaming","games.html","compare.html","?q=Elden","?q=translator"]){
+     for(const route of [...ids.map(x=>"?project="+x),...["achievements","support","notices","account","updates","downloads"].map(x=>"?view="+x),"?gaming","games.html","compare.html","?q=Elden","?q=translator"]){
        await visit(route);
      }
    }
@@ -76,7 +112,7 @@ server.listen(0,"127.0.0.1",async()=>{
  await p.click(".buybox [data-act=add]");
  await p.context().setOffline(true);
  await visit("");
- assert.equal(await p.locator("[data-pin=study]").count(),2);
+ assert.equal(await p.getAttribute("[data-pin=study]","aria-pressed"),"true");
  assert.equal(await p.locator("html").getAttribute("data-theme"),"light");
  await visit("?view=notices");
  assert.equal(await p.isChecked("[data-kind=release]"),false);
@@ -84,6 +120,11 @@ server.listen(0,"127.0.0.1",async()=>{
  assert.equal(await p.evaluate(()=>GZ.cartCount()),1);
  await visit("?view=downloads");
  await visit("?gaming");
+ for(const slug of slugs){
+   await p.goto(base+slug+"/");
+   await p.waitForURL("**/?"+(slug==="pulse"?"view=updates":"project="+slug));
+   await p.waitForSelector("main h1");
+ }
  assert.deepEqual([...new Set(errors)],[]);
  console.log("Hub navigation, update comparison, search, filter, offline cart and preferences passed");
  }catch(e){console.error(e);process.exitCode=1}finally{await b?.close();server.close()}

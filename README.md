@@ -1,8 +1,10 @@
-# GameZone — Powered by WAS77WAS
+# WAS — Center of Projects
 
-[المركز](https://was77was.github.io/GameZone/) · [الألعاب والأجهزة](https://was77was.github.io/GameZone/?gaming) · [التحميلات](https://was77was.github.io/GameZone/?view=downloads) · [الدعم](https://was77was.github.io/GameZone/?view=support)
+**Developed by WAS77WAS** · [Open WAS](https://was77was.github.io/GameZone/) · [Project links](ACCESS.md) · [Achievements](https://was77was.github.io/GameZone/?view=achievements) · [Pulse](https://was77was.github.io/GameZone/pulse/)
 
-GameZone — WAS77WAS Central Hub V1.0 is the target. The public hub is available as a guest-first static app. Account infrastructure is optional and requires separate deployment. See [current scope](PROGRESS.md) and [limitations](KNOWN-ISSUES.md).
+افتح الرابط عبر HTTPS ثم اختر تثبيت التطبيق أو الإضافة إلى الشاشة الرئيسية إذا أتاح المتصفح ذلك. أغلق جميع النوافذ القديمة لتفعيل التحديث. لا تمسح بيانات الموقع. تبقى المشاريع مستقلة وتُفتح نواة على عنوانها الحالي. لإضافة مشروع راجع [دليل التسجيل](PROJECT-REGISTRY.md).
+
+## GameZone foundation
 
 ## التشغيل
 
