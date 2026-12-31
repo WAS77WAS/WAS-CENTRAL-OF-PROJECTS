@@ -29,12 +29,13 @@
     },
     {
       "id": "sync",
-      "state": "working",
+      "state": "tested",
       "weight": 1,
       "text": [
         "Verify live public synchronization",
         "التحقق من المزامنة العامة الحية"
-      ]
+      ],
+      "evidence": "https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS/commit/600962070589e9759234ece60bd0b21a24f8ef41"
     }
   ],
   "events": [
@@ -63,6 +64,15 @@
       "text": [
         "Verified dual-path deployment and upgrade checks",
         "نجح اختبار الترقية والنشر على المسارين"
+      ]
+    },
+    {
+      "id": "live-probe",
+      "date": "2026-12-31",
+      "type": "test",
+      "text": [
+        "Isolated GitHub sync observed after cache expiry",
+        "تحقق من وصول تغيير معزول من GitHub بعد انتهاء التخزين المؤقت"
       ]
     }
   ],

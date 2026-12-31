@@ -18,6 +18,13 @@ GZ.management=({tr,L,esc,link,note,heading,detail,projects,full,launch,mark,favo
  const phase=s=>tr(s,phases[WAS.stages.indexOf(s)]);
  const labels={release:["Release","إصدار"],test:["Test","اختبار"],fix:["Fix","إصلاح"],idea:["Idea","فكرة"],issue:["Issue","مشكلة"],phase:["Phase","مرحلة"],done:["Completed","منجز"]};
  const past=[
+ ["gaming","fix","2026-12-15","Improved field borders, keyboard focus and narrow comparison controls","تحسين حدود الحقول والتركيز بلوحة المفاتيح والمقارنة على الشاشات الصغيرة",base+"/tree/archive/college-v1"],
+ ["center","done",null,"First bilingual launcher with encrypted local history","المشغّل الأول باللغتين وسجل محلي مشفّر",base+"/commit/c5149b9"],
+ ["center","done",null,"Added verified, resumable download tools","إضافة أدوات للتحقق من التحميل واستئنافه",base+"/commit/38f7874"],
+ ["center","fix",null,"Fallback to site metadata on GitHub API errors","قراءة بيانات الموقع عند تعذّر الوصول لواجهة GitHub",base+"/commit/a152dd0"],
+ ["study","release",null,"Nawa 1.0.0 · offline shell with local PDF rendering","نواة 1.0.0 · تطبيق دون اتصال وعرض ملفات PDF محليًا","https://github.com/WAS77WAS/New-WAS-Study/commits/main/"],
+ ["atlas","done",null,"Shared appearance, localization and PWA templates","قوالب تطبيقات الويب والمظهر واللغات المشتركة"],
+ ["pulse","done",null,"Scoped web updates and desktop adapter contracts","تحديثات ويب مستقلة وعقود تكامل برامج سطح المكتب"],
  ["study","release","2026-12-30","Nawa 1.1.0 · Pulse and study tools","نواة 1.1.0 · نظام التحديث وأدوات الدراسة","https://github.com/WAS77WAS/New-WAS-Study/commits/main/"],
  ["study","fix","2026-12-30","1.1.1 · migrate cached versions on safe navigation","1.1.1 · ترحيل النسخ المحفوظة عند التنقل الآمن","https://github.com/WAS77WAS/New-WAS-Study/commits/main/"],
  ["study","release","2026-12-30","1.1.2 · automatic updates and local history","1.1.2 · تحديث تلقائي وسجل محلي","https://github.com/WAS77WAS/New-WAS-Study/commits/main/"],

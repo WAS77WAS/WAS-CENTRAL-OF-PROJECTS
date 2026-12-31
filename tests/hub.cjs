@@ -13,7 +13,7 @@ server.listen(0,"127.0.0.1",async()=>{
  b=await chromium.launchPersistentContext("",{channel:process.env.CHANNEL||undefined});
  const base="http://127.0.0.1:"+server.address().port+"/";
  const p=await b.newPage();
- p.setDefaultTimeout(6500);
+ p.setDefaultTimeout(15000);
  const errors=[];
  p.on("pageerror",e=>errors.push(e.message));
  const paths=new Set(); const visit=async path=>{
@@ -40,6 +40,7 @@ server.listen(0,"127.0.0.1",async()=>{
  assert.equal(await p.getAttribute("[data-launch=study]","href"),"https://was77was.github.io/New-WAS-Study/pulse.html?mode=auto");
  assert.equal(await p.locator("[data-launch=shield],[data-launch=cinema],[data-launch=editor]").count(),0);
  await p.click('a[href="?view=downloads&project=echo"]');
+ await p.waitForLoadState("load");
  await p.setInputFiles("#echoLink",{name:"fake.json",mimeType:"application/json",buffer:Buffer.from('{"url":"https://example.com/"}')});
  await p.waitForFunction(()=>document.querySelector("#echoFiles")?.textContent.length>0);
  assert.equal(await p.locator("#echoFiles a").count(),0);

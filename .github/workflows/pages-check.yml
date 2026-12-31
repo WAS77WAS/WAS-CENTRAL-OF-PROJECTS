@@ -1,12 +1,17 @@
 name: Check published GameZone
 on:
-  push:
+  workflow_run:
+    workflows: ["Verify GameZone"]
     branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '41 5 * * 2'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   pages:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +31,9 @@ jobs:
                   for f in Path('.').glob('*.html'):
                       with urlopen(base+f.name, timeout=20) as r:
                           assert b'GameZone' in r.read() and r.status == 200
+                  for name in ['GameZone/','GameZone/sw.js','GameZone/manifest.webmanifest','New-WAS-Study/version.json','New-WAS-Study/pulse.html']:
+                      with urlopen('https://was77was.github.io/'+name, timeout=20) as r:
+                          assert r.status==200 and r.read()
                   print('Live site checks passed', base)
                   break
               except Exception as error:

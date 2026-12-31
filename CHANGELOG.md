@@ -30,3 +30,6 @@ Added a live published version and verified launch on the project origin. Tested
 
 ## Launcher update delivery
 The two previous cached launchers can now reopen the home route during worker activation. Other screens keep their sessions. Future launchers defer refresh during search and only clean older shell caches within the active scope.
+
+## 2.0.0-rc.1 acceptance checks
+Private Echo link validation, scoped PWA recovery, live source verification, progress reporting and weekly public checks. Owner acceptance pending. See ACCEPTANCE.md.

@@ -63,7 +63,7 @@
       box.querySelector("button").onclick=()=>{try{localStorage.removeItem(echoKey)}catch{}box.replaceChildren();input.value="";input.parentElement.hidden=false};
     }
     input.onchange=async()=>{const file=input.files[0];if(file)await show(file.size<=4096?await file.text():"",document.querySelector("#echoRemember").checked)};
-    try{const raw=localStorage.getItem(echoKey);if(raw)await show(raw,false)}catch{}
+    try{const raw=localStorage.getItem(echoKey);if(raw&&!input.files.length)await show(raw,false)}catch{}
   }
   const launch=p=>{
     if(p.id==="editor")return link("?view=downloads&project=echo",tr("Download Echo","تحميل Echo"),"action");
@@ -268,7 +268,7 @@
       online=true;
       const changed=JSON.stringify(data)!==JSON.stringify({schema:1,releases,events});
       ({releases,events}=data);
-      if(changed&&route!=="updates"&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account"&&route!=="achievements")render(document.querySelector("main"));
+      if(changed&&!document.querySelector("#echoLink")&&route!=="updates"&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account"&&route!=="achievements")render(document.querySelector("main"));
     }catch{ /* retain the reviewed snapshot */ }
     const health=document.querySelector("#pulseState");
     connected=online;
@@ -296,7 +296,7 @@
     const before=stamp();
     active=GZ.live({projects,management,refresh,validate,get:()=>releases,set:v=>{releases=v},tr}).finally(()=>{
       active=null;
-      if(GZ.render&&before!==stamp()&&!q&&!["achievements","account","updates"].includes(route)&&!document.querySelector("details[open],main input:focus,main select:focus,#inside:not(:placeholder-shown),#which option:checked:not([value=''])"))GZ.render();
+      if(!document.querySelector("#echoLink")&&GZ.render&&before!==stamp()&&!q&&!["achievements","account","updates"].includes(route)&&!document.querySelector("details[open],main input:focus,main select:focus,#inside:not(:placeholder-shown),#which option:checked:not([value=''])"))GZ.render();
       showHealth();
     });
     return active;
