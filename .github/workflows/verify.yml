@@ -53,3 +53,58 @@ jobs:
           if ! gh release view v1.0.0 >/dev/null 2>&1; then
             gh release create v1.0.0 --target "$GITHUB_SHA" --title "GameZone v1.0.0" --notes "Bilingual storefront, catalogue comparisons, accessible form checks and public test evidence."
           fi
+  package:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package public files only
+        run: |
+          mkdir _site
+          cp -R *.html manifest.webmanifest sw.js project.schema.json was-project.json api css js images aegis atlas center echo eclipse gamezone index lingua nawa pulse _site/
+          test "$(find _site -type l | wc -l)" = 0
+          test "$(find _site -maxdepth 1 -name '*.html' | wc -l)" = 10
+      - uses: actions/upload-pages-artifact@v4
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: package
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Confirm both live update endpoints and app identities
+        run: |
+          python - <<'PY'
+          from urllib.request import urlopen
+          from pathlib import Path
+          import time
+          for attempt in range(15):
+              try:
+                  for scope, folder in [('GameZone','legacy/GameZone'),('WAS-CENTRAL-OF-PROJECTS','.')]:
+                      for name in ['sw.js','manifest.webmanifest','index.html']:
+                          url = f'https://was77was.github.io/{scope}/{name}?v={time.time_ns()}'
+                          with urlopen(url,timeout=20) as r:
+                              if r.geturl()!=url or r.read()!=Path(folder,name).read_bytes():
+                                  raise ValueError('Pending update '+url)
+                  print('Both scopes match release')
+                  break
+              except Exception as error:
+                  print(error,flush=True)
+                  if attempt==14: raise
+                  time.sleep(15)
+          PY
