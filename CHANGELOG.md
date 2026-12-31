@@ -27,3 +27,6 @@ The supplied archives are the baseline. The website matches the corresponding so
 ## Pulse · Nawa
 
 Added a live published version and verified launch on the project origin. Tested separate loopback origins in Edge with populated 1.0.0 and 1.1.1 caches, offline restart and a second study window.
+
+## Launcher update delivery
+The two previous cached launchers can now reopen the home route during worker activation. Other screens keep their sessions. Future launchers defer refresh during search and only clean older shell caches within the active scope.

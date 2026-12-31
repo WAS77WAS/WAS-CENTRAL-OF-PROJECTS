@@ -366,6 +366,20 @@ window.GZ = window.GZ || {};
   setInterval(() => { GZ.tickClock(); GZ.tickDeals(); }, 1000);
 })();
 if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+  const previous = navigator.serviceWorker.controller;
+  if (previous && document.body.dataset.page === "index" &&
+      ["", "?view=home"].includes(location.search) && !location.hash) {
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      const refresh = () => {
+        if (document.hidden || document.querySelector("input:focus,textarea:focus,select:focus,dialog[open]") ||
+            document.querySelector("#global")?.value) return;
+        location.reload();
+      };
+      document.addEventListener("visibilitychange", refresh);
+      document.addEventListener("focusout", () => setTimeout(refresh, 100));
+      refresh();
+    }, {once:true});
+  }
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).catch(() => console.warn("GameZone offline cache unavailable"));
 }
 if (location.protocol === "https:" || location.protocol === "http:") {

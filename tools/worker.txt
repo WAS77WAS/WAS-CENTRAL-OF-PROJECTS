@@ -1,10 +1,24 @@
-// Use the complete shell on the next navigation. Never reload existing tabs.
 self.addEventListener("install",event=>event.waitUntil(
   caches.open(version).then(c=>c.addAll(shell.map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"})))).then(()=>self.skipWaiting())
 ));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
-  for(const key of await caches.keys())if(key.startsWith("gz-hub-")&&key!==version)await caches.delete(key);
+  const scope=self.registration.scope;
+  const legacy=["gz-hub-31eafa735e9f79c2","gz-hub-57c8b2f126ed1304"];
+  let bridge=false;
+  for(const key of await caches.keys()){
+    if(!key.startsWith("gz-hub-")||key===version)continue;
+    const old=await caches.open(key);
+    if(!await old.match(scope+"index.html"))continue;
+    if(legacy.includes(key))bridge=true;
+    await caches.delete(key);
+  }
   await self.clients.claim();
+  // Older launchers cannot react to controllerchange. Bridge just the bare launcher.
+  // Do not block activation on a navigation which itself needs this worker.
+  if(bridge)for(const tab of await self.clients.matchAll({type:"window"})){
+    if([scope,scope+"index.html",scope+"?view=home",scope+"index.html?view=home"].includes(tab.url))
+      tab.navigate(tab.url).catch(()=>{});
+  }
 })()));
 self.addEventListener("fetch",event=>{
   const req=event.request,scope=self.registration.scope;
