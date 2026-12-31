@@ -82,7 +82,7 @@
   GZ.renderHeader=()=>{
     document.querySelector("#top").innerHTML=`<div class="wrap bar">
       ${link("index.html",brand,"logo")}<nav>${["home","projects","updates","settings"].map(nav).join("")}</nav>
-      <div class="preferences">
+      <div class="preferences"><span id="wasProfile"></span>
       <button data-act="lang" aria-label="${GZ.t("langSwitchLabel")}">${tr("عربي","EN")}</button>
       <button data-act="theme" aria-label="${GZ.t(state.theme==="dark"?"themeLight":"themeDark")}">${icon(state.theme==="dark"?"sun":"moon")}</button></div>
       </div>`;
@@ -122,7 +122,7 @@
   const management=GZ.management({tr,L,esc,link,note,heading,detail,projects,full,launch,mark,favorite,historyList,supportLinks,rows:()=>releases,pill});
   function settings(){
     return `<label>${tr("Appearance","المظهر")} <select id="appearance">${[["dark","Dark","داكن"],["light","Light","فاتح"],["system","System","النظام"]].map(([id,en,ar])=>`<option value="${id}" ${wasAppearance.mode===id?"selected":""}>${tr(en,ar)}</option>`).join("")}</select></label>
-    <div class="quick">${["account","notices","support","achievements","downloads"].map(nav).join("")}</div>`+
+    <div class="quick">${[link("?view=account",tr("Account and privacy","الحساب والخصوصية")),...["notices","support","achievements","downloads"].map(nav)].join("")}</div>`+
     detail(tr("Install WAS","تثبيت WAS"),note(tr("Use Install app on desktop or Add to Home Screen on mobile. Reopen after updating. Never clear site data to update.","اختر تثبيت التطبيق على الكمبيوتر أو الإضافة إلى الشاشة الرئيسية على الجوال. أعد فتح الموقع بعد التحديث دون مسح بياناته.")))+
     detail(tr("Help","مساعدة"),note(tr("A star pins a shortcut. Beta means testing. Offline data may be old. Reconnect and refresh under Projects.","النجمة تثبّت الاختصار. النسخة التجريبية قيد الاختبار. قد تكون البيانات المحفوظة قديمة. اتصل مجدداً وحدّث من المشاريع.")));
   }
@@ -161,7 +161,7 @@
       `<h1>${key==="updates"?full(projects.find(p=>p.id==="pulse")):L(sections[key])}</h1><div class="panel">${views[key]()}</div>`;
     connectEcho();
   }
-  GZ.pages.index={render(main){render(main); showHealth(); GZ.showAccount()}};
+  GZ.pages.index={render(main){render(main); showHealth(); GZ.services(); if(GZ.accountsEnabled)GZ.showAccount()}};
   function toggle(key,value){
     const set=new Set(values(key));
     if(set.has(value))set.delete(value);else set.add(value);
@@ -268,7 +268,7 @@
       online=true;
       const changed=JSON.stringify(data)!==JSON.stringify({schema:1,releases,events});
       ({releases,events}=data);
-      if(changed&&!document.querySelector("#echoLink")&&route!=="updates"&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account"&&route!=="achievements")render(document.querySelector("main"));
+      if(changed&&!document.querySelector("#echoLink")&&route!=="updates"&&!manual&&!document.querySelector("input:focus,textarea:focus,details[open]")&&route!=="account"&&route!=="achievements"&&route!=="support")GZ.pages.index.render(document.querySelector("main"));
     }catch{ /* retain the reviewed snapshot */ }
     const health=document.querySelector("#pulseState");
     connected=online;
@@ -296,7 +296,7 @@
     const before=stamp();
     active=GZ.live({projects,management,refresh,validate,get:()=>releases,set:v=>{releases=v},tr}).finally(()=>{
       active=null;
-      if(!document.querySelector("#echoLink")&&GZ.render&&before!==stamp()&&!q&&!["achievements","account","updates"].includes(route)&&!document.querySelector("details[open],main input:focus,main select:focus,#inside:not(:placeholder-shown),#which option:checked:not([value=''])"))GZ.render();
+      if(!document.querySelector("#echoLink")&&GZ.render&&before!==stamp()&&!q&&!["achievements","account","updates","support"].includes(route)&&!document.querySelector("details[open],main input:focus,main select:focus,#inside:not(:placeholder-shown),#which option:checked:not([value=''])"))GZ.render();
       showHealth();
     });
     return active;

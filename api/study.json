@@ -18,6 +18,15 @@
   "requirements": [],
   "events": [
     {
+      "id": "google-130",
+      "date": "2026-12-31",
+      "type": "fix",
+      "text": [
+        "1.3.0 · Google entry and isolated recovery checked. Physical phone acceptance pending.",
+        "1.3.0 · فُحص مدخل Google والاسترجاع المعزول. بقي قبول الهاتف الفعلي."
+      ]
+    },
+    {
       "id": "owner-pilot-check",
       "date": "2026-12-31",
       "type": "test",

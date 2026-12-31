@@ -37,7 +37,7 @@ server.listen(0,"127.0.0.1",async()=>{
  assert(ids.length>=7);
  const slugs=await p.evaluate(()=>GZ.projects.map(x=>x.slug));
  assert.equal(slugs[0],"echo");
- assert.equal(await p.getAttribute("[data-launch=study]","href"),"https://was77was.github.io/New-WAS-Study/pulse.html?mode=auto");
+ assert.equal(await p.getAttribute("[data-launch=study]","href"),"https://nawa-account-pilot.was77was.workers.dev/pulse.html?mode=auto");
  assert.equal(await p.locator("[data-launch=shield],[data-launch=cinema],[data-launch=editor]").count(),0);
  await p.click('a[href="?view=downloads&project=echo"]');
  await p.waitForLoadState("load");
@@ -161,6 +161,17 @@ server.listen(0,"127.0.0.1",async()=>{
  await visit("cart.html");
  assert.equal(await p.evaluate(()=>GZ.cartCount()),1);
  await visit("?view=downloads");
+ await visit("?view=support");
+ await p.fill(".services textarea","test");
+ await p.click(".services button");
+ await p.waitForFunction(()=>document.querySelector(".services pre")?.textContent);
+ const report=JSON.parse(await p.textContent(".services pre"));
+ assert.equal(report.issue,"test");
+ assert(!report.events&&!report.email&&!report.token);
+ await visit("?view=account");
+ assert(await p.locator("#wasProfile button").first().isVisible());
+ await visit("?view=updates");
+ await p.waitForSelector("#availability");
  await visit("?gaming");
  for(const slug of slugs){
    await p.goto(base+slug+"/");

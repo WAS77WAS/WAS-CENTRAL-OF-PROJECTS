@@ -18,6 +18,15 @@
   "requirements": [],
   "events": [
     {
+      "id": "identity-pilot",
+      "date": "2026-12-31",
+      "type": "fix",
+      "text": [
+        "Shared identity component and isolated sync tests.",
+        "واجهة الحساب المشتركة واختبارات عزل المزامنة."
+      ]
+    },
+    {
       "id": "owner-pilot-check",
       "date": "2026-12-31",
       "type": "test",

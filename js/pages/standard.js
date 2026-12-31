@@ -1,7 +1,7 @@
 // Shared public contract. No remote executable code.
 globalThis.WAS = (() => {
  const stages=["idea","planning","development","alpha","beta","rc","stable","maintenance","archived"];
- const gates="requirements core critical tests performance usability data security install update rollback devices deployment".split(" ");
+ const gates="requirements core critical tests performance usability data security install update rollback devices deployment google autosave sync isolation offline backup recovery acceptance".split(" ");
  const states=["planned","working","implemented","tested","verified"];
  function valid(m){
    const pair=a=>Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==="string"&&x.trim()&&x.length<=1500);
