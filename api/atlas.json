@@ -18,6 +18,15 @@
   "requirements": [],
   "events": [
     {
+      "id": "owner-pilot-check",
+      "date": "2026-12-31",
+      "type": "test",
+      "text": [
+        "Owner-only Google access tested in Nawa. Local tests reject other identities, reused callbacks and cross-site probes.",
+        "اختُبر دخول المالك وحده عبر Google في نواة. رُفضت الهويات الأخرى وطلبات العودة المكررة والاستعلامات من مواقع أخرى في الاختبارات المحلية."
+      ]
+    },
+    {
       "id": "offline-tests",
       "type": "test",
       "date": "2026-12-31",

@@ -40,6 +40,15 @@
   ],
   "events": [
     {
+      "id": "owner-pilot-check",
+      "date": "2026-12-31",
+      "type": "test",
+      "text": [
+        "Verified project updates on both public paths. Nevo is listed in future plans only.",
+        "ظهر سجل المشاريع على الرابطين العامّين وأُدرج نيفو ضمن الخطط المستقبلية فقط."
+      ]
+    },
+    {
       "id": "shell",
       "date": "2026-12-30",
       "type": "done",

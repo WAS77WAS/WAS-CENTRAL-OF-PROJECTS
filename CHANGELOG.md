@@ -1,3 +1,9 @@
+## 2026-12-31 · Project status
+
+- Restricted 1.2.3 pilot verified Google login, session reuse and cloud upload integrity. Offline recovery and reverse updates passed in simulation. Real phone acceptance pending.
+- Owner-only Google access tested in Nawa. Local tests reject other identities, reused callbacks and cross-site probes.
+- Verified project updates on both public paths. Nevo is listed in future plans only.
+
 # WAS Center 2.0.0-rc.1 · 2026-12-31
 
 [Release scope and remaining verification](CENTER-2.md). Reorganized launcher and downloads, added project management, public sync, lifecycle gates, system appearance and offline regression checks. Release candidate pending production verification.

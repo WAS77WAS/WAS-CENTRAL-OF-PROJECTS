@@ -18,6 +18,15 @@
   "requirements": [],
   "events": [
     {
+      "id": "owner-pilot-check",
+      "date": "2026-12-31",
+      "type": "test",
+      "text": [
+        "Restricted 1.2.3 pilot verified Google login, session reuse and cloud upload integrity. Offline recovery and reverse updates passed in simulation. Real phone acceptance pending.",
+        "نجح تسجيل Google واستمرار الجلسة والتحقق من سلامة الرفع في تجربة 1.2.3 المقيّدة. نجحت الاستعادة والتحديثات العكسية في المحاكاة. بقي اختبار هاتف فعلي."
+      ]
+    },
+    {
       "id": "backup-local",
       "date": "2026-12-31",
       "type": "test",
