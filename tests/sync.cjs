@@ -34,3 +34,9 @@ global.fetch=async url=>Response.json(url==="./was-project.json"?m:url.endsWith(
  assert.equal(management.records.get("center").events.length,2);
  console.log("8 sync assertions passed");
 })();
+
+for(const id of ["atlas","study"]){
+ const report=require("../api/"+id+".json");
+ assert(WAS.valid(report)&&report.id===id&&!report.version);
+ assert(report.events.some(e=>e.id==="pilot-sql"));
+}

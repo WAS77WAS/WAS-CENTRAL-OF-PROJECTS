@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "atlas",
+  "name": [
+    "Atlas",
+    "أطلس"
+  ],
+  "description": [
+    "Shared Development Kit",
+    "أدوات التطوير المشتركة"
+  ],
+  "privacy": "public",
+  "stage": "development",
+  "scopeApproved": false,
+  "gates": {
+    "devices": false
+  },
+  "requirements": [],
+  "events": [
+    {
+      "id": "offline-tests",
+      "type": "test",
+      "date": "2026-12-31",
+      "text": [
+        "Local revision and isolation tests passed",
+        "نجحت اختبارات المراجعات والعزل المحلية"
+      ]
+    },
+    {
+      "id": "pilot-sql",
+      "type": "test",
+      "date": "2026-12-31",
+      "text": [
+        "Local SQL tests passed for session expiry, owner isolation, revision conflicts and block integrity. Google approval pending.",
+        "نجحت اختبارات انتهاء الجلسة وعزل الحسابات وتعارض الإصدارات وسلامة الملفات محليًا. موافقة Google معلّقة."
+      ]
+    }
+  ]
+}

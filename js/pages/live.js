@@ -30,7 +30,7 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
    health.set(p.id,{date:read(p.id)?.date,ok:false});
  }
  const repo=p=>"https://api.github.com/repos/"+p.repository.split("github.com/")[1];
- const feeds=projects.filter(p=>p.publicStatusUrl||p.repository&&!["gaming","pulse"].includes(p.id));
+ const feeds=projects.filter(p=>p.id==="atlas"||p.publicStatusUrl||p.repository&&!["gaming","pulse"].includes(p.id));
  const cache=read("release");
  function merge(rows){
    validate({schema:1,releases:rows,events:[]});
@@ -47,6 +47,21 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
  }
  
  await Promise.allSettled(feeds.map(async p=>{
+   if(p.id==="atlas"||p.id==="study"){
+     try{
+       const m=await json("./api/"+p.id+".json");
+       if(WAS.valid(m)&&m.id===p.id){
+         restore(p,m);
+         const h={date:Date.now(),source:"website",manifest:m};
+         if(p.pulse&&typeof Pulse!=="undefined"){
+           try{p.version=(await Pulse.published(p.url)).version;h.liveVersion=p.version}catch{}
+         }
+         health.set(p.id,h);save(p.id,h);
+         if(p.id==="atlas")return;
+       }
+     }catch{}
+     if(p.id==="atlas")return;
+   }
    if(p.publicStatusUrl){
      const url=new URL(p.publicStatusUrl);
      if(url.origin!=="https://raw.githubusercontent.com"||!url.pathname.startsWith("/WAS77WAS/"))return;

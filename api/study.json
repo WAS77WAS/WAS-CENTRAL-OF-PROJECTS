@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "study",
+  "name": [
+    "Nawa",
+    "نواة"
+  ],
+  "description": [
+    "Smart Learning Platform",
+    "منصة التعلم الذكي"
+  ],
+  "privacy": "public",
+  "stage": "development",
+  "scopeApproved": false,
+  "gates": {
+    "devices": false
+  },
+  "requirements": [],
+  "events": [
+    {
+      "id": "backup-local",
+      "date": "2026-12-31",
+      "type": "test",
+      "text": [
+        "Isolated restore, awards and offline restart verified",
+        "نجح اختبار الاستعادة والإنجازات وإعادة الفتح دون اتصال في بيئة معزولة"
+      ]
+    },
+    {
+      "id": "pilot-sql",
+      "type": "test",
+      "date": "2026-12-31",
+      "text": [
+        "Private 1.2.1 pilot passed Pulse upgrade, local restore and two-way sync with test identities. Google and physical devices pending.",
+        "اجتاز اختبار 1.2.1 الخاص ترقية Pulse والاستعادة والمزامنة بالاتجاهين بهويات تجريبية. بقي اختبار Google والأجهزة الفعلية."
+      ]
+    }
+  ]
+}
