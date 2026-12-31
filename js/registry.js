@@ -1,6 +1,6 @@
 // Keep storage IDs stable. Only approved public information belongs here.
 GZ.projects = [
-  {"id":"study",pulse:true,"slug":"nawa","name":"Nawa","role":["Smart Learning Platform","منصة التعلّم الذكي"],"icon":"bookmark","color":"#A78BFA","privacy":"public","repository":"https://github.com/WAS77WAS/New-WAS-Study","version":"1.2.0","feed":null,url:"https://was77was.github.io/New-WAS-Study/",status:["Study site available","موقع الدراسة متاح"],
+  {"id":"study",pulse:true,"slug":"nawa","name":"Nawa","role":["Smart Learning Platform","منصة التعلّم الذكي"],"icon":"bookmark","color":"#A78BFA","privacy":"public","repository":"https://github.com/WAS77WAS/New-WAS-Study","version":"1.2.1","feed":null,url:"https://was77was.github.io/New-WAS-Study/",status:["Study site available","موقع الدراسة متاح"],
    about:["Organize revision, quizzes and study progress.","نظّم المراجعة والاختبارات وتابع تقدّمك الدراسي."],
    features:["Local PDF import · Exam builder · Trophies","استيراد PDF محلي · منشئ اختبارات · إنجازات"],
    needs:["Web browser","متصفح ويب"],guide:["Open Nawa and add your own PDF. Slides are the only learning source. Use Install app on desktop or Add to Home Screen on mobile. Export a backup in Settings.","افتح نواة وأضف ملف PDF. السلايدات هي المصدر التعليمي الوحيد. اختر تثبيت التطبيق على الكمبيوتر أو الإضافة إلى الشاشة الرئيسية على الجوال. صدّر نسخة احتياطية من الإعدادات."],

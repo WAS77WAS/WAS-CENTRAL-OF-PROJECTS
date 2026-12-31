@@ -49,7 +49,8 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
  await Promise.allSettled(feeds.map(async p=>{
    if(p.id==="atlas"||p.id==="study"){
      try{
-       const m=await json("./api/"+p.id+".json");
+       const root=location.pathname==="/GameZone/"||location.pathname==="/GameZone/index.html"?"/WAS-CENTRAL-OF-PROJECTS/":"./";
+       const m=await json(root+"api/"+p.id+".json");
        if(WAS.valid(m)&&m.id===p.id){
          restore(p,m);
          const h={date:Date.now(),source:"website",manifest:m};

@@ -44,7 +44,7 @@ self.addEventListener("fetch",event=>{
   const req=event.request,scope=self.registration.scope;
   if(req.method!=="GET"||!req.url.startsWith(scope))return;
   const path=req.url.slice(scope.length).split("?")[0]||"index.html";
-  if(releaseRoot!==scope&&["api/v1/manifest.json","was-project.json","version.json"].includes(path)){
+  if(releaseRoot!==scope&&["api/study.json","api/atlas.json","api/v1/manifest.json","was-project.json","version.json"].includes(path)){
     event.respondWith(fetch(fileURL(path),{cache:"no-store",credentials:"omit",redirect:"error"}));
   }else if(shell.includes(path)){
     event.respondWith(caches.open(cacheID).then(async c=>(await c.match(scope+path))||fetch(req)));
