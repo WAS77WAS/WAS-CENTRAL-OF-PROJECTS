@@ -1,0 +1,1 @@
+{"schema":1,"id":"probe","privacy":"public","name":["Test","اختبار"],"description":["Isolated sync","مزامنة معزولة"],"stage":"development","version":"0.0.1","gates":{},"requirements":[],"events":[{"id":"probe-start","type":"issue","date":"2026-12-31","text":["Isolated test in progress","اختبار معزول جارٍ"]}]}
