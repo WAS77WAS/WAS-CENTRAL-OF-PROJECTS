@@ -1,15 +1,35 @@
-self.addEventListener("install",event=>event.waitUntil(
-  caches.open(version).then(c=>c.addAll(shell.map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"})))).then(()=>self.skipWaiting())
-));
+const root=self.registration.scope;
+const releaseRoot=self.WAS_RELEASE_ROOT||root;
+const cacheID="was-pulse:"+root+version;
+const fileURL=key=>new URL(key,releaseRoot).href;
+async function stage(){
+  const cache=await caches.open(cacheID);
+  try{
+    const items=await Promise.all(shell.map(async key=>{
+      const url=fileURL(key);
+      const r=await fetch(url,{cache:"reload",credentials:"omit",redirect:"error"});
+      if(!r.ok||r.url!==url)throw Error("Release unavailable: "+key);
+      const data=await r.arrayBuffer();
+      const bytes=key.endsWith(".png")?data:new TextEncoder().encode(new TextDecoder().decode(data).replaceAll("\r\n","\n"));
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
+      if(hash!==digests[key])throw Error("Release mismatch: "+key);
+      return [root+key,new Response(data,{headers:{"Content-Type":r.headers.get("Content-Type")||"application/octet-stream"}})];
+    }));
+    await Promise.all(items.map(([key,r])=>cache.put(key,r)));
+  }catch(error){await caches.delete(cacheID);throw error}
+  await self.skipWaiting();
+}
+self.addEventListener("install",event=>event.waitUntil(stage()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
   const scope=self.registration.scope;
-  const legacy=["gz-hub-31eafa735e9f79c2","gz-hub-57c8b2f126ed1304"];
+
   let bridge=false;
   for(const key of await caches.keys()){
-    if(!key.startsWith("gz-hub-")||key===version)continue;
+    if(key===cacheID||(!key.startsWith("gz-hub-")&&!key.startsWith("was-pulse:"+scope+"gz-hub-")))continue;
     const old=await caches.open(key);
     if(!await old.match(scope+"index.html"))continue;
-    if(legacy.includes(key))bridge=true;
+    const app=await old.match(scope+"js/app.js");
+    if(app&&!(await app.text()).includes("controllerchange"))bridge=true;
     await caches.delete(key);
   }
   await self.clients.claim();
@@ -24,15 +44,17 @@ self.addEventListener("fetch",event=>{
   const req=event.request,scope=self.registration.scope;
   if(req.method!=="GET"||!req.url.startsWith(scope))return;
   const path=req.url.slice(scope.length).split("?")[0]||"index.html";
-  if(shell.includes(path)){
-    event.respondWith(caches.open(version).then(async c=>(await c.match(scope+path))||fetch(req)));
+  if(releaseRoot!==scope&&["api/v1/manifest.json","was-project.json","version.json"].includes(path)){
+    event.respondWith(fetch(fileURL(path),{cache:"no-store",credentials:"omit",redirect:"error"}));
+  }else if(shell.includes(path)){
+    event.respondWith(caches.open(cacheID).then(async c=>(await c.match(scope+path))||fetch(req)));
   }else if(/^images\/products\/[a-z0-9-]+\.webp$/.test(path)){
     event.respondWith((async()=>{
-      const c=await caches.open(version), key=scope+path;
+      const c=await caches.open(cacheID), key=scope+path;
       const saved=await c.match(key);
       if(saved)return saved;
       try{
-        const r=await fetch(key);
+        const r=await fetch(fileURL(path));
         if(r.ok&&!r.redirected)await c.put(key,r.clone());
         return r;
       }catch{return c.match(scope+"images/logo.svg")}

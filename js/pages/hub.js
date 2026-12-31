@@ -267,5 +267,5 @@
     return active;
   }
   document.addEventListener("DOMContentLoaded",sync,{once:true});
-  setInterval(()=>{if(!document.hidden){sync();navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})}},900000);
+  setInterval(()=>{if(!document.hidden)sync()},900000);
 })();

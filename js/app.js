@@ -380,7 +380,19 @@ if ("serviceWorker" in navigator && window.isSecureContext && location.protocol 
       refresh();
     }, {once:true});
   }
-  navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).catch(() => console.warn("GameZone offline cache unavailable"));
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
+    let checking,at=0;
+    function pulse(){
+      if(checking||document.hidden||!navigator.onLine||Date.now()-at<30000)return;
+      at=Date.now();
+      checking=reg.update().catch(()=>{at=0}).finally(()=>{checking=null});
+    }
+    addEventListener("online",pulse);
+    addEventListener("pageshow",pulse);
+    document.addEventListener("visibilitychange",pulse);
+    setInterval(pulse,900000);
+    pulse();
+  }).catch(()=>console.warn("Pulse unavailable"));
 }
 if (location.protocol === "https:" || location.protocol === "http:") {
   const manifest = document.createElement("link");

@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -26,6 +28,12 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
           export CHROME="$(python -c 'from playwright.sync_api import sync_playwright; print(sync_playwright().start().chromium.executable_path)')"
+          node tools/build-sw.mjs
+          git diff --exit-code -- sw.js
+          mkdir "$RUNNER_TEMP/pre-rename"
+          git archive 4ce8c868e1ce7f207eddbb4de82b5d431f2f97fd | tar -xf - -C "$RUNNER_TEMP/pre-rename"
+          export PLAYWRIGHT_PATH="$(python -c 'import pathlib,playwright; print(pathlib.Path(playwright.__file__).parent/"driver"/"package")')"
+          node tests/upgrade.cjs "$RUNNER_TEMP/pre-rename"
           python tests/flows.py
           python -c 'import json; rows=json.load(open("docs/flows.json")); assert len(rows)==27 and all(x["passed"] for x in rows)'
   release:

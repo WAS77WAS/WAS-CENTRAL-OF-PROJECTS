@@ -8,8 +8,11 @@ const list=[...shortcuts,...fs.readdirSync(".").filter(f=>f.endsWith(".html")),"
  ...["js","css"].flatMap(d=>fs.readdirSync(d,{recursive:true}).filter(f=>/\.(js|css)$/.test(f)).map(f=>d+"/"+f.replaceAll("\\","/")))].sort();
 const source=fs.readFileSync("tools/worker.txt","utf8").replaceAll("\r\n","\n");
 const h=createHash("sha256").update(source);
+const digests={};
 for(const file of list){
   const src=file.endsWith("/")?file+"index.html":file;
-  h.update(file).update(file.endsWith(".png")?fs.readFileSync(src):fs.readFileSync(src,"utf8").replaceAll("\r\n","\n"));
+  const bytes=file.endsWith(".png")?fs.readFileSync(src):fs.readFileSync(src,"utf8").replaceAll("\r\n","\n");
+  digests[file]=createHash("sha256").update(bytes).digest("hex");
+  h.update(file).update(bytes);
 }
-fs.writeFileSync("sw.js",`const version="gz-hub-${h.digest("hex").slice(0,16)}";\nconst shell=${JSON.stringify(list)};\n${source}`);
+fs.writeFileSync("sw.js",`const version="gz-hub-${h.digest("hex").slice(0,16)}";\nconst shell=${JSON.stringify(list)};\nconst digests=${JSON.stringify(digests)};\n${source}`);
