@@ -50,6 +50,7 @@ GZ.management=({tr,L,esc,link,note,heading,detail,projects,full,launch,mark,favo
  function project(p){
    const m=records.get(p.id),id=p.id,metaRow=meta[id]||["development","—",...p.status];
    const intro=`<article class="panel">${favorite(p)}${mark(p)}<h1>${esc(full(p))}</h1>${note(esc(L(p.about)))}`;
+   if(p.future&&p.brief)return intro+note(esc(L(p.status))+" · Developed by WAS77WAS")+p.brief.map(([title,body])=>detail(esc(L(title)),note(esc(L(body))))).join("")+"</article>";
    if(p.future)return intro+note(tr("Idea · Development has not started","فكرة · لم يبدأ التطوير"))+heading(tr("Proposed features","الوظائف المقترحة"),L(future[id]||p.features))+"</article>";
    const rel=rows().filter(r=>r.project===id),v=rel[0],empty=note(tr("No verified records yet.","لا توجد سجلات موثقة بعد."));
    const next=esc(L(metaRow.slice(2,4))),pct=m?WAS.progress(m):[null,null];

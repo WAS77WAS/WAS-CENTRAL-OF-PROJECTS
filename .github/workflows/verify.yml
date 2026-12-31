@@ -68,7 +68,7 @@ jobs:
       - name: Package public files only
         run: |
           mkdir _site
-          cp -R *.html manifest.webmanifest sw.js project.schema.json was-project.json api css js images aegis atlas center echo eclipse gamezone index lingua nawa pulse _site/
+          cp -R *.html manifest.webmanifest sw.js project.schema.json was-project.json api css js images aegis atlas center echo eclipse gamezone index lingua nawa nevo pulse _site/
           test "$(find _site -type l | wc -l)" = 0
           test "$(find _site -maxdepth 1 -name '*.html' | wc -l)" = 10
       - uses: actions/upload-pages-artifact@v4

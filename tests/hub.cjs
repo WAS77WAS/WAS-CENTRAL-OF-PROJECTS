@@ -46,6 +46,10 @@ server.listen(0,"127.0.0.1",async()=>{
  assert.equal(await p.locator("#echoFiles a").count(),0);
  await visit("");
  assert.equal(JSON.parse(fs.readFileSync("manifest.webmanifest")).short_name,"WAS");
+ await visit("?project=nevo");
+ await p.waitForSelector("article.panel details");
+ assert.equal(await p.locator("article.panel details").count(),13);
+ assert.equal(await p.locator("[data-launch=nevo]").count(),0);
  for(const slug of slugs){
    const html=fs.readFileSync(slug+"/index.html","utf8");
    assert(html.includes(slug==="pulse"?"?view=updates":"?project="+slug));
