@@ -2,6 +2,9 @@ const assert=require('node:assert/strict');
 require('../js/pages/standard.js');
 const m=require('../was-project.json');
 assert(WAS.valid(m));
+assert.equal(WAS.stage(m),'maintenance');
+assert.deepEqual(WAS.progress(m),[100,100]);
+m.scopeApproved=false;
 assert.deepEqual(WAS.progress(m),[null,null]);
 for(const stage of WAS.stages){
  m.stage=stage;
@@ -17,4 +20,4 @@ assert.deepEqual(WAS.progress(m),[25,25]);
 m.requirements[1].state='implemented';m.requirements[1].evidence='https://example.org/source';
 assert.deepEqual(WAS.progress(m),[100,25]);
 m.events.push(m.events[0]);assert(!WAS.valid(m));
-console.log('17 contract assertions passed');
+console.log('19 contract assertions passed');

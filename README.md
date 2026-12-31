@@ -16,4 +16,4 @@
 
 Start with [AGENTS](AGENTS.md), [architecture](ARCHITECTURE.md), [registry](PROJECT-REGISTRY.md), [update contract](UPDATE-STANDARD.md) and [tests](TESTING.md). Review [security](SECURITY.md), [privacy](PRIVACY.md), [costs](HOSTING-COSTS.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).
 
-[Center 2.0 release candidate and sync contract](CENTER-2.md)
+[2.0.0 Stable · Maintenance](MAINTENANCE.md) · [Candidate history](CENTER-2.md)
