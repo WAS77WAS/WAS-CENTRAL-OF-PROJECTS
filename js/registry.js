@@ -5,7 +5,7 @@ GZ.projects = [
    features:["Local PDF import · Exam builder · Trophies","استيراد PDF محلي · منشئ اختبارات · إنجازات"],
    needs:["Web browser","متصفح ويب"],guide:["Open Nawa and add your own PDF. Slides are the only learning source. Use Install app on desktop or Add to Home Screen on mobile. Export a backup in Settings.","افتح نواة وأضف ملف PDF. السلايدات هي المصدر التعليمي الوحيد. اختر تثبيت التطبيق على الكمبيوتر أو الإضافة إلى الشاشة الرئيسية على الجوال. صدّر نسخة احتياطية من الإعدادات."],
    faq:["Does the hub read grades? No study records are imported.","هل يقرأ المركز الدرجات؟ لا يستورد أي سجلات دراسية."]},
-  {"id":"editor","slug":"echo","name":"Echo","role":["AI Video Editor","محرّر فيديو بالذكاء الاصطناعي"],"icon":"bolt","color":"#ff987b","privacy":"public","repository":null,"version":null,"feed":null,status:["No public installer","لا يتوفر مثبّت عام"],
+  {"id":"editor","slug":"echo","name":"Echo","role":["AI Video Editor","محرّر فيديو بالذكاء الاصطناعي"],"icon":"bolt","color":"#ff987b","privacy":"public","repository":null,"version":"1.0.0-rc.7","feed":null,status:["Private release candidate","مرشح إصدار خاص"],
    about:["Smart editing for gameplay recordings and automated YouTube uploads.","مونتاج ذكي لتسجيلات الألعاب ورفع تلقائي إلى YouTube."],
    features:["Gameplay editing · YouTube workflow","تحرير التسجيلات · الرفع إلى يوتيوب"],
    guide:["Keep recordings on your device. No upload is needed here.","احتفظ بالتسجيلات على جهازك. لا حاجة لرفعها هنا."],
@@ -40,9 +40,9 @@ GZ.projects = [
    faq:["Does Pulse install software? This page checks versions and links to downloads only.","هل يثبّت Pulse البرامج؟ تفحص الصفحة الإصدارات وتعرض روابط التحميل فقط."]}
 ];
 for(const [id,name,role,about,icon] of [
- ["atlas","Atlas",["Shared libraries & templates","المكتبات والقوالب المشتركة"],["Reusable project foundations. Pulse serves Nawa and WAS. Library adoption varies by project.","أساس مشترك للمشاريع. يستخدم نواة وWAS نظام Pulse ويختلف استخدام المكتبات الأخرى."],"grid"],
+ ["atlas","Atlas",["Shared Development Kit","المكتبات والقوالب المشتركة"],["Reusable project foundations. Pulse serves Nawa and WAS. Library adoption varies by project.","أساس مشترك للمشاريع. يستخدم نواة وWAS نظام Pulse ويختلف استخدام المكتبات الأخرى."],"grid"],
  ["center","WAS Center",["Center of Projects","مركز المشاريع"],["Open projects and track verified work in one place.","افتح المشاريع وتابع الأعمال الموثقة من مكان واحد."],"star"],
- ["index","Index",["Entertainment tracker · working title","متابعة الترفيه · اسم مؤقت"],["Unify ratings and progress for anime, films, series and games. Manga is proposed.","توحيد التقييمات والتقدم للأنمي والأفلام والمسلسلات والألعاب. المانجا اقتراح."],"list"]
+ ["index","Index",["Unified Entertainment Tracker · working title","متابعة الترفيه · اسم مؤقت"],["Unify ratings and progress for anime, films, series and games. Manga is proposed.","توحيد التقييمات والتقدم للأنمي والأفلام والمسلسلات والألعاب. المانجا اقتراح."],"list"]
 ]){
  const p={id,slug:id,name,role,about,icon,color:"#fe5265",privacy:"public",internal:true,future:id==="index",features:about,faq:about,guide:about,status:id==="index"?["Idea","فكرة"]:["In development","قيد التطوير"]};
  if(id==="center")Object.assign(p,{version:"2.0.0-rc.1",url:"./",repository:"https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS"});

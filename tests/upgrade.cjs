@@ -43,11 +43,11 @@ server.listen(0,"127.0.0.1",async()=>{
  const open=async(path)=>{await p.goto(host+path);await p.waitForFunction(()=>!!navigator.serviceWorker.controller)};
  await open(old);
  await p.click("[data-pin=study]");await p.click("[data-act=lang]");
- await p.evaluate(()=>{localStorage.setItem("gz.wasVault1",JSON.stringify({test:"keep-ciphertext"}));localStorage.setItem("gz.muted",'["release"]')});
+ await p.evaluate(()=>{localStorage.setItem("gz.theme",JSON.stringify("light"));localStorage.setItem("gz.wasVault1",JSON.stringify({test:"keep-ciphertext"}));localStorage.setItem("gz.muted",'["release"]')});
  await p.goto(host+old+"product.html?id=game-elden-ring");
  await p.click(".buybox [data-act=add]");
  await open(old);
- const stored=await p.evaluate(()=>Object.fromEntries(["gz.lang","gz.projects","gz.wasVault1","gz.cart","gz.muted"].map(k=>[k,localStorage.getItem(k)])));
+ const stored=await p.evaluate(()=>Object.fromEntries(["gz.lang","gz.theme","gz.projects","gz.wasVault1","gz.cart","gz.muted"].map(k=>[k,localStorage.getItem(k)])));
  const other=await c.newPage();
  await other.goto(host+old+"contact.html");
  await other.fill("#fullname","Test Draft");
@@ -65,6 +65,7 @@ server.listen(0,"127.0.0.1",async()=>{
  await p.waitForSelector(".hero2");
  assert.equal(await other.inputValue("#fullname"),"Test Draft");
  assert.equal(await p.innerText(".project:first-child h3"),"Echo");
+ assert.equal(await p.getAttribute("html","data-theme"),"light");
  assert.equal(await p.evaluate(()=>GZ.cartCount()),1);
  assert.equal(await p.getAttribute("[data-pin=study]","aria-pressed"),"true");
  for(const [key,value] of Object.entries(stored))assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),value);

@@ -7,8 +7,9 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
  function save(k,v){try{localStorage.setItem("gz.sync2."+k,JSON.stringify(v))}catch{}}
  const json=async url=>{
    if(!online)throw Error("offline");
+   if(url.startsWith("https://api.github.com/")){let retry;try{retry=Number(sessionStorage.getItem("wasRetry"))}catch{}if(retry>Date.now())throw Error("rate limit")}
    const r=await fetch(url,{credentials:"omit",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(8000)});
-   if(!r.ok)throw Error("unavailable");
+   if(!r.ok){if(r.status===429||r.status===403)try{sessionStorage.setItem("wasRetry",String(Date.now()+Math.min(3600,Math.max(60,Number(r.headers.get("retry-after"))||300))*1000))}catch{}throw Error("unavailable")};
    return r.json();
  };
  const restore=(p,m)=>{
@@ -24,10 +25,12 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
  };
  for(const p of projects){
    restore(p,read(p.id)?.manifest);
+   const lastVersion=read(p.id)?.liveVersion;
+   if(p.pulse&&/^\d+\.\d+\.\d+$/.test(lastVersion))p.version=lastVersion;
    health.set(p.id,{date:read(p.id)?.date,ok:false});
  }
  const repo=p=>"https://api.github.com/repos/"+p.repository.split("github.com/")[1];
- const feeds=projects.filter(p=>p.repository&&!["gaming","pulse"].includes(p.id));
+ const feeds=projects.filter(p=>p.publicStatusUrl||p.repository&&!["gaming","pulse"].includes(p.id));
  const cache=read("release");
  function merge(rows){
    validate({schema:1,releases:rows,events:[]});
@@ -39,19 +42,29 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
  const feedOnline=await refresh(false);
  try{if(cache)merge(cache)}catch{}
  if(online&&Date.now()-last<900000&&!document.querySelector("#sync:disabled")){
-   for(const p of projects){const data=read(p.id);if(data)health.set(p.id,data)}
+   for(const p of projects){const data=read(p.id);if(data&&Date.now()-data.date<900000)health.set(p.id,data)}
    return;
  }
- if(online)try{sessionStorage.setItem("wasChecked",Date.now())}catch{}
+ 
  await Promise.allSettled(feeds.map(async p=>{
+   if(p.publicStatusUrl){
+     const url=new URL(p.publicStatusUrl);
+     if(url.origin!=="https://raw.githubusercontent.com"||!url.pathname.startsWith("/WAS77WAS/"))return;
+     url.searchParams.set("check",Date.now());
+     const m=await json(url.href);
+     if(!WAS.valid(m)||m.id!==p.id)return;
+     const h={date:Date.now(),source:"website",manifest:m};
+     restore(p,m);health.set(p.id,h);save(p.id,h);return;
+   }
    const prefix=repo(p);
    const previous=read(p.id)||{};
    const [source,ci,list]=await Promise.allSettled([
-    json(prefix+"/contents/"),json(prefix+"/actions/runs?per_page=1"),
+    json(prefix+"/contents/"),json(prefix+"/actions/runs?branch=main&per_page=1"),
     p.feed?json(prefix+"/releases?per_page=50"):Promise.resolve([])
    ]);
    const h={ok:Array.isArray(source.value)&&(!p.feed||Array.isArray(list.value)),date:previous.date,manifest:previous.manifest};
-   if(h.ok){
+   if(h.ok&&p.id!=="center"){
+     if(p.pulse&&typeof Pulse!=="undefined"){p.version=(await Pulse.published(p.url)).version;h.liveVersion=p.version}
      if(source.value.some(f=>f.name==="was-project.json")){
        const raw=await json(prefix+"/contents/was-project.json");
        const m=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.content),c=>c.charCodeAt(0))));
@@ -60,19 +73,20 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
      }
      h.date=Date.now();
    }
-   if(!h.ok&&online){
+   if((!h.ok||p.id==="center")&&online){
      if(p.id==="center"){
        const m=await json("./was-project.json");
+       if(!WAS.valid(m)||m.id!==p.id)throw Error("invalid website record");
        if(WAS.valid(m)&&m.id===p.id){restore(p,m);h.manifest=m;h.source="website"}
      }else if(p.pulse&&typeof Pulse!=="undefined"){
        const m=await Pulse.published(p.url);
-       p.version=m.version;h.source="website";
+       p.version=m.version;h.liveVersion=p.version;h.source="website";
      }else if(p.feed&&feedOnline)h.source="feed";
      if(h.source)h.date=Date.now();
    }
    const run=ci.value?.workflow_runs?.[0];
    if(run)h.ci=run.conclusion||run.status;
-   if(p.feed&&list.value){
+   if(p.feed&&Array.isArray(list.value)){
      const rows=list.value.filter(r=>!r.draft&&r.published_at&&/^v\d+\.\d+\.\d+(-beta\.\d+)?$/.test(r.tag_name)).map(r=>{
        const version=r.tag_name.slice(1);
        const known=get().find(x=>x.project===p.id&&x.version===version);
@@ -83,5 +97,6 @@ GZ.live=async({projects,management,refresh,validate,get,set})=>{
    }
    health.set(p.id,h);save(p.id,h);
  }));
+ if(online&&feeds.every(p=>health.get(p.id)?.ok||health.get(p.id)?.source))try{sessionStorage.setItem("wasChecked",Date.now())}catch{}
  for(const id of ["gaming","pulse"])health.set(id,health.get("center"));
 };

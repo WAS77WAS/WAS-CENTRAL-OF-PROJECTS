@@ -13,8 +13,30 @@
   "stage": "rc",
   "version": "2.0.0-rc.1",
   "scopeApproved": false,
-  "gates": {},
-  "requirements": [],
+  "gates": {
+    "deployment": true,
+    "devices": false
+  },
+  "requirements": [
+    {
+      "id": "owner",
+      "state": "planned",
+      "weight": 1,
+      "text": [
+        "Owner acceptance on previously installed phones",
+        "قبول المالك على الهواتف المثبّت عليها الإصدار السابق"
+      ]
+    },
+    {
+      "id": "sync",
+      "state": "working",
+      "weight": 1,
+      "text": [
+        "Verify live public synchronization",
+        "التحقق من المزامنة العامة الحية"
+      ]
+    }
+  ],
   "events": [
     {
       "id": "shell",
@@ -24,6 +46,31 @@
         "Reorganized launcher and separated future projects",
         "إعادة تنظيم المشغّل وفصل أفكار المشاريع المستقبلية"
       ]
+    },
+    {
+      "id": "restore",
+      "type": "fix",
+      "date": "2026-12-31",
+      "text": [
+        "Restored original installation scope",
+        "استعادة مسار التثبيت الأول"
+      ]
+    },
+    {
+      "id": "deploy",
+      "type": "test",
+      "date": "2026-12-31",
+      "text": [
+        "Verified dual-path deployment and upgrade checks",
+        "نجح اختبار الترقية والنشر على المسارين"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "dual",
+      "result": "pass",
+      "evidence": "https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS/actions/runs/52879838196"
     }
   ]
 }

@@ -33,13 +33,46 @@
     catch{published.set(p.id,tr("Unverified","غير مؤكّد"))}
     document.querySelectorAll('[data-published="'+p.id+'"]').forEach(el=>el.outerHTML=pill(p));
   }
+  const echoFileHash="21005e04f639a63af66e03052a6fb7a401e957b7abafd58eda42dc197fc12d65";
+  const echoKey="was.echo.link.rc7";
+  async function echoFiles(raw){
+    if(typeof raw!=="string"||raw.length>4096)return;
+    const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw));
+    if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("")!==echoFileHash)return;
+    const {files}=JSON.parse(raw);
+    if(files.length===2&&files.every(f=>/^https:\/\/github\.com\/WAS77WAS\/[\w.-]+\/releases\/download\/v1\.0\.0-rc\.7\/[\w.-]+$/.test(f.url)))return files;
+  }
+  function privateDownloads(){
+    return '<div class="entry"><h2>Echo · 1.0.0-rc.7</h2>'+note(tr("Windows x64 · Unsigned release candidate. Not stable. Never bypass device protection.","ويندوز 64 بت · مرشح للإصدار غير موقّع ولم يُعتمد مستقرًا. لا تتجاوز حماية الجهاز."))+
+      note(tr("Setup · 993 MB · includes offline tools and models. Full Offline is the same file. Portable ZIP · 1,034 MB.","المثبّت · 993 ميجابايت · يشمل الأدوات والنماذج المحلية. النسخة الكاملة مطابقة له. النسخة المحمولة · 1034 ميجابايت."))+
+      '<div id="echoFiles" aria-live="polite"></div><div id="echoConnect">'+
+      note(tr("Select your local Echo-WAS.json. GitHub checks your session and access. Never enter a token here.","اختر ملف Echo-WAS.json المحلي. يتحقق GitHub من جلستك وصلاحيتك. لا تدخل أي مفتاح هنا."))+
+      '<input type="file" id="echoLink" accept=".json" aria-label="Echo-WAS.json"><label><input id="echoRemember" type="checkbox"> '+tr("Remember links on this personal device","تذكّر الروابط على هذا الجهاز الشخصي")+'</label></div>'+
+      note(tr("Download Setup, compare SHA-256, run the installer, complete setup and launch from the desktop. For Portable, extract the ZIP instead. YouTube requires a connection.","حمّل المثبّت وقارن بصمة SHA-256 ثم شغّله وأكمل التثبيت وافتح البرنامج من سطح المكتب. للنسخة المحمولة فك الضغط فقط. يتطلب يوتيوب اتصالًا."))+'</div>';
+  }
+  async function connectEcho(){
+    const input=document.querySelector("#echoLink"),box=document.querySelector("#echoFiles");
+    if(!input)return;
+    async function show(raw,remember){
+      let files;
+      try{files=await echoFiles(raw)}catch{}
+      if(!files){box.textContent=tr("Invalid link file","ملف الربط غير صالح");return}
+      if(remember)try{localStorage.setItem(echoKey,raw)}catch{}
+      input.parentElement.hidden=true;
+      box.innerHTML=files.map((f,i)=>'<a rel="noreferrer noopener" target="_blank" class="'+(i?'more':'action')+'" href="'+esc(f.url)+'">'+(i?'Portable ZIP':tr("Download Echo · Setup","تحميل Echo · المثبّت"))+'</a>'+detail("SHA-256",'<code>'+esc(f.sha256)+'</code>')).join("")+'<button id="forgetEcho">'+tr("Forget link","نسيان الربط")+'</button>';
+      box.querySelector("button").onclick=()=>{try{localStorage.removeItem(echoKey)}catch{}box.replaceChildren();input.value="";input.parentElement.hidden=false};
+    }
+    input.onchange=async()=>{const file=input.files[0];if(file)await show(file.size<=4096?await file.text():"",document.querySelector("#echoRemember").checked)};
+    try{const raw=localStorage.getItem(echoKey);if(raw)await show(raw,false)}catch{}
+  }
   const launch=p=>{
+    if(p.id==="editor")return link("?view=downloads&project=echo",tr("Download Echo","تحميل Echo"),"action");
     const download=releases.some(r=>r.project===p.id);
     const url=p.url||(download?"?view=downloads&project="+p.slug:null);
     return !url||p.future?"":`<a class="action" data-launch="${p.id}" href="${esc(target(p,url))}">${p.url?tr("Open","فتح"):tr("Downloads","التحميلات")} ↗</a>`+(p.pulse&&current&&navigator.onLine?link(new URL("pulse.html?mode=update",p.url).href,tr("Update & open","تحديث وفتح"),"more"):"");
   };
   function card(p){
-    const unavailable=!p.url&&!releases.some(r=>r.project===p.id);
+    const unavailable=p.id!=="editor"&&!p.url&&!releases.some(r=>r.project===p.id);
     return `<article class="project">${favorite(p)}
       <a class="identity" href="${projectLink(p)}">${mark(p)}<h3 dir="ltr">${esc(p.name)}</h3><span class="role">${esc(L(p.role))}</span></a>
       <div class="buttons">${unavailable?link(projectLink(p),L(p.status),"more"):launch(p)}</div></article>`;
@@ -63,7 +96,7 @@
     const pinned=projects.filter(p=>values("projects").includes(p.id));
     const recent=values("wasRecent").map(id=>projects.find(p=>p.id===id)).filter(Boolean);
     const row=list=>`<div class="quick">${list.map(p=>{
-      const url=p.future?null:p.url||(version(p)?"?view=downloads&project="+p.slug:null);
+      const url=p.future?null:p.url||((p.id==="editor"||releases.some(r=>r.project===p.id))?"?view=downloads&project="+p.slug:null);
       return url?`<a data-launch="${p.id}" href="${esc(target(p,url))}">${esc(full(p))} ↗</a>`:link(projectLink(p),esc(full(p)));
     }).join("")}</div>`;
     return `<div class="hero2"><div><div class="eyebrow" dir="ltr">WAS / 02</div><h1>${tr("Your projects","مشاريعك")}</h1></div>
@@ -126,6 +159,7 @@
     }
     main.innerHTML=current&&key==="home"?management.project(current):key==="home"?home():
       `<h1>${key==="updates"?full(projects.find(p=>p.id==="pulse")):L(sections[key])}</h1><div class="panel">${views[key]()}</div>`;
+    connectEcho();
   }
   GZ.pages.index={render(main){render(main); showHealth(); GZ.showAccount()}};
   function toggle(key,value){
@@ -167,7 +201,7 @@
   function validate(feed){
     if(feed.schema!==1||!Array.isArray(feed.events)||!Array.isArray(feed.releases))throw Error();
     for(const r of feed.releases){
-      if(!name(r.project)||!validVersion(r.version)||!["beta","stable"].includes(r.channel)||
+      if(typeof r.date!=="string"||typeof r.platform!=="string"||!name(r.project)||!validVersion(r.version)||!["beta","stable"].includes(r.channel)||
         !Array.isArray(r.notes)||!r.notes.every(n=>typeof n==="string")||!Number.isFinite(Date.parse(r.date))||
         !r.files.length||!r.files.every(f=>projects.find(p=>p.id===r.project)?.repository&&f.url.startsWith(projects.find(p=>p.id===r.project).repository+"/releases/download/")&&/^[a-f0-9]{64}$/.test(f.sha256)&&Number.isSafeInteger(f.size)&&f.size>0&&
           /^https:\/\/github\.com\/WAS77WAS\/[\w.-]+\/releases\/download\/v[\w.-]+\/[\w.-]+$/.test(f.url)&&
@@ -199,6 +233,7 @@
   }
   function downloads(){
     return projects.filter(p=>!p.future&&!p.internal&&(!current||current===p)).map(p=>{
+      if(p.id==="editor")return privateDownloads();
       const r=releases.find(x=>x.project===p.id);
       if(!r)return `<div class="entry"><h3>${esc(full(p))}</h3>${launch(p)||note(L(p.status))}${note(L(p.guide))}</div>`;
       const f=r.files.find(x=>x.name.endsWith("Setup.exe"))||r.files[0];
@@ -210,7 +245,7 @@
     }).join("");
   }
   function updates(){
-    return `<div class="quick">${nav("downloads")}${nav("notices")}</div><p id="pulseState" role="status">${pulseStatus()}</p>`+
+    return note("WAS · "+esc(version(projects.find(p=>p.id==="center")))) + link("?view=projects",tr("Refresh under Projects","تحديث البيانات من المشاريع"))+`<div class="quick">${nav("downloads")}${nav("notices")}</div><p id="pulseState" role="status">${pulseStatus()}</p>`+
       detail(tr("Project status","حالة المشاريع"),projects.map(p=>note(esc(full(p))+" · "+L(p.status))).join(""))+news(false)+note(tr("The hub checks on opening. Enter your version for comparison. Beta is opt-in. No automatic installation.","يفحص المركز عند الفتح. أدخل إصدارك للمقارنة. القناة التجريبية اختيارية ولا يتم التثبيت تلقائياً."))+
       `<label>${tr("App","التطبيق")} <select id="app">${projects.map(p=>`<option value="${p.id}" ${p.id===releases[0]?.project?"selected":""}>${esc(full(p))}</option>`).join("")}</select></label>
       <label>${tr("Channel","القناة")} <select id="channel"><option value="stable">${tr("Stable","مستقرة")}</option><option value="beta">${tr("Beta","تجريبية")}</option></select></label>
@@ -247,7 +282,7 @@
        (v?note(!validVersion(v)?tr("Invalid version","رقم إصدار غير صالح"):compare(r.version,v)>0?tr("Update available","يتوفر تحديث"):tr("No newer build","لا يوجد إصدار أحدث")):"")+packages(r));
   }
   addEventListener("pageshow",e=>{if(e.persisted)refresh(false)});
-  addEventListener("online",sync);
+  addEventListener("online",()=>{try{sessionStorage.removeItem("wasChecked")}catch{}sync()});
   function showHealth(){
     document.querySelectorAll("[data-health]").forEach(el=>{
       const h=management.health.get(el.dataset.health);
@@ -257,7 +292,7 @@
   let active;
   function sync(){
     if(active)return active;
-    const stamp=()=>JSON.stringify([releases,Array.from(management.records)]);
+    const stamp=()=>JSON.stringify([projects.map(p=>p.version),releases,Array.from(management.records)]);
     const before=stamp();
     active=GZ.live({projects,management,refresh,validate,get:()=>releases,set:v=>{releases=v},tr}).finally(()=>{
       active=null;

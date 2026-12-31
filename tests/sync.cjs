@@ -10,9 +10,10 @@ require("../js/pages/live.js");
 const p={id:"center",repository:"https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS"};
 const m=require("../was-project.json");
 const management={health:new Map(),records:new Map()};
+m.events=m.events.slice(0,1);
 let rows=[];
 const sync=()=>GZ.live({management,projects:[p],refresh:async()=>{},get:()=>rows,set:v=>rows=v,validate:()=>{}});
-global.fetch=async url=>Response.json(url.endsWith("/contents/")?[{name:"was-project.json"}]:url.includes("actions")?{workflow_runs:[{conclusion:"success"}]}:{content:Buffer.from(JSON.stringify(m)).toString("base64")});
+global.fetch=async url=>Response.json(url==="./was-project.json"?m:url.endsWith("/contents/")?[{name:"was-project.json"}]:url.includes("actions")?{workflow_runs:[{conclusion:"success"}]}:{content:Buffer.from(JSON.stringify(m)).toString("base64")});
 (async()=>{
  await sync();
  assert.equal(management.records.get("center").events.length,1);
@@ -24,9 +25,12 @@ global.fetch=async url=>Response.json(url.endsWith("/contents/")?[{name:"was-pro
  m.events.push(m.events[0]);
  await sync();
  assert.equal(management.records.get("center").events.length,2);
+ global.fetch=async()=>new Response("quota",{status:429});
+ await sync();assert(!management.health.get("center").ok);
+ assert.equal(management.records.get("center").events.length,2);
  global.fetch=async()=>{throw Error("offline")};
  await sync();
  assert(!management.health.get("center").ok);
  assert.equal(management.records.get("center").events.length,2);
- console.log("6 sync assertions passed");
+ console.log("8 sync assertions passed");
 })();
