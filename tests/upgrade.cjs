@@ -8,6 +8,11 @@ for(const file of ["manifest.webmanifest",previous+"/manifest.webmanifest","lega
  const m=JSON.parse(fs.readFileSync(file));
  for(const key of ["id","start_url","scope"])assert.equal(m[key],"./",file+" "+key);
 }
+// Simulate another release without ever modifying the legacy loader.
+const nextApp=fs.readFileSync("js/app.js","utf8").replaceAll("\r\n","\n")+"\nwindow.followup=true;";
+const hash=require("node:crypto").createHash("sha256").update(nextApp).digest("hex");
+const nextWorker=fs.readFileSync("sw.js","utf8").replace(version,version+"-followup")
+ .replace(/"js\/app\.js":"[a-f0-9]+"/,'"js/app.js":"'+hash+'"');
 let phase="old";
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,"http://localhost").pathname;
@@ -19,6 +24,10 @@ const server=http.createServer((req,res)=>{
  const type={js:"application/javascript",css:"text/css",json:"application/json",webmanifest:"application/manifest+json",html:"text/html",svg:"image/svg+xml",png:"image/png",webp:"image/webp"}[key.split(".").pop()];
  res.setHeader("Content-Type",type+";charset=utf-8");
  res.setHeader("Cache-Control","no-store");
+ if(!legacy&&phase==="followup"){
+   if(key==="js/app.js")return res.end(nextApp);
+   if(key==="sw.js")return res.end(nextWorker);
+ }
  res.end(phase==="broken"&&!legacy&&key==="js/app.js"?"/* mismatched */":fs.readFileSync(file));
 });
 server.listen(0,"127.0.0.1",async()=>{
@@ -63,6 +72,13 @@ server.listen(0,"127.0.0.1",async()=>{
  await p.waitForSelector(".hero2");
  const keys=await p.evaluate(()=>caches.keys());
  for(const path of [old,current])assert(keys.includes("was-pulse:"+host+path+version));
+ phase="followup";
+ for(const path of [old,current]){
+   await p.goto(host+path);
+   await p.waitForFunction(()=>window.followup===true);
+   assert((await p.evaluate(()=>caches.keys())).includes("was-pulse:"+host+path+version+"-followup"));
+   assert.equal(await other.inputValue("#fullname"),"Test Draft");
+ }
  await c.setOffline(true);
  for(const path of [old,current]){
    await open(path);await p.waitForSelector(".hero2");
@@ -70,6 +86,6 @@ server.listen(0,"127.0.0.1",async()=>{
    assert.equal(await p.evaluate(()=>GZ.cartCount()),1);
    assert.equal(await p.evaluate(()=>navigator.serviceWorker.controller.scriptURL),host+path+"sw.js");
  }
- console.log("PASS pre-rename update, rejected corrupt shell, concurrent draft, settings, cart, vault, offline launch and separate caches");
+ console.log("PASS pre-rename update, rejected corrupt shell, concurrent draft, settings, cart, vault, automatic second release via unchanged loader, offline launch and separate caches");
  }catch(e){console.error(e);process.exitCode=1}finally{await browser?.close();server.close()}
 });
