@@ -25,3 +25,7 @@ The launcher, seven directory entries, guest preferences, recent activity, local
 ## Pulse · Nawa
 
 Added a live published version and verified launch on the project origin. Tested separate loopback origins in Edge with populated 1.0.0 and 1.1.1 caches, offline restart and a second study window.
+
+## Device acceptance pending
+
+Verify the installed shortcuts on real devices before promotion. Confirm profile sharing, restore, synchronization and offline restart. Center probes do not certify a user's sync state. Cloud account deletion and device administration are unavailable.

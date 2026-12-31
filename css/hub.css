@@ -104,3 +104,10 @@
 .hub .panel .more{display:inline-block}
 @media(max-width:900px){.hub .projectGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub .bar{gap:12px}.hero2{padding:16px 0}.hero2 .finder{width:100%}}
 @media(max-width:600px){.hub .projectGrid{grid-template-columns:1fr;gap:12px}.hub .bar nav{gap:12px;justify-content:space-between}.hub .project{padding:16px}.hub .project .buttons{padding-top:12px}.hub .project .mark{margin:0}.hub .bar .preferences{width:auto}.hub .project h3{font-size:1.18rem}.hero2 h1{font-size:1.8rem}.hub .bar{font-size:.8rem}}
+
+.services{margin-block:1.4rem;padding-block:1rem;border-block-start:1px solid #8885;overflow-wrap:anywhere}
+.services :is(select,textarea,pre){display:block;box-sizing:border-box;max-width:100%;width:100%;margin-block:.75rem;padding:.75rem;border:1px solid #8886;border-radius:12px;background:transparent;color:inherit;font:inherit;white-space:pre-wrap}
+.services textarea{min-height:7rem}
+.services small{display:block;margin-bottom:1rem}
+.services button,#session button{margin:.4rem}
+.hub .bar,.hub .preferences{flex-wrap:wrap}

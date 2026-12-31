@@ -40,6 +40,15 @@
   ],
   "events": [
     {
+      "id": "health-pilot",
+      "date": "2026-12-31",
+      "type": "fix",
+      "text": [
+        "Nawa shortcut, profile consent, service checks and local diagnostics. Personal acceptance pending.",
+        "اختصار نواة وموافقة عرض الهوية وفحص الخدمات والتشخيص المحلي. بانتظار القبول الشخصي."
+      ]
+    },
+    {
       "id": "owner-pilot-check",
       "date": "2026-12-31",
       "type": "test",

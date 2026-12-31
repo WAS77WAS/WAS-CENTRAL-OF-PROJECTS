@@ -39,3 +39,7 @@ The two previous cached launchers can now reopen the home route during worker ac
 
 ## 2.0.0-rc.1 acceptance checks
 Private Echo link validation, scoped PWA recovery, live source verification, progress reporting and weekly public checks. Owner acceptance pending. See ACCEPTANCE.md.
+
+## 2026-12-31 · Candidate validation
+
+Nawa now opens the restricted Google pilot through Pulse. Optional identity sharing is page-scoped. Settings include service probes, opt-in alerts while open and a local diagnostic preview.
