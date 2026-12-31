@@ -10,22 +10,42 @@
     "Project launcher and public evidence",
     "مشغّل المشاريع والأدلة العامة"
   ],
-  "stage": "rc",
-  "version": "2.0.0-rc.1",
-  "scopeApproved": false,
+  "stage": "maintenance",
+  "version": "2.0.0",
+  "scopeApproved": true,
   "gates": {
+    "requirements": true,
+    "core": true,
+    "critical": true,
+    "tests": true,
+    "performance": true,
+    "usability": true,
+    "data": true,
+    "security": true,
+    "install": true,
+    "update": true,
+    "rollback": true,
+    "devices": true,
     "deployment": true,
-    "devices": false
+    "google": true,
+    "autosave": true,
+    "sync": true,
+    "isolation": true,
+    "offline": true,
+    "backup": true,
+    "recovery": true,
+    "acceptance": true
   },
   "requirements": [
     {
       "id": "owner",
-      "state": "planned",
+      "state": "verified",
       "weight": 1,
       "text": [
-        "Owner acceptance on previously installed phones",
-        "قبول المالك على الهواتف المثبّت عليها الإصدار السابق"
-      ]
+        "Owner acceptance on physical devices",
+        "قبول المالك على أجهزته الفعلية"
+      ],
+      "evidence": "https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS/blob/main/MAINTENANCE.md"
     },
     {
       "id": "sync",
@@ -35,10 +55,47 @@
         "Verify live public synchronization",
         "التحقق من المزامنة العامة الحية"
       ],
-      "evidence": "https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS/commit/600962070589e9759234ece60bd0b21a24f8ef41"
+      "evidence": "https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS/actions/runs/52986450760"
+    },
+    {
+      "id": "upgrade",
+      "state": "tested",
+      "weight": 1,
+      "text": [
+        "Retain settings through legacy upgrade and offline restart",
+        "حفظ الإعدادات عند ترقية التطبيق القديم وفتحه دون اتصال"
+      ],
+      "evidence": "https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS/actions/runs/52986145520"
     }
   ],
   "events": [
+    {
+      "id": "maintenance-200",
+      "type": "phase",
+      "date": "2026-12-31",
+      "text": [
+        "Main development closed. Maintenance only.",
+        "انتهى التطوير الرئيسي. المشروع في وضع الصيانة."
+      ]
+    },
+    {
+      "id": "stable-200",
+      "type": "release",
+      "date": "2026-12-31",
+      "text": [
+        "2.0.0 Stable",
+        "اعتماد الإصدار المستقر 2.0.0"
+      ]
+    },
+    {
+      "id": "accept-200",
+      "type": "test",
+      "date": "2026-12-31",
+      "text": [
+        "Owner confirmed all Center acceptance tests on physical devices.",
+        "أكّد المالك نجاح جميع اختبارات قبول المركز على أجهزته الفعلية."
+      ]
+    },
     {
       "id": "health-pilot",
       "date": "2026-12-31",
@@ -99,6 +156,12 @@
       "id": "dual",
       "result": "pass",
       "evidence": "https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS/actions/runs/52879838196"
+    },
+    {
+      "id": "owner-200",
+      "result": "pass",
+      "evidence": "https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS/blob/main/MAINTENANCE.md"
     }
-  ]
+  ],
+  "openCritical": 0
 }

@@ -43,3 +43,7 @@ Private Echo link validation, scoped PWA recovery, live source verification, pro
 ## 2026-12-31 · Candidate validation
 
 Nawa now opens the restricted Google pilot through Pulse. Optional identity sharing is page-scoped. Settings include service probes, opt-in alerts while open and a local diagnostic preview.
+
+## 2.0.0 Stable · 2026-12-31
+
+Owner accepted the Center on physical devices. Main development closed. Maintenance limited to defects, security and compatibility.

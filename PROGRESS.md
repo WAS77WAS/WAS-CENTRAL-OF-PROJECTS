@@ -29,3 +29,7 @@ Added a live published version and verified launch on the project origin. Tested
 ## Device acceptance pending
 
 Verify the installed shortcuts on real devices before promotion. Confirm profile sharing, restore, synchronization and offline restart. Center probes do not certify a user's sync state. Cloud account deletion and device administration are unavailable.
+
+## 2026-12-31 · Closed
+
+Owner acceptance passed on physical devices. See [maintenance record](MAINTENANCE.md) for the final scope and deferred items. This supersedes previous pending Center entries.
