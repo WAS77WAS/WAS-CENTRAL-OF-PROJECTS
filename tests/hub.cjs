@@ -153,6 +153,7 @@ server.listen(0,"127.0.0.1",async()=>{
  await p.fill("#installed","0.2.0-beta.15");
  await p.click("#check");
  await p.waitForSelector("#result code");
+ await p.waitForSelector("#result a");
  assert.equal(await p.locator("#result a").count(),3);
  console.log(await p.innerText("#result p:first-child"));
  await visit("games.html");

@@ -218,7 +218,7 @@
       ${note(esc(L(text)))}</div>`).join("")||note(tr("No notifications","لا توجد إشعارات"));
   }
   async function verifyDownloads(){
-    if(!navigator.onLine||route!=="downloads")return;
+    if(!navigator.onLine||!["downloads","updates"].includes(route))return;
     const seen=new Set();
     for(const r of releases){
       if(seen.has(r.project)||seen.size>=4)continue;
@@ -301,6 +301,7 @@
     out.innerHTML=note(online?tr("Checked online","تم الفحص عبر الشبكة"):tr("Offline snapshot only","بيانات محفوظة فقط"))+
       (!r?note(tr("No published build for this channel.","لا توجد نسخة منشورة لهذه القناة.")):
        (v?note(!validVersion(v)?tr("Invalid version","رقم إصدار غير صالح"):compare(r.version,v)>0?tr("Update available","يتوفر تحديث"):tr("No newer build","لا يوجد إصدار أحدث")):"")+packages(r));
+    if(r)await verifyDownloads();
   }
   addEventListener("pageshow",e=>{if(e.persisted)refresh(false)});
   addEventListener("online",()=>{try{sessionStorage.removeItem("wasChecked")}catch{}sync()});
