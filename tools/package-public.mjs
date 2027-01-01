@@ -3,11 +3,19 @@ import {createHash} from 'node:crypto'
 const out=process.argv[2]||'_site'
 fs.mkdirSync(out)
 fs.mkdirSync(out+'/images')
-const list=['index.html','portal.js','manifest.webmanifest','images/icon-192.png','images/icon-512.png']
+const list=['index.html','portal.js','manifest.webmanifest','images/icon-192.png','images/icon-512.png','images/was.svg']
 const digests={}
 for(const key of list){
  const source=fs.readFileSync((['index.html','portal.js'].includes(key)?'public-gateway/':'')+key)
- const data=key.endsWith('.png')?source:source.toString().replaceAll('\r\n','\n')
+ let data=key.endsWith('.png')?source:source.toString().replaceAll('\r\n','\n')
+ if(key==='index.html')data=data.replace('/* styles */',()=>['base','layout','components','pages','hub'].map(n=>fs.readFileSync('css/'+n+'.css','utf8')).join('\n').replaceAll('../images/was.svg','images/was.svg'))
+ if(key==='portal.js'){
+  const read=f=>fs.readFileSync('js/'+f+'.js','utf8')
+  const ui=read('ui')
+  const icons=ui.slice(ui.indexOf('const paths ='),ui.indexOf('</svg>`;',ui.indexOf('GZ.icon ='))+8)
+  data=data.replace('/* icons */',()=>icons).replace('/* vault */',()=>read('pages/achievements').replace('imported from Nawa','imported from other apps').replace('بيانات نواة','بيانات تطبيقات أخرى')).replace('/* appearance */',()=>read('pages/appearance'))
+ }
+ if(!key.endsWith('.png'))data=data.replaceAll('\r\n','\n')
  fs.writeFileSync(out+'/'+key,data)
  digests[key]=createHash('sha256').update(data).digest('hex')
 }
