@@ -16,7 +16,7 @@ Use unique event IDs and bilingual text. Events may be release, test, fix, issue
 
 Public repository metadata, latest Actions run and eligible releases refresh in the browser at start and at 15 minute intervals while visible. Session throttling limits repeat requests. Projects → Refresh requests a fresh check. Approved manifest events populate the timeline. The latest CI run can be for a different branch and is not proof of deployment. An offline or failed request retains the previous snapshot. The public API can rate-limit readers. This is browser polling, not background webhook delivery. No private sources, personal activity or study material are synchronized. There is no unattended installation of native packages.
 
-History is partial. The center includes previously recorded releases and selected dated or linked evidence. Blank reports and weights remain unknown. A public feed cannot establish private application acceptance. Echo has no authorized public installer. Aegis, Eclipse and Index remain ideas. Test physical devices, external app rollback and signing before stable designation.
+History is partial. The center includes previously recorded releases and selected dated or linked evidence. Blank reports and weights remain unknown. A public feed cannot establish private application acceptance. Echo has no authorized public installer. Aegis, Enjoy and Index remain ideas. Test physical devices, external app rollback and signing before stable designation.
 
 ## Checks
 

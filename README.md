@@ -20,3 +20,6 @@ Start with [AGENTS](AGENTS.md), [architecture](ARCHITECTURE.md), [registry](PROJ
 
 ## 2027-01-01 · 2.0.1-rc.1
 Reopened account integration for owner review. Historical acceptance covers the previous release only. The hub compares public builds, keeps personal sync separate from service readiness, checks GitHub release metadata before linking catalog files, and filters common sensitive support fields. Private access and binary integrity require separate verification. Local contract and SQLite checks passed. Require green upgrade CI, live verification and two-device acceptance before stable.
+
+## Distribution boundary
+Only the allowlisted artifact built by node tools/package-public.mjs is for Pages. Do not serve this repository root as the public site. Existing archive and previously disclosed metadata are preserved. Legacy documentation describes prior versions.

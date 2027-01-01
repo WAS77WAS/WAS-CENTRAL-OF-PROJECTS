@@ -50,3 +50,6 @@ Owner accepted the Center on physical devices. Main development closed. Maintena
 
 ## 2027-01-01 · 2.0.1-rc.1
 Reopened account integration for owner review. Historical acceptance covers the previous release only. The hub compares public builds, keeps personal sync separate from service readiness, checks GitHub release metadata before linking catalog files, and filters common sensitive support fields. Private access and binary integrity require separate verification. Local contract and SQLite checks passed. Require green upgrade CI, live verification and two-device acceptance before stable.
+
+## 2027-01-01 · Access control maintenance
+Public package restricted to gateway and PWA assets. Older project records stay outside the Pages artifact. Enjoy retains its storage identifier. No release or product approval is inferred.
