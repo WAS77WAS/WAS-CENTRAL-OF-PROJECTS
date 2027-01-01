@@ -15,29 +15,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check ten published pages, assets and current JavaScript
+      - run: node tools/package-public.mjs
+      - name: Verify public allowlist and blocked routes
         run: |
           python - <<'PY'
-          from urllib.request import urlopen
-          from pathlib import Path
           import time
-          base = 'https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/'
-          for attempt in range(15):
+          from pathlib import Path
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          base='https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/'
+          for attempt in range(12):
               try:
-                  for name in ['js/registry.js','js/app.js','css/pages.css','images/logo.svg','images/products/game-elden-ring.webp']:
-                      with urlopen(base+name+'?v='+str(int(time.time())), timeout=20) as r:
-                          if r.read()!=Path(name).read_bytes():
-                              raise ValueError('Pending update to '+name)
-                  for f in Path('.').glob('*.html'):
-                      with urlopen(base+f.name, timeout=20) as r:
-                          assert b'GameZone' in r.read() and r.status == 200
-                  for name in ['GameZone/','GameZone/sw.js','GameZone/manifest.webmanifest','New-WAS-Study/version.json','New-WAS-Study/pulse.html']:
-                      with urlopen('https://was77was.github.io/'+name, timeout=20) as r:
-                          assert r.status==200 and r.read()
-                  print('Live site checks passed', base)
+                  for file in Path('_site').rglob('*'):
+                      if file.is_file():
+                          url=base+file.relative_to('_site').as_posix()+'?v='+str(time.time_ns())
+                          with urlopen(url,timeout=20) as r:
+                              assert r.geturl()==url and r.read()==file.read_bytes()
+                  for item in ['api/study.json','api/atlas.json','api/v1/manifest.json','js/registry.js','was-project.json','games.html','echo/']:
+                      try:
+                          urlopen(base+item+'?v='+str(time.time_ns()),timeout=20)
+                      except HTTPError as exc:
+                          if exc.code in [403,404]: continue
+                          raise
+                      raise ValueError('Unexpected public file '+item)
+                  for item in ['GameZone/','GameZone/sw.js','GameZone/manifest.webmanifest','New-WAS-Study/version.json','New-WAS-Study/pulse.html']:
+                      assert urlopen('https://was77was.github.io/'+item,timeout=20).status==200
                   break
-              except Exception as error:
-                  print(error,flush=True)
-                  if attempt==14: raise
+              except Exception:
+                  if attempt==11: raise
                   time.sleep(15)
           PY

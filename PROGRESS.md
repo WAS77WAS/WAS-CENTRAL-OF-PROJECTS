@@ -36,3 +36,6 @@ Owner acceptance passed on physical devices. See [maintenance record](MAINTENANC
 
 ## 2027-01-01 · 2.0.1-rc.1
 Reopened account integration for owner review. Historical acceptance covers the previous release only. The hub compares public builds, keeps personal sync separate from service readiness, checks GitHub release metadata before linking catalog files, and filters common sensitive support fields. Private access and binary integrity require separate verification. Local contract and SQLite checks passed. Require green upgrade CI, live verification and two-device acceptance before stable.
+
+## Access control verification
+Both PWA paths passed local upgrade, favorites retention, installation eligibility and offline checks. Run the public audit after deployment. Old public source history remains accessible. Project details are served from the authenticated owner area. No product is approved by this change.

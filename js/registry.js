@@ -16,7 +16,7 @@ GZ.projects = [
    needs:["Windows x64 with English OCR","ويندوز 64 بت مع التعرف الضوئي على النصوص الإنجليزية"],
    guide:["Install English OCR. Choose a package, verify it, then select the game text area. Model downloads need your consent.","ثبّت التعرف الضوئي الإنجليزي، واختر الحزمة وتحقق منها، ثم حدّد منطقة النص في اللعبة. يتطلب تنزيل النموذج موافقتك."],
    faq:["Does it work offline? Full Offline includes Qwen3 1.7B. Compatibility varies by game.","هل يعمل دون إنترنت؟ تشمل النسخة الكاملة نموذج Qwen3 1.7B. يختلف التوافق حسب اللعبة."]},
-  {"id":"cinema","slug":"eclipse","name":"Eclipse","role":["Entertainment Hub","مركز الترفيه"],"icon":"list","color":"#ba9afa","privacy":"public","repository":null,"version":null,"feed":null,future:true,status:["Proposed","مقترح"],
+  {"id":"cinema","slug":"enjoy","name":"Enjoy","role":["Entertainment Hub","منصة الترفيه"],"icon":"list","color":"#ba9afa","privacy":"public","repository":null,"version":null,"feed":null,future:true,status:["Proposed","مقترح"],
    about:["Films, series and anime from authorized sources.","أفلام ومسلسلات وأنمي من مصادر مصرّح بها."],
    features:["Targeting PS5 and low storage usage","يستهدف PS5 وتقليل استهلاك التخزين"],
    guide:["Follow launch announcements for access instructions.","تابع إشعارات الإطلاق لمعرفة طريقة الوصول."],

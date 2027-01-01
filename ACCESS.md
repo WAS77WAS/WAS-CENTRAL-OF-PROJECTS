@@ -7,7 +7,7 @@ WAS is served from https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/ with a re
 | [Nawa](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/nawa/) | Smart Learning Platform | Opens the existing New WAS Study URL without moving progress |
 | [Echo](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/echo/) | AI Video Editor | Information only |
 | [Lingua](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/lingua/) | AI Game Translator | Opens public beta downloads |
-| [Eclipse](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/eclipse/) | Entertainment Hub | Proposed |
+| [Enjoy](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/enjoy/) | Entertainment Hub | Proposed |
 | [Aegis](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/aegis/) | Security & Protection | Planned |
 | [GameZone](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/gamezone/) | Gaming & Hardware Hub | Opens ?gaming on the original origin |
 | [Pulse](https://was77was.github.io/WAS-CENTRAL-OF-PROJECTS/pulse/) | Universal Update System | Version comparison with the public v1 feed |
