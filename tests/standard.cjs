@@ -2,8 +2,9 @@ const assert=require('node:assert/strict');
 require('../js/pages/standard.js');
 const m=require('../was-project.json');
 assert(WAS.valid(m));
-assert.equal(WAS.stage(m),'maintenance');
-assert.deepEqual(WAS.progress(m),[100,100]);
+assert.equal(WAS.stage(m),'development');
+assert.equal(m.gates.acceptance,false);
+assert.deepEqual(WAS.progress(m),[66,66]);
 m.scopeApproved=false;
 assert.deepEqual(WAS.progress(m),[null,null]);
 for(const stage of WAS.stages){

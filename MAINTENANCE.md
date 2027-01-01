@@ -18,3 +18,6 @@ The owner confirmed final acceptance on physical devices. Device models and sepa
 - إشعارات الخلفية وتتبّع الدعم الخاص. Background alerts and private support tracking.
 
 These items are recorded only. No feature work is scheduled. Keep both installation scopes and the mandatory upgrade tests for any permitted fix.
+
+## 2027-01-01 · 2.0.1-rc.1
+Reopened account integration for owner review. Historical acceptance covers the previous release only. The hub compares public builds, keeps personal sync separate from service readiness, checks GitHub release metadata before linking catalog files, and filters common sensitive support fields. Private access and binary integrity require separate verification. Local contract and SQLite checks passed. Require green upgrade CI, live verification and two-device acceptance before stable.

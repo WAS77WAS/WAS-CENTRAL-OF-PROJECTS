@@ -108,7 +108,15 @@ server.listen(0,"127.0.0.1",async()=>{
  await p.fill("#day","2001-01-01");assert.equal(await p.locator(".event:visible").count(),0);
  await visit("");
  assert.equal(await p.innerText(".project:first-child h3"),"Echo");
+ await p.route("https://api.github.com/repos/**/releases/tags/*",route=>route.fulfill({status:403,body:"{}"}));
  await p.click("[data-launch=translator]");
+ await p.waitForSelector(".entry [data-asset]");
+ assert.equal(await p.locator(".entry [data-asset] a").count(),0);
+ await p.route("https://api.github.com/repos/**/releases/tags/*",route=>{
+   const row=require("../api/v1/manifest.json").releases.find(r=>route.request().url().endsWith("/v"+r.version));
+   return route.fulfill({json:{tag_name:"v"+row.version,assets:row.files.map(f=>({state:"uploaded",name:f.name,size:f.size,digest:"sha256:"+f.sha256,browser_download_url:f.url}))}});
+ });
+ await p.reload();
  await p.waitForSelector(".entry a.action");
  assert.match(await p.getAttribute(".entry a.action","href"),/Setup.exe$/);
  console.log("Appearance, details, timeline, order and installer choice passed");

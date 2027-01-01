@@ -160,6 +160,7 @@
     main.innerHTML=current&&key==="home"?management.project(current):key==="home"?home():
       `<h1>${key==="updates"?full(projects.find(p=>p.id==="pulse")):L(sections[key])}</h1><div class="panel">${views[key]()}</div>`;
     connectEcho();
+    verifyDownloads();
   }
   GZ.pages.index={render(main){render(main); showHealth(); GZ.services(); if(GZ.accountsEnabled)GZ.showAccount()}};
   function toggle(key,value){
@@ -216,14 +217,34 @@
       ${r?link("?view=downloads&project="+r.project,esc(name(r.project))+" · "+r.version):""}
       ${note(esc(L(text)))}</div>`).join("")||note(tr("No notifications","لا توجد إشعارات"));
   }
+  async function verifyDownloads(){
+    if(!navigator.onLine||route!=="downloads")return;
+    const seen=new Set();
+    for(const r of releases){
+      if(seen.has(r.project)||seen.size>=4)continue;
+      const repo=projects.find(p=>p.id===r.project)?.repository;
+      if(!repo||!repo.startsWith("https://github.com/WAS77WAS/")||!r.files.some(f=>document.querySelector('[data-asset="'+f.sha256+'"]')))continue;
+      seen.add(r.project);
+      try{
+        const response=await fetch(repo.replace("github.com","api.github.com/repos")+"/releases/tags/v"+encodeURIComponent(r.version),{credentials:"omit",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(8000)});
+        if(!response.ok)continue;
+        const row=await response.json();
+        if(row.draft||row.tag_name!=="v"+r.version)continue;
+        for(const f of r.files){
+          if(!row.assets.some(a=>a.state==="uploaded"&&a.name===f.name&&a.size===f.size&&a.digest==="sha256:"+f.sha256&&a.browser_download_url===f.url))continue;
+          for(const node of document.querySelectorAll('[data-asset="'+f.sha256+'"]'))if(node.textContent.startsWith(f.name+" · "))node.innerHTML=link(f.url,esc(f.name),"action");
+        }
+      }catch{}
+    }
+  }
   function packages(r){
     return `<h3 dir="ltr">${esc(name(r.project))} · ${r.version}</h3>
       <p>${esc(r.date.slice(0,10))} · ${esc(r.platform)} · ${r.signature==="unsigned"?tr("Unsigned","غير موقّع"):tr("Signature unverified","التوقيع غير متحقق")}</p>
-      ${note(esc(L(r.notes)))}`+r.files.map(f=>{
+      ${note(esc(L(r.notes)))}`+r.files.filter((f,i,files)=>files.findIndex(x=>x.sha256===f.sha256)===i).map(f=>{
         const help=f.name.endsWith(".zip")?tr("Portable · Extract to a new folder.","محمول · فك الضغط في مجلد جديد."):
           f.name.includes("Offline")?tr("Full Offline · Includes the model. Run after verification.","كامل · يشمل النموذج. شغّل بعد التحقق."):
           tr("Setup · Run after verification. Model download requires consent.","المثبّت · شغّل بعد التحقق. تنزيل النموذج يحتاج الموافقة.");
-        return `<div class="entry">${link(f.url,esc(f.name),"action")} · ${(f.size/1048576).toFixed(1)} MiB
+        return `<div class="entry"><span data-asset="${esc(f.sha256)}">${esc(f.name)} · ${tr("Access unverified","لم يتم التحقق من الوصول")}</span> · ${(f.size/1048576).toFixed(1)} MiB
           ${note(help)}<code>SHA256  ${f.sha256}</code></div>`;
       }).join("");
   }

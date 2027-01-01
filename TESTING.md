@@ -24,3 +24,5 @@ Set DATA_RESULTS to an external path to avoid refreshing historical evidence. Fo
 - All three current Translator assets returned HTTP 206 for a 1024-byte range. Setup resumed from 2,045,953 bytes to 756,242,783 bytes and matched the published SHA256. No binary was executed. Adapter tests exercise simulated idle and restoration contracts only.
 
 Before complete V1 sign-off, install on real desktop and mobile devices, update between versions with an active job and saved data, exercise rollback on failure, test live accounts and quota handling, review every external action with consent and test the remaining full packages.
+
+Test blocked release metadata and a matching simulated asset separately. Verify blocked popup guidance, empty library recovery, version drift and redaction before sharing a support report. Never infer personal sync from service health.

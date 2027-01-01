@@ -18,6 +18,15 @@
   "requirements": [],
   "events": [
     {
+      "id": "transfer-review",
+      "date": "2027-01-01",
+      "type": "phase",
+      "text": [
+        "Original-device migration in review. Check the cloud version in service health.",
+        "نقل البيانات من الجهاز الأصلي قيد التحقق. راجع إصدار السحابة في حالة الخدمات."
+      ]
+    },
+    {
       "id": "google-130",
       "date": "2026-12-31",
       "type": "fix",

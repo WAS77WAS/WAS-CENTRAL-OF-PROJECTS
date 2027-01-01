@@ -7,7 +7,11 @@
  let profile,child,busy;
  function connect(){
    child=window.open(origin+"/account/connect","_blank","popup,width=490,height=620");
-   if(!child)location.assign(origin+"/");
+   if(!child){
+     const box=document.querySelector("#session")||document.querySelector("main");
+     el("p",tr("Allow popups to share your profile. You can also open Nawa directly.","اسمح بالنوافذ المنبثقة لمشاركة الهوية، أو افتح نواة مباشرة."),box);
+     button(box,tr("Open Nawa","فتح نواة"),()=>location.assign(origin+"/"));
+   }
  }
  addEventListener("message",e=>{
    if(!child||e.source!==child||e.origin!==origin||e.data?.kind!=="was-profile"||typeof e.data.email!=="string")return;
@@ -60,7 +64,7 @@
    const prev=read();
    if(!navigator.onLine||(!force&&Date.now()-prev.time<900000)){paint();return Promise.resolve()}
    busy=(async()=>{
-     const [center,pulse,nawa,auth]=await Promise.all([base+"was-project.json",base+"api/v1/manifest.json",origin+"/version.json",origin+"/account/health"].map(get));
+     const [center,pulse,nawa,auth,legacy]=await Promise.all([base+"was-project.json",base+"api/v1/manifest.json",origin+"/version.json",origin+"/account/health","https://was77was.github.io/New-WAS-Study/version.json"].map(get));
      const version=/^\d+\.\d+\.\d+$/.test(nawa?.version)?nawa.version:null;
      const checks=[center?.id==="center",Array.isArray(pulse?.releases),!!version,auth?.configured===true,auth?.database===true];
      const time=Date.now(),events=history();
@@ -71,7 +75,7 @@
      };
      checks.forEach((ok,i)=>{if(typeof prev.checks?.[i]==="boolean"&&ok!==prev.checks[i])record(i,ok?"fix":"outage")});
      if(version&&prev.version&&prev.version!==version)record(2,"release");
-     GZ.save("health3",{checks,time,version:version||prev.version,events:events.slice(0,30),last:checks.map((ok,i)=>ok?time:prev.last?.[i]||null)});
+     GZ.save("health3",{checks,time,legacy:/^\d+\.\d+\.\d+$/.test(legacy?.version)?legacy.version:null,version:version||prev.version,events:events.slice(0,30),last:checks.map((ok,i)=>ok?time:prev.last?.[i]||null)});
    })().finally(()=>{busy=null;paint()});
    paint();return busy;
  }
@@ -84,6 +88,10 @@
      const ok=data.checks?.[i];
      el("p",name+(i===2&&data.version?" "+data.version:"")+" · "+(ok?tr("Available","متاح"):tr("Unverified","غير متحقق"))+(!ok&&data.last?.[i]?" · "+tr("Last success ","آخر نجاح ")+new Date(data.last[i]).toLocaleString(GZ.state.lang):""),n);
    });
+   if(data.legacy&&data.checks?.[2]){
+     el("p",tr("Account edition","نسخة الحساب")+" · "+data.version+" / "+tr("Previous local edition","نسخة الجهاز القديمة")+" · "+data.legacy,n);
+     if(data.legacy!==data.version)el("p",tr("These editions differ. Updating the app does not transfer studies. Start in your original study browser.","الإصداران مختلفان. تحديث التطبيق لا ينقل الدراسة. ابدأ من متصفح الدراسة الأصلي."),n);
+   }
    el("small",tr("Checks public endpoints and database readiness only. Check your personal sync inside Nawa.","يفحص الاتصال العام وجاهزية قاعدة البيانات فقط. تحقّق من مزامنتك الشخصية داخل نواة."),n);
    button(n,tr("Check now","افحص الآن"),()=>refresh(true)).disabled=!!busy||!navigator.onLine;
    if(GZ.params.get("view")==="notices"){
@@ -102,10 +110,13 @@
    const out=el("pre","",box);
    let report;
    const run=button(box,tr("Check and preview","فحص ومعاينة"),async()=>{
-     run.disabled=true;
+     run.disabled=true;download.disabled=true;out.textContent="";
      await refresh(true);
      const p=GZ.projects.find(p=>p.id===select.value);
      const flags=read().checks;
+     if(/(?:bearer\s+|gh[pousr]_|github_pat_|AIza[\w-]{20}|[\w.+-]+@[\w.-]+\.\w+|password\s*[:=]|private key)/i.test(note.value)){
+       out.textContent=tr("Remove credentials or personal details before export.","احذف بيانات الدخول أو المعلومات الشخصية قبل التصدير.");run.disabled=false;download.disabled=true;return;
+     }
      report={project:p.id,version:p.version||null,issue:note.value,platform:navigator.userAgentData?.platform||navigator.platform,online:navigator.onLine,checked:read().time,services:Object.fromEntries(services.map((name,i)=>[name,flags?.[i]===true?"ok":"unknown"])),loadMs:Math.round(performance.getEntriesByType("navigation")[0]?.loadEventEnd||0),events:log.checked?history().map(x=>({service:services[x.i],time:Number(x.time),type:["fix","release","outage"].includes(x.type)?x.type:null})):undefined};
      out.textContent=JSON.stringify(report,null,2);download.disabled=false;run.disabled=false;
    });
