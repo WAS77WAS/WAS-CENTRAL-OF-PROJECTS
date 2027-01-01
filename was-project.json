@@ -69,6 +69,15 @@
   ],
   "events": [
     {
+      "id": "home-entry",
+      "date": "2027-01-02",
+      "type": "test",
+      "text": [
+        "Home upgrade checked at three widths with synthetic preferences. Physical acceptance pending.",
+        "اختُبرت ترقية الرئيسية بثلاثة مقاسات وإعدادات تجريبية. ينتظر فحص الأجهزة."
+      ]
+    },
+    {
       "id": "account-review",
       "date": "2027-01-01",
       "type": "phase",
