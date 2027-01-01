@@ -33,3 +33,6 @@ Verify the installed shortcuts on real devices before promotion. Confirm profile
 ## 2026-12-31 · Closed
 
 Owner acceptance passed on physical devices. See [maintenance record](MAINTENANCE.md) for the final scope and deferred items. This supersedes previous pending Center entries.
+
+## 2027-01-01 · 2.0.1-rc.1
+Reopened account integration for owner review. Historical acceptance covers the previous release only. The hub compares public builds, keeps personal sync separate from service readiness, checks GitHub release metadata before linking catalog files, and filters common sensitive support fields. Private access and binary integrity require separate verification. Local contract and SQLite checks passed. Require green upgrade CI, live verification and two-device acceptance before stable.

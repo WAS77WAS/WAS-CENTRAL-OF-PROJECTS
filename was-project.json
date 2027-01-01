@@ -10,42 +10,41 @@
     "Project launcher and public evidence",
     "مشغّل المشاريع والأدلة العامة"
   ],
-  "stage": "maintenance",
-  "version": "2.0.0",
+  "stage": "development",
+  "version": "2.0.1-rc.1",
   "scopeApproved": true,
   "gates": {
     "requirements": true,
     "core": true,
     "critical": true,
-    "tests": true,
+    "tests": false,
     "performance": true,
     "usability": true,
     "data": true,
     "security": true,
     "install": true,
-    "update": true,
+    "update": false,
     "rollback": true,
-    "devices": true,
-    "deployment": true,
-    "google": true,
+    "devices": false,
+    "deployment": false,
+    "google": false,
     "autosave": true,
-    "sync": true,
+    "sync": false,
     "isolation": true,
     "offline": true,
     "backup": true,
-    "recovery": true,
-    "acceptance": true
+    "recovery": false,
+    "acceptance": false
   },
   "requirements": [
     {
       "id": "owner",
-      "state": "verified",
+      "state": "working",
       "weight": 1,
       "text": [
         "Owner acceptance on physical devices",
         "قبول المالك على أجهزته الفعلية"
-      ],
-      "evidence": "https://github.com/WAS77WAS/WAS-CENTRAL-OF-PROJECTS/blob/main/MAINTENANCE.md"
+      ]
     },
     {
       "id": "sync",
@@ -69,6 +68,15 @@
     }
   ],
   "events": [
+    {
+      "id": "account-review",
+      "date": "2027-01-01",
+      "type": "phase",
+      "text": [
+        "Account integration reopened for device acceptance. Prior acceptance applies to 2.0.0 only.",
+        "إعادة فتح تكامل الحساب لاختبار الأجهزة. القبول السابق يخص 2.0.0 فقط."
+      ]
+    },
     {
       "id": "maintenance-200",
       "type": "phase",

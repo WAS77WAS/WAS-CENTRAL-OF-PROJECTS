@@ -15,7 +15,13 @@ globalThis.AtlasAccount=function mount(node,{en=false,profile,actions=[],login})
  const root=node.shadowRoot||node.attachShadow({mode:'open'})
  root.replaceChildren(style)
  const title=label('حساب WAS','WAS Account'),sign=label('الدخول باستخدام Google','Sign in with Google')
- if(!profile){root.append(control(sign,login));return {update(){}}}
+ if(!profile){
+  const entry=control(sign,login)
+  entry.style.background='var(--account-accent,#6433b6)'
+  entry.style.color='var(--account-on-accent,#fff)'
+  root.append(entry)
+  return {update(){}}
+ }
  const face=()=>{
   const i=make('i',String(profile.name||profile.email||'W').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())
   if(/^https:\/\/lh[0-9]+\.googleusercontent\.com\//.test(profile.picture)){
@@ -24,6 +30,10 @@ globalThis.AtlasAccount=function mount(node,{en=false,profile,actions=[],login})
   return i
  }
  const menu=make('dialog'),opener=control('',()=>menu.showModal()),brief=make('small'),details=make('p')
+ opener.setAttribute('aria-expanded','false')
+ opener.addEventListener('click',()=>opener.setAttribute('aria-expanded',String(menu.open)))
+ menu.addEventListener('close',()=>opener.setAttribute('aria-expanded','false'))
+ brief.setAttribute('role','status')
  opener.setAttribute('aria-label',title);opener.setAttribute('aria-haspopup','dialog')
  menu.dir=en?'ltr':'rtl';menu.setAttribute('aria-label',title)
  const head=make('section'),identity=make('div')

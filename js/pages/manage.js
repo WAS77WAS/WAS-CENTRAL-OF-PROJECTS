@@ -7,7 +7,7 @@ GZ.management=({tr,L,esc,link,note,heading,detail,projects,full,launch,mark,favo
  translator:["beta","Windows x64","Unsigned packages. Verify publisher signing and game compatibility.","حزم غير موقعة. يلزم التحقق من توقيع الناشر وتوافق الألعاب.","Test overlay, GPU fallback, latency and context preservation across games.","اختبار طبقة العرض ودعم معالج الرسومات وزمن الترجمة وحفظ السياق بين الألعاب."],
  gaming:["development","Web","Demo inventory and prices. Review data sources.","الأسعار والمخزون تجريبيان. راجع مصادر البيانات."],
  pulse:["development","Web · Windows","Validate rollback in each host before enabling unattended installation.","اختبار الرجوع داخل كل تطبيق قبل تفعيل التثبيت التلقائي."],
- center:["maintenance","Web · PWA","Fixes, security and compatibility only.","إصلاح الأخطاء والثغرات والحفاظ على التوافق فقط."],
+ center:["development","Web · PWA","Verify account recovery on both devices.","تحقق من استعادة الحساب على الجهازين."],
  atlas:["development","Web · Node · Python","Validate template adoption before promoting shared standards.","تأكيد اعتماد القوالب قبل ترقية المعايير المشتركة."]
  };
  const future={

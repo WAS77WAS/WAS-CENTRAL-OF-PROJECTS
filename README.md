@@ -17,3 +17,6 @@
 Start with [AGENTS](AGENTS.md), [architecture](ARCHITECTURE.md), [registry](PROJECT-REGISTRY.md), [update contract](UPDATE-STANDARD.md) and [tests](TESTING.md). Review [security](SECURITY.md), [privacy](PRIVACY.md), [costs](HOSTING-COSTS.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).
 
 [2.0.0 Stable · Maintenance](MAINTENANCE.md) · [Candidate history](CENTER-2.md)
+
+## 2027-01-01 · 2.0.1-rc.1
+Reopened account integration for owner review. Historical acceptance covers the previous release only. The hub compares public builds, keeps personal sync separate from service readiness, checks GitHub release metadata before linking catalog files, and filters common sensitive support fields. Private access and binary integrity require separate verification. Local contract and SQLite checks passed. Require green upgrade CI, live verification and two-device acceptance before stable.

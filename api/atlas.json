@@ -18,6 +18,15 @@
   "requirements": [],
   "events": [
     {
+      "id": "empty-021",
+      "date": "2027-01-01",
+      "type": "phase",
+      "text": [
+        "Sync 0.2.1 separates an empty account from completed recovery.",
+        "تميّز مكتبة المزامنة 0.2.1 بين الحساب الفارغ والاستعادة المكتملة."
+      ]
+    },
+    {
       "id": "identity-pilot",
       "date": "2026-12-31",
       "type": "fix",
