@@ -232,7 +232,7 @@
         if(row.draft||row.tag_name!=="v"+r.version)continue;
         for(const f of r.files){
           if(!row.assets.some(a=>a.state==="uploaded"&&a.name===f.name&&a.size===f.size&&a.digest==="sha256:"+f.sha256&&a.browser_download_url===f.url))continue;
-          for(const node of document.querySelectorAll('[data-asset="'+f.sha256+'"]'))if(node.textContent.startsWith(f.name+" · "))node.innerHTML=link(f.url,esc(f.name),"action");
+          for(const node of document.querySelectorAll('[data-asset="'+f.sha256+'"]'))if(node.textContent.startsWith(f.name+" · "))node.innerHTML=link(f.url,node.dataset.main?tr("Download Setup","تحميل المثبّت"):esc(f.name),"action");
         }
       }catch{}
     }
@@ -260,7 +260,7 @@
       const f=r.files.find(x=>x.name.endsWith("Setup.exe"))||r.files[0];
       return `<div class="entry"><h2>${esc(full(p))}</h2>${note(r.version+" · "+esc(r.platform)+" · "+(f.size/1048576).toFixed(1)+" MiB")}
        ${note(L(p.needs||p.status))}${note(tr("Beta · Unsigned. Only run if you trust the publisher. Never ignore protection warnings.","تجريبي · غير موقّع. تأكد من ثقتك بالناشر ولا تتجاوز تحذيرات الحماية."))}
-       ${link(f.url,tr("Download ","تحميل ")+p.name+" · Setup","action")}
+       <span data-main="1" data-asset="${esc(f.sha256)}">${esc(f.name)} · ${tr("Access unverified","لم يتم التحقق من الوصول")}</span>
        ${note(tr("On Windows, verify the file, run Setup and open the app from Start. On mobile, open this page on your PC.","على ويندوز تحقق من الملف وشغّل المثبّت ثم افتح التطبيق من قائمة ابدأ. على الجوال افتح هذه الصفحة على الكمبيوتر."))}
        ${note(L(p.guide))}${detail(tr("Alternatives, checksums & history","النسخ البديلة والبصمات والسجل"),historyList(p))}</div>`;
     }).join("");
