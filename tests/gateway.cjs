@@ -28,13 +28,17 @@ server.listen(0,'127.0.0.1',async()=>{
    try{
     await c.route('https://**/*',r=>r.request().url().endsWith('/account/catalog')?r.fulfill({json:[]}):r.abort())
     await c.addInitScript(()=>addEventListener('beforeinstallprompt',e=>{e.preventDefault();e.stopImmediatePropagation()},true))
-    const p=await c.newPage();p.setDefaultTimeout(12000)
-    await p.goto(url);await p.waitForSelector('#support')
-    await p.waitForFunction(()=>navigator.serviceWorker.controller!==null)
-    await p.reload();await p.waitForSelector('#support')
+    // The installed shell reloads itself on first control. Wait for that
+    // controlled document before closing and relaunching the same profile.
+    await c.addInitScript(()=>{window.startedControlled=!!navigator.serviceWorker?.controller})
+    const installed=await c.newPage()
+    await installed.goto(url,{waitUntil:'commit'})
+    await installed.waitForFunction(()=>window.startedControlled&&document.getElementById('support'))
+    const p=await c.newPage();p.setDefaultTimeout(18000)
+    await p.goto(url);await p.waitForSelector('#support');await installed.close()
     await p.evaluate(()=>localStorage.setItem('gz.projects','["sentinel"]'))
     previous=false
-    await p.reload()
+    await p.reload({waitUntil:"commit"})
     await p.waitForSelector('.hero2')
     await p.waitForSelector('#list p')
     assert.equal(p.url(),url)
