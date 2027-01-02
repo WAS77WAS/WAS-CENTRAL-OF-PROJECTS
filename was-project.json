@@ -175,6 +175,15 @@
         "Isolated GitHub sync observed after cache expiry",
         "تحقق من وصول تغيير معزول من GitHub بعد انتهاء التخزين المؤقت"
       ]
+    },
+    {
+      "id": "installed-home",
+      "date": "2027-01-02",
+      "type": "test",
+      "text": [
+        "Owner, user and upgrade simulations passed at three widths. Physical acceptance pending.",
+        "نجحت محاكاة المالك والمستخدم والترقية بثلاثة مقاسات. بانتظار اختبار الأجهزة."
+      ]
     }
   ],
   "tests": [

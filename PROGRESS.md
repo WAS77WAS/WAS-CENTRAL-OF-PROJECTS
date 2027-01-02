@@ -42,3 +42,4 @@ Both PWA paths passed local upgrade, favorites retention, installation eligibili
 2027-01-02 · Maintenance. The restricted artifact replaced home. Restored the launcher, fixed account return and retained publication checks. Local isolated owner and guest navigation and previous shell upgrade passed. Physical acceptance remains open.
 
 2027-01-02 · Account return. Ignore URL fragments during shell lookup to prevent a redirect loop. Test a cross-origin return after Pulse activation. Physical phone check pending.
+2027-01-02 · Reused launch windows return home on launch events. Standalone sign-in stays in the same context. Tested upgrade from 62ea134 and separate roles at 375/768/1366. Real Google and phone acceptance pending.

@@ -56,3 +56,4 @@ Public package restricted to gateway and PWA assets. Older project records stay 
 2027-01-02 · Restore WAS home on the unchanged install root. Open support and management only on request. Retain preferences during Pulse updates.
 
 2027-01-02 · Account return. Ignore URL fragments during shell lookup to prevent a redirect loop. Test a cross-origin return after Pulse activation. Physical phone check pending.
+2027-01-02 · Installed launch returns home. Owner, user, offline and upgrade simulations passed at three widths. Physical acceptance pending.
