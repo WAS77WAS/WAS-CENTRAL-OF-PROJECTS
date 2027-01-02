@@ -122,7 +122,7 @@
    rows=admin?data.rows:(body?data.rows:data).filter(x=>x.url===api+'/'&&x.install===x.url&&/^2\.\d+\.\d+$/.test(x.version)).map(x=>({...x,id:'published',status:['Available','متاح']}))
    privateName=project('editor')?.name||''
    $('connection').textContent=''
-   if(body?.code)go('home')
+   if(body?.code||view==='manage'&&!admin)go('home')
    else if(!['support','manage','achievements'].includes(view))render()
   }catch{
    if(n!==epoch)return
@@ -130,7 +130,8 @@
   }
  }
  function login(){
-  popup=window.open(api+'/account/home','_blank','popup,width=520,height=720')
+  // Keep installed sign-in in this window, including its one-use return flag.
+  popup=matchMedia('(display-mode: standalone)').matches||navigator.standalone?null:window.open(api+'/account/home','_blank','popup,width=520,height=720')
   if(!popup){sessionStorage.setItem('was-return','1');location.assign(api+'/account/home')}
  }
  addEventListener('message',e=>{
@@ -172,6 +173,15 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();if(ticket)load({ticket})}})
  setInterval(()=>{if(!document.hidden){check();load(ticket?{ticket}:null)}},300000)
  render()
+ // An icon launch can reuse the open window. Ordinary foreground changes
+ // must leave an in-progress report alone.
+ window.launchQueue?.setConsumer(({targetURL})=>{
+  const root=new URL('./',location.href).href
+  if(targetURL===root||targetURL===root+'index.html'){
+   if(view!=='home'||query)go('home')
+   check()
+  }
+ })
  if(code&&sessionStorage.getItem('was-return')){sessionStorage.removeItem('was-return');load({code})}
  else load()
  if('serviceWorker' in navigator){
