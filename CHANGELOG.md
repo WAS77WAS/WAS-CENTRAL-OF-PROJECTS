@@ -54,3 +54,5 @@ Reopened account integration for owner review. Historical acceptance covers the 
 ## 2027-01-01 · Access control maintenance
 Public package restricted to gateway and PWA assets. Older project records stay outside the Pages artifact. Enjoy retains its storage identifier. No release or product approval is inferred.
 2027-01-02 · Restore WAS home on the unchanged install root. Open support and management only on request. Retain preferences during Pulse updates.
+
+2027-01-02 · Account return. Ignore URL fragments during shell lookup to prevent a redirect loop. Test a cross-origin return after Pulse activation. Physical phone check pending.

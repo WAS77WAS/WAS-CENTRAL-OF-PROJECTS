@@ -69,6 +69,15 @@
   ],
   "events": [
     {
+      "id": "callback-scope",
+      "date": "2027-01-02",
+      "type": "test",
+      "text": [
+        "Synthetic sign-in after worker activation passed at three widths. Physical device pending.",
+        "نجح اختبار العودة بعد التحديث بثلاثة مقاسات. بقي التحقق على الجهاز الفعلي."
+      ]
+    },
+    {
       "id": "home-entry",
       "date": "2027-01-02",
       "type": "test",

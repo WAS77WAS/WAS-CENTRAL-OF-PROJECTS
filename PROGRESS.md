@@ -40,3 +40,5 @@ Reopened account integration for owner review. Historical acceptance covers the 
 ## Access control verification
 Both PWA paths passed local upgrade, favorites retention, installation eligibility and offline checks. Run the public audit after deployment. Old public source history remains accessible. Project details are served from the authenticated owner area. No product is approved by this change.
 2027-01-02 · Maintenance. The restricted artifact replaced home. Restored the launcher, fixed account return and retained publication checks. Local isolated owner and guest navigation and previous shell upgrade passed. Physical acceptance remains open.
+
+2027-01-02 · Account return. Ignore URL fragments during shell lookup to prevent a redirect loop. Test a cross-origin return after Pulse activation. Physical phone check pending.

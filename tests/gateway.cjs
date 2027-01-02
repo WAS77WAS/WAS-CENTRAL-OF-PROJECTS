@@ -37,8 +37,12 @@ server.listen(0,'127.0.0.1',async()=>{
     const p=await c.newPage();p.setDefaultTimeout(18000)
     await p.goto(url);await p.waitForSelector('#support');await installed.close()
     await p.evaluate(()=>localStorage.setItem('gz.projects','["sentinel"]'))
+    await c.addInitScript(()=>{window.afterSwitch=sessionStorage.getItem('switched');navigator.serviceWorker.addEventListener('controllerchange',()=>sessionStorage.setItem('switched','1'))})
     previous=false
     await p.reload({waitUntil:"commit"})
+    if(!fs.readFileSync('_site/sw.js').equals(fs.readFileSync(path.join(dir,'_site/sw.js'))))await p.waitForFunction(()=>window.afterSwitch==='1')
+    const release=fs.readFileSync('_site/sw.js','utf8').match(/gz-hub-[a-f0-9]+/)[0]
+    await p.waitForFunction(async v=>(await caches.keys()).some(k=>k.endsWith(v)),release)
     await p.waitForSelector('.hero2')
     await p.waitForSelector('#list p')
     assert.equal(p.url(),url)
@@ -52,6 +56,20 @@ server.listen(0,'127.0.0.1',async()=>{
     await p.click('#support');await p.click('nav [data-view=home]');await p.waitForSelector('.hero2')
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     for(const f of ['api/atlas.json','was-project.json','games.html','js/registry.js','api/v1/manifest.json','echo/index.html'])assert.equal((await c.request.get(url+f)).status(),404)
+    // A cross-origin 303 back to an installed scope retains the fragment.
+    // Exercise the actual worker with a synthetic one-use response.
+    const api='https://nawa-account-pilot.was77was.workers.dev/account/'
+    const code='a'.repeat(43)
+    await c.route(api+'home',r=>r.fulfill({status:303,headers:{location:url+'#was='+code}}))
+    await c.route(api+'launcher',r=>{
+     assert.equal(r.request().postData(),'code='+code)
+     return r.fulfill({headers:{'access-control-allow-origin':new URL(url).origin},json:{admin:true,ticket:'fixture',rows:[{id:'example',name:'Fixture',role:['Test','اختبار'],phase:'Testing'}]}})
+    })
+    await p.click('#account')
+    await p.waitForSelector('.hero2')
+    await p.waitForSelector('[data-view=manage]')
+    assert.equal(await p.locator('.project h3').innerText(),'Fixture')
+    assert.equal(p.url(),url)
     await c.setOffline(true);await p.reload();await p.waitForSelector('.hero2')
     console.log('PASS prior release on identical root, retained preferences, guest home, offline',width)
    }finally{await c.close()}
